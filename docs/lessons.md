@@ -42,6 +42,18 @@ Read the section you need; each is a mistake we've already paid for.
 - Never use Phaser's `fps.forceSetTimeOut` in tests (2026-12-10): headless Chrome's software GPU falls behind
   the timer loop, frames back up and screenshots time out. requestAnimationFrame works headless.
 
+- Headless Chromium can decode the H.264 clips (a fallback when ffmpeg is missing), but seeking returns
+  the first frame every time: play the clip and grab frames with requestVideoFrameCallback instead.
+- Cheap image-to-video models can't all walk: in the 2026-12-10 bake-off LongCat and LTX distilled only
+  fidgeted. MiniMax H3 turbo walked properly for ~$0.05 a clip (docs/providers.md).
+
+- Character clips in portrait 9:16 (2026-12-11): video models price by seconds per resolution tier, so the
+  shape decides the pixels on the character (480p: ~355 px tall at 16:9, ~640 px at 9:16). Models keep the
+  input's shape (MiniMax H3 turbo; Wan turbo with aspect_ratio auto).
+- NB3 ignores "fill three quarters of the height": takes come out ~87%. Pad the pose before the video.
+- Measure the planted foot before setting walkSpeed: Wan's in-place walk shuffled (~10 px/frame), MiniMax
+  strode (~22 px/frame at 12 fps, Pip's walkSpeed 190 at 15 fps).
+
 ## Sound
 - SFX: always set the length; without it they're 0.5-2 s. One take; redo only if asked.
 - Music: generated tracks fade out at the end and come out loud: `npm run audio -- music` trims the fade

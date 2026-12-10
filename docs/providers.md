@@ -45,3 +45,29 @@ fal models each take their own input fields. Before using a model the first time
 ## Adding a provider
 Write `tools/gen/providers/<name>.ts` implementing `Provider` (types.ts), add it to `index.ts`, its key
 to `.env.example` and `tools/doctor.ts`, its models to `costs`. Nothing else changes.
+
+## Image-to-video bake-off for sprite walks (2026-12-10)
+Same start/end frame (Pip, three-quarter facing right, on magenta, figure ~74% of the height), same prompt
+(`art/prompts/animation/pip-walk.txt`), 2 s asked. Clips in `art/takes/animation/pip-walk-<model>/`.
+
+| Model | Cost | Time | Output | Result |
+|---|---|---|---|---|
+| `minimax/h3-max-turbo/image-to-video` 480P | ~$0.05 | 17 s | 832x480, 2.33 s, 24 fps (+audio) | **Best: a real walk cycle, flat background, loops (first/last diff 3.0)** |
+| `fal-ai/wan/v2.2-a14b/image-to-video/turbo` 480p | $0.05 flat | 63 s | 832x480, 5 s, 32 fps | Strongest strides but turns to side profile; size varies most |
+| `fal-ai/vidu/q3/image-to-video/turbo` 540p | ~$0.07 | 34 s | 960x540, 2 s, 24 fps | Walks; magenta drifts darker in places; weak loop |
+| `fal-ai/ltx-2.3-22b/distilled/image-to-video` | ~$0.035 | 255 s | 1024x576, 2 s, 24 fps | No walk (fidgets, turns to camera); background breaks |
+| `fal-ai/longcat-video/distilled/image-to-video/480p` | ~$0.01 | 228 s | 832x480, 2 s, 15 fps | No walk: barely moves |
+
+Default `providers.animation` is now MiniMax H3 turbo. Wan is the one to try for side-on walks (it turned
+the character side-on by itself). MiniMax's option is `prompt_expansion_mode: "disabled"` (not "off").
+
+### Side-on walk, portrait (2026-12-11)
+Pose: an NB3 edit of the master ("full side view, in profile, facing right"), 9:16, padded to ~75% height.
+Both models kept the portrait shape (480x832: the figure ~640 px tall, 1.75x the 16:9 run, same price).
+
+| Model | Cost | Time | check-frames | Result |
+|---|---|---|---|---|
+| `fal-ai/wan/v2.2-a14b/image-to-video/turbo` (aspect auto) | $0.05 | 30 s | size 2.0%, loop 2.0, legs 12.8 | Smooth and steady, but shuffles (~10 px/frame foot travel) |
+| `minimax/h3-max-turbo/image-to-video` | ~$0.05 | 10 s | size 3.4%, loop 8.3, legs 20.6 | **Chosen (user: "looks perfect")**: crisp, real strides (~22 px/frame); `img loop --max 16` found a clean 13-frame cycle |
+
+MiniMax H3 turbo stays the default animation model (`providers.animation`), for walks too.

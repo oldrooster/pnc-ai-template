@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-animation-pip-walk-wan",
+  "kind": "animation",
+  "created": "2026-12-10T10:33:54.081Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a25f84-4650-7871-b323-a9b70d36c255\",\"response_url\":\"https://queue.fal.run/fal-ai/wan/requests/01a25f84-4650-7871-b323-a9b70d36c255\",\"status_url\":\"https://queue.fal.run/fal-ai/wan/requests/01a25f84-4650-7871-b323-a9b70d36c255/status\",\"cancel_url\":\"https://queue.fal.run/fal-ai/wan/requests/01a25f84-4650-7871-b323-a9b70d36c255/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__pip-walk-wan"
+    ],
+    "model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo"
+  },
+  "ids": {
+    "pip-walk-wan": "pip-walk-wan"
+  },
+  "state": "done"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-10-character__pip",
+  "kind": "image",
+  "created": "2026-12-10T09:54:46.365Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/7f5rvf37k2wat27vmk77n2ta4x28awhce8wh",
+    "keys": [
+      "character__pip",
+      "character__pip~2",
+      "character__pip~3"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "character__pip": "character__pip"
+  },
+  "state": "done"
+}

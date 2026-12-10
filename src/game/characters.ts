@@ -13,10 +13,17 @@ export const characters: Record<string, Character> = {
     id: 'pip',
     name: 'Pip',
     color: '#ffe9a8',
-    scale: 1,
-    walkSpeed: 420,
+    scale: 0.56, // sheets are ~640 px tall; 0.56 keeps Pip the placeholder's 360 px on screen
+    // Walk measured 2026-12-11: the planted foot moves ~22 px a frame; at 15 fps x 0.56 that's ~185 px/s.
+    walkSpeed: 190,
     artFacing: 'right',
     placeholder: { body: '#c0563b', head: '#f0c9a0', height: 360 },
+    animations: {
+      // idle: the three-quarter master, one frame (scale matches the walk's figure height)
+      idle: { sheet: 'characters/pip/idle.png', frameWidth: 247, frameHeight: 670, frames: 1, frameRate: 12, feetY: 665, scale: 0.962 },
+      // walk: side-on, MiniMax H3 turbo 480P portrait clip, frames 7-19 (one cycle; docs/providers.md)
+      walk: { sheet: 'characters/pip/walk.png', frameWidth: 337, frameHeight: 648, frames: 13, frameRate: 15, feetY: 643 },
+    },
   },
   gnome: {
     id: 'gnome',

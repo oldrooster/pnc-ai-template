@@ -1,4 +1,110 @@
 {
+  "animation/pip-walk-longcat": {
+    "kind": "animation",
+    "id": "pip-walk-longcat",
+    "takes": [
+      "art/takes/animation/pip-walk-longcat/2026-12-10T10-37-50-1.mp4"
+    ],
+    "updated": "2026-12-10T10:37:50.682Z",
+    "prompt": "art/prompts/animation/pip-walk.txt",
+    "refs": [
+      "art/masters/character/pip-video-start.png",
+      "art/masters/character/pip-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "fal-ai/longcat-video/distilled/image-to-video/480p"
+  },
+  "animation/pip-walk-ltx": {
+    "kind": "animation",
+    "id": "pip-walk-ltx",
+    "takes": [
+      "art/takes/animation/pip-walk-ltx/2026-12-10T10-38-17-1.mp4"
+    ],
+    "updated": "2026-12-10T10:38:17.715Z",
+    "prompt": "art/prompts/animation/pip-walk.txt",
+    "refs": [
+      "art/masters/character/pip-video-start.png",
+      "art/masters/character/pip-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "fal-ai/ltx-2.3-22b/distilled/image-to-video"
+  },
+  "animation/pip-walk-minimax": {
+    "kind": "animation",
+    "id": "pip-walk-minimax",
+    "takes": [
+      "art/takes/animation/pip-walk-minimax/2026-12-10T10-38-45-1.mp4"
+    ],
+    "updated": "2026-12-10T10:38:45.899Z",
+    "prompt": "art/prompts/animation/pip-walk.txt",
+    "refs": [
+      "art/masters/character/pip-video-start.png",
+      "art/masters/character/pip-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
+  "animation/pip-walk-vidu": {
+    "kind": "animation",
+    "id": "pip-walk-vidu",
+    "takes": [
+      "art/takes/animation/pip-walk-vidu/2026-12-10T10-34-36-1.mp4"
+    ],
+    "updated": "2026-12-10T10:34:36.875Z",
+    "prompt": "art/prompts/animation/pip-walk.txt",
+    "refs": [
+      "art/masters/character/pip-video-start.png",
+      "art/masters/character/pip-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "fal-ai/vidu/q3/image-to-video/turbo"
+  },
+  "animation/pip-walk-wan": {
+    "kind": "animation",
+    "id": "pip-walk-wan",
+    "takes": [
+      "art/takes/animation/pip-walk-wan/2026-12-10T10-35-05-1.mp4"
+    ],
+    "updated": "2026-12-10T10:35:05.462Z",
+    "prompt": "art/prompts/animation/pip-walk.txt",
+    "refs": [
+      "art/masters/character/pip-video-start.png",
+      "art/masters/character/pip-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo"
+  },
+  "animation/pip-walkside-minimax": {
+    "kind": "animation",
+    "id": "pip-walkside-minimax",
+    "takes": [
+      "art/takes/animation/pip-walkside-minimax/2026-12-10T19-19-28-1.mp4"
+    ],
+    "updated": "2026-12-10T22:31:55.149Z",
+    "prompt": "art/prompts/animation/pip-walk-side.txt",
+    "refs": [
+      "art/masters/character/pip-side-video-start.png",
+      "art/masters/character/pip-side-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "minimax/h3-max-turbo/image-to-video",
+    "master": "art/masters/animation/pip-walk.mp4"
+  },
+  "animation/pip-walkside-wan": {
+    "kind": "animation",
+    "id": "pip-walkside-wan",
+    "takes": [
+      "art/takes/animation/pip-walkside-wan/2026-12-10T19-19-48-1.mp4"
+    ],
+    "updated": "2026-12-10T19:19:48.512Z",
+    "prompt": "art/prompts/animation/pip-walk-side.txt",
+    "refs": [
+      "art/masters/character/pip-side-video-start.png",
+      "art/masters/character/pip-side-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo"
+  },
   "background/garden": {
     "kind": "background",
     "id": "garden",
@@ -28,6 +134,39 @@
     "provider": "gemini",
     "model": "gemini-nano-banana-3",
     "master": "art/masters/background/shed.jpg"
+  },
+  "character/pip": {
+    "kind": "character",
+    "id": "pip",
+    "takes": [
+      "art/takes/character/pip/2026-12-10T10-33-13-1.jpg",
+      "art/takes/character/pip/2026-12-10T10-33-13-2.jpg",
+      "art/takes/character/pip/2026-12-10T10-33-13-3.jpg"
+    ],
+    "updated": "2026-12-10T10:33:33.702Z",
+    "prompt": "art/prompts/character/pip.txt",
+    "refs": [
+      "art/masters/background/garden.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/character/pip.jpg"
+  },
+  "edit/pip-side": {
+    "kind": "edit",
+    "id": "pip-side",
+    "takes": [
+      "art/takes/edit/pip-side/2026-12-10T19-18-46-1.jpg",
+      "art/takes/edit/pip-side/2026-12-10T19-18-46-2.jpg"
+    ],
+    "updated": "2026-12-10T19:19:11.390Z",
+    "prompt": "art/prompts/edit/pip-side.txt",
+    "refs": [
+      "art/masters/character/pip.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/edit/pip-side.jpg"
   },
   "layers/garden": {
     "kind": "layers",

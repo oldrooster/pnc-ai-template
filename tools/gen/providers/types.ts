@@ -31,7 +31,15 @@ export interface VideoRequest {
   image: string; // first frame
   endImage?: string; // last frame (for loops: the same picture)
   seconds: number;
+  profile?: VideoProfile; // how this model takes its length (game.config.json videoModels)
   model: string;
+  input?: Record<string, unknown>;
+}
+
+export interface VideoProfile {
+  length?: 'seconds' | 'seconds-int' | 'seconds-string' | 'frames' | 'fixed';
+  fps?: number;
+  frameStep?: number; // frames must be frameStep*n+1 (LTX: 8)
   input?: Record<string, unknown>;
 }
 

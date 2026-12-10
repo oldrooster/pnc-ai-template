@@ -85,11 +85,24 @@ export const fal: Provider = {
     return Promise.all(found.map(async (u) => (await download(u)).data));
   },
   async video(req) {
+    // Each model takes its length its own way (game.config.json videoModels): seconds, frames or fixed.
+    const pf = req.profile ?? { length: 'seconds-string' };
+    const len: Record<string, unknown> = {};
+    if (pf.length === 'frames') {
+      const step = pf.frameStep ?? 1, raw = Math.round(req.seconds * (pf.fps ?? 24));
+      len.num_frames = step > 1 ? Math.ceil((raw - 1) / step) * step + 1 : raw;
+      len.fps = pf.fps;
+    } else if (pf.length === 'seconds') len.duration = req.seconds;
+    else if (pf.length === 'seconds-int') len.duration = Math.max(1, Math.round(req.seconds));
+    else if (pf.length !== 'fixed') len.duration = String(req.seconds);
+    const end = req.endImage ? dataUri(req.endImage) : undefined;
     const q = await submit(req.model, {
       prompt: req.prompt,
       image_url: dataUri(req.image),
-      ...(req.endImage ? { tail_image_url: dataUri(req.endImage), end_image_url: dataUri(req.endImage) } : {}),
-      duration: String(req.seconds),
+      // Kling calls the last frame tail_image_url; most others end_image_url.
+      ...(end ? (req.model.includes('kling') ? { tail_image_url: end } : { end_image_url: end }) : {}),
+      ...len,
+      ...pf.input,
       ...req.input,
     });
     return { provider: 'fal', ref: JSON.stringify(q), keys: [req.key], model: req.model };

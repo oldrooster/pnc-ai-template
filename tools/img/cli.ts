@@ -18,9 +18,13 @@
 //        painting): its layers are placed together at x,y with that width, and the background is left alone.
 //   npm run img -- item <in> <out> [--clear-white]               -> 144x144 item icon with a dark outline
 //   npm run img -- quantize <in> [--colors 256]                  keep a palette version only if it's near-identical
-//   npm run img -- frames <video> <dir> [--fps 12]               video -> numbered PNG frames (needs ffmpeg)
+//   npm run img -- frames <video> <dir> [--fps 12]               video -> numbered PNG frames (ffmpeg; without it
+//        the test browser decodes it)
+//   npm run img -- check-frames <dir>                            judge an animation clip: background, size, drift,
+//        feet line, loop, leg motion (one line of numbers)
 //   npm run img -- key-frames <dir> [--key #ff00ff] [--tol 90]   cutout every frame in a folder, in place
-//   npm run img -- loop <dir> [--min 8]                          the best pair of frames to loop between
+//   npm run img -- loop <dir> [--min 8] [--max 16]               the best pair of frames to loop between
+//        (a walk cycle is two steps: ~10-14 frames at 12 fps; --max keeps the sheet small)
 //   npm run img -- sheet <dir> <out.png> [--from 3 --to 18]      frames -> one cropped sheet + its AnimDef
 //   npm run img -- pixelate <in> <out> --width 320 --height 180 [--colors 32]
 //   npm run img -- info <file>
@@ -32,6 +36,7 @@ import { loadConfig, ROOT } from '../lib/config';
 import { rel, updateManifest } from '../lib/art';
 import { parseArgs } from '../lib/args';
 import { islands, bestHotspot, roomHotspots, detach } from './islands';
+import { browserFrames, checkFrames } from './clip';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const { pos, opt, has } = parseArgs(rest);
@@ -184,8 +189,9 @@ async function sheet(dir: string, out: string) {
   const pad = 4;
   x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad);
   const fw = Math.min(frames[0].width - x0, x1 - x0 + 1 + pad), fh = Math.min(frames[0].height - y0, y1 - y0 + 1 + pad);
-  const cols = Math.max(1, Math.min(frames.length, Math.floor(4096 / fw)));
-  const rows = Math.ceil(frames.length / cols);
+  // Fewest rows that fit 4096 px wide, then frames spread evenly over them (no mostly-empty last row).
+  const rows = Math.ceil(frames.length / Math.max(1, Math.floor(4096 / fw)));
+  const cols = Math.ceil(frames.length / rows);
   const parts = await Promise.all(frames.map(async (f, i) => ({
     input: await toPng(f).extract({ left: x0, top: y0, width: fw, height: fh }).toBuffer(),
     left: (i % cols) * fw, top: Math.floor(i / cols) * fh,
@@ -200,16 +206,20 @@ async function sheet(dir: string, out: string) {
 
 async function loop(dir: string) {
   const files = frameFiles(dir);
-  const min = Number(opt('min', '8'));
+  const min = Number(opt('min', '8')), max = Number(opt('max', '9999')); // loop length range, in frames
   const small = await Promise.all(files.map(async (f) => (await sharp(f).resize(64, 64, { fit: 'fill' }).ensureAlpha().raw().toBuffer())));
   let best = { i: 0, j: files.length - 1, d: Infinity };
-  for (let i = 0; i < files.length; i++) for (let j = i + min; j < files.length; j++) {
+  for (let i = 0; i < files.length; i++) for (let j = i + min; j < Math.min(files.length, i + max + 1); j++) {
     let d = 0;
     for (let k = 0; k < small[i].length; k++) d += Math.abs(small[i][k] - small[j][k]);
     if (d < best.d) best = { i, j, d };
   }
   console.log(`Best loop: frames ${best.i}..${best.j - 1} (frame ${best.j} matches ${best.i}; difference ${(best.d / small[0].length).toFixed(2)})`);
   console.log(`npm run img -- sheet ${dir} <out.png> --from ${best.i} --to ${best.j - 1}`);
+}
+
+function hasFfmpeg() {
+  try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); return true; } catch { return false; }
 }
 
 function ffmpeg(...a: string[]) {
@@ -324,8 +334,16 @@ async function main() {
     case 'frames': {
       if (!a || !b) throw new Error('frames <video> <dir> [--fps 12]');
       fs.mkdirSync(b, { recursive: true });
-      ffmpeg('-i', a, '-vf', `fps=${opt('fps', '12')}`, path.join(b, 'f%04d.png'));
+      if (hasFfmpeg() && !has('browser')) ffmpeg('-i', a, '-vf', `fps=${opt('fps', '12')}`, path.join(b, 'f%04d.png'));
+      else {
+        console.log('No ffmpeg: decoding in the test browser (may miss the odd frame; install ffmpeg for exact frames)');
+        await browserFrames(a, b, Number(opt('fps', '12')));
+      }
       return console.log(`${frameFiles(b).length} frames in ${b}`);
+    }
+    case 'check-frames': {
+      if (!a) throw new Error('check-frames <dir> [--key #ff00ff]');
+      return console.log(await checkFrames(a, hex(opt('key', art.cutoutKey)!)));
     }
     case 'key-frames': {
       if (!a) throw new Error('key-frames <dir>');

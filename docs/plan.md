@@ -21,6 +21,13 @@
   background + ONE layer of every thing (depth from screen edges / bottom edge). Fixed: `--n` with
   Gemini made one picture; test-mode setTimeout loop slowed headless rendering to a crawl.
 
+## Done 2026-12-11
+- Pip: base (three-quarter) and side-on poses, walk bake-offs (5 models at 16:9, 2 at 9:16 portrait),
+  walk sheet (MiniMax H3 turbo, portrait) + one-frame idle in the game. `gen video --model` with per-model profiles;
+  `img frames` falls back to the browser without ffmpeg; `img check-frames`; `img loop --max`.
+- Next for Pip: walkUp/walkDown (back/front poses),
+  a breathing idle and a talk clip from a 9:16 three-quarter pose.
+
 ## Phase 2: optional modules (from Bumbles), each one file in src/engine/modules/
 - [ ] **effects**: wind sway (foliage mask), dapple, motes, fog, rain, candles, fireflies, sunbeams.
 - [ ] **night**: day/night grading, `indoors`, `nightBackground`, painted night skies.

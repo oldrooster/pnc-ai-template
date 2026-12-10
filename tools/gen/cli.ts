@@ -10,7 +10,8 @@
 //        Split a painting into a clean background + one aligned transparent layer per named thing
 //        (providers.layers; each layer is billed as an image). Then: npm run img -- layers <dir> --room garden
 //   npm run gen -- batch --jobs art/jobs-in/rooms.json     [{ kind, id, prompt, refs, aspect, size }, ...]
-//   npm run gen -- video --id pip-walk --image start.png [--end start.png] --prompt "..." [--seconds 5]
+//   npm run gen -- video --id pip-walk --image start.png [--end start.png] --prompt "..." [--seconds 2] [--model <id>]
+//        --model tries another image-to-video model (it needs a `videoModels` profile and a cost in game.config.json)
 //   npm run gen -- removebg --in x.png --out y.png
 //   npm run gen -- sfx --id door-creak --prompt "..." --seconds 1.5 [--loop]
 //   npm run gen -- music --id garden --prompt "..." [--seconds 60]
@@ -27,7 +28,7 @@ import { estimate, guard, ledger, p, promptFor, sniffExt, readJobs, readManifest
 import { provider } from './providers';
 import { parseArgs } from '../lib/args';
 import { listVoices } from './providers/elevenlabs';
-import type { ImageRequest } from './providers/types';
+import type { ImageRequest, VideoProfile } from './providers/types';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const parsed = parseArgs(rest);
@@ -179,15 +180,20 @@ async function main() {
       return;
     }
     case 'video': {
-      const e = entry('animation');
+      const e = { ...entry('animation') };
+      if (args.model) e.model = args.model; // try another model (it needs a videoModels profile and a cost)
+      const profile = (loadConfig() as unknown as { videoModels?: Record<string, VideoProfile> }).videoModels?.[e.model];
+      if (args.model && !profile) throw new Error(`No videoModels profile for ${e.model} in game.config.json`);
       const seconds = Number(args.seconds ?? e.seconds ?? 5);
       const id = need('id');
-      guard({ what: `${e.provider} ${e.model} video`, count: 1, usd: estimate(e.model, seconds) }, yes);
+      const unit = (loadConfig().costs as Record<string, { unit?: string }>)[e.model]?.unit;
+      const units = unit === 'second' ? seconds : 1;
+      guard({ what: `${e.provider} ${e.model} video`, count: 1, usd: estimate(e.model, units) }, yes);
       const prov = provider(e.provider);
       if (!prov.video) throw new Error(`${e.provider} can't make video`);
       const pr = promptFor('animation', id, need('prompt'));
-      const job = await prov.video({ key: `animation__${id}`, prompt: pr.text, image: need('image'), endImage: args.end, seconds, model: e.model, input: e.input });
-      ledger({ kind: 'video', provider: e.provider, model: e.model, keys: [id], units: seconds, estUsd: estimate(e.model, seconds) });
+      const job = await prov.video({ key: `animation__${id}`, prompt: pr.text, image: need('image'), endImage: args.end, seconds, model: e.model, input: e.input, profile });
+      ledger({ kind: 'video', provider: e.provider, model: e.model, keys: [id], units, estUsd: estimate(e.model, units) });
       updateManifest('animation', id, (m) => { m.prompt = pr.file; m.refs = [args.image, args.end].filter(Boolean).map((f) => rel(path.resolve(f))); m.provider = e.provider; m.model = e.model; });
       const jobId = `${new Date().toISOString().slice(0, 10)}-animation-${id}`;
       writeJob({ id: jobId, kind: 'animation', created: new Date().toISOString(), job, ids: { [id]: id }, state: 'pending' });

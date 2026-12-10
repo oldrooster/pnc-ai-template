@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-animation-pip-walkside-minimax",
+  "kind": "animation",
+  "created": "2026-12-10T19:19:21.672Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a26165-599d-7c32-9e59-9142c4a3ceb1\",\"response_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a26165-599d-7c32-9e59-9142c4a3ceb1\",\"status_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a26165-599d-7c32-9e59-9142c4a3ceb1/status\",\"cancel_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a26165-599d-7c32-9e59-9142c4a3ceb1/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__pip-walkside-minimax"
+    ],
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
+  "ids": {
+    "pip-walkside-minimax": "pip-walkside-minimax"
+  },
+  "state": "done"
+}

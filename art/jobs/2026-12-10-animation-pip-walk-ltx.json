@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-animation-pip-walk-ltx",
+  "kind": "animation",
+  "created": "2026-12-10T10:33:50.011Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a25f84-3d22-7d33-82f6-7eb18dbe536b\",\"response_url\":\"https://queue.fal.run/fal-ai/ltx-2.3-22b/requests/01a25f84-3d22-7d33-82f6-7eb18dbe536b\",\"status_url\":\"https://queue.fal.run/fal-ai/ltx-2.3-22b/requests/01a25f84-3d22-7d33-82f6-7eb18dbe536b/status\",\"cancel_url\":\"https://queue.fal.run/fal-ai/ltx-2.3-22b/requests/01a25f84-3d22-7d33-82f6-7eb18dbe536b/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__pip-walk-ltx"
+    ],
+    "model": "fal-ai/ltx-2.3-22b/distilled/image-to-video"
+  },
+  "ids": {
+    "pip-walk-ltx": "pip-walk-ltx"
+  },
+  "state": "done"
+}

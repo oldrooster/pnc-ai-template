@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-animation-pip-walk-vidu",
+  "kind": "animation",
+  "created": "2026-12-10T10:33:58.466Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a25f84-5861-78f2-8cf8-6c05ff3cf936\",\"response_url\":\"https://queue.fal.run/fal-ai/vidu/requests/01a25f84-5861-78f2-8cf8-6c05ff3cf936\",\"status_url\":\"https://queue.fal.run/fal-ai/vidu/requests/01a25f84-5861-78f2-8cf8-6c05ff3cf936/status\",\"cancel_url\":\"https://queue.fal.run/fal-ai/vidu/requests/01a25f84-5861-78f2-8cf8-6c05ff3cf936/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__pip-walk-vidu"
+    ],
+    "model": "fal-ai/vidu/q3/image-to-video/turbo"
+  },
+  "ids": {
+    "pip-walk-vidu": "pip-walk-vidu"
+  },
+  "state": "done"
+}

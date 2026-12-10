@@ -6,3 +6,13 @@
 {"at":"2026-12-10T08:54:46.313Z","kind":"layers","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["shed-bench"],"units":3,"estUsd":0.0504}
 {"at":"2026-12-10T09:09:06.658Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["background__shed"],"units":2,"estUsd":0.0504}
 {"at":"2026-12-10T09:12:47.764Z","kind":"layers","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["shed"],"units":3,"estUsd":0.0756}
+{"at":"2026-12-10T09:54:37.186Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["character__pip"],"units":3,"estUsd":0.0504}
+{"at":"2026-12-10T10:33:47.751Z","kind":"video","provider":"fal","model":"fal-ai/longcat-video/distilled/image-to-video/480p","keys":["pip-walk-longcat"],"units":2,"estUsd":0.01}
+{"at":"2026-12-10T10:33:50.002Z","kind":"video","provider":"fal","model":"fal-ai/ltx-2.3-22b/distilled/image-to-video","keys":["pip-walk-ltx"],"units":1,"estUsd":0.06}
+{"at":"2026-12-10T10:33:54.072Z","kind":"video","provider":"fal","model":"fal-ai/wan/v2.2-a14b/image-to-video/turbo","keys":["pip-walk-wan"],"units":1,"estUsd":0.05}
+{"at":"2026-12-10T10:33:56.274Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-walk-minimax"],"units":2,"estUsd":0.05}
+{"at":"2026-12-10T10:33:58.458Z","kind":"video","provider":"fal","model":"fal-ai/vidu/q3/image-to-video/turbo","keys":["pip-walk-vidu"],"units":2,"estUsd":0.07}
+{"at":"2026-12-10T10:38:30.880Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-walk-minimax"],"units":2,"estUsd":0.05}
+{"at":"2026-12-10T19:16:26.052Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["edit__pip-side"],"units":2,"estUsd":0.0336}
+{"at":"2026-12-10T19:19:21.663Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-walkside-minimax"],"units":2,"estUsd":0.05}
+{"at":"2026-12-10T19:19:24.238Z","kind":"video","provider":"fal","model":"fal-ai/wan/v2.2-a14b/image-to-video/turbo","keys":["pip-walkside-wan"],"units":1,"estUsd":0.05}

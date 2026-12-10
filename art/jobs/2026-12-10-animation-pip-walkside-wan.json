@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-animation-pip-walkside-wan",
+  "kind": "animation",
+  "created": "2026-12-10T19:19:24.246Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a26165-637e-7703-a7bf-a92ad329312f\",\"response_url\":\"https://queue.fal.run/fal-ai/wan/requests/01a26165-637e-7703-a7bf-a92ad329312f\",\"status_url\":\"https://queue.fal.run/fal-ai/wan/requests/01a26165-637e-7703-a7bf-a92ad329312f/status\",\"cancel_url\":\"https://queue.fal.run/fal-ai/wan/requests/01a26165-637e-7703-a7bf-a92ad329312f/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__pip-walkside-wan"
+    ],
+    "model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo"
+  },
+  "ids": {
+    "pip-walkside-wan": "pip-walkside-wan"
+  },
+  "state": "done"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-animation-pip-walk-longcat",
+  "kind": "animation",
+  "created": "2026-12-10T10:33:47.760Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a25f84-33dc-72f2-ad59-b03163c4424a\",\"response_url\":\"https://queue.fal.run/fal-ai/longcat-video/requests/01a25f84-33dc-72f2-ad59-b03163c4424a\",\"status_url\":\"https://queue.fal.run/fal-ai/longcat-video/requests/01a25f84-33dc-72f2-ad59-b03163c4424a/status\",\"cancel_url\":\"https://queue.fal.run/fal-ai/longcat-video/requests/01a25f84-33dc-72f2-ad59-b03163c4424a/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__pip-walk-longcat"
+    ],
+    "model": "fal-ai/longcat-video/distilled/image-to-video/480p"
+  },
+  "ids": {
+    "pip-walk-longcat": "pip-walk-longcat"
+  },
+  "state": "done"
+}
