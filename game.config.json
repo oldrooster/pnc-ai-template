@@ -1,0 +1,72 @@
+{
+  "$comment": "Per-game settings, read by the engine (src/engine/config.ts) and the tools (tools/lib/config.ts). Change models and prices here, not in code.",
+  "id": "sample",
+  "title": "The Shed at the End of the Garden",
+  "resolution": { "width": 1920, "height": 1080 },
+  "pixelArt": false,
+  "locales": ["en"],
+  "saveKeyPrefix": "sample",
+
+  "art": {
+    "styleDoc": "design/style.md",
+    "styleReference": "art/masters/style/reference.png",
+    "backgroundFormat": "jpg",
+    "backgroundQuality": 85,
+    "itemSize": 144,
+    "itemOutlinePx": 2,
+    "characterFrame": 512,
+    "cutoutKey": "#ff00ff",
+    "quantize": { "colors": 256, "maxMeanDelta": 3.6, "maxP99Delta": 16 },
+    "pixel": null,
+    "$pixelExample": { "baseWidth": 320, "baseHeight": 180, "paletteColors": 32 }
+  },
+
+  "audio": {
+    "format": "mp3",
+    "sfxLoudnessDb": -20,
+    "musicLoudnessDb": -18,
+    "voiceLoudnessDb": -16,
+    "musicSeconds": 60,
+    "narratorVoice": ""
+  },
+
+  "providers": {
+    "$comment": "Which provider and model each kind of asset uses. `tools/gen` reads this; any entry can be overridden with --provider/--model.",
+    "background": { "provider": "gemini", "model": "gemini-nano-banana-3", "batch": true, "size": "2K", "$note": "2K master (repairs crop from it); the game copy is resized" },
+    "edit": { "provider": "gemini", "model": "gemini-nano-banana-3", "batch": true, "size": "1K" },
+    "layers": { "provider": "gemini", "model": "gemini-nano-banana-3", "batch": true, "size": "2K", "$note": "split a painting: background + one layer of every thing (img layers cuts it into props); tested in batch 2026-12-10" },
+    "prop": { "provider": "gemini", "model": "gemini-nano-banana-3", "transparent": true, "batch": true, "size": "1K", "$note": "real alpha (imageConfig.background TRANSPARENT)" },
+    "item": { "provider": "gemini", "model": "gemini-nano-banana-3", "transparent": true, "batch": true, "size": "1K" },
+    "character": { "provider": "gemini", "model": "gemini-nano-banana-3", "batch": true, "size": "1K", "$note": "opaque on flat magenta: video models need an opaque first frame" },
+    "draft": { "provider": "gemini", "model": "gemini-3.1-flash-lite-image", "batch": false, "size": "1K" },
+    "animation": { "provider": "fal", "model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video", "seconds": 5 },
+    "removeBg": { "provider": "fal", "model": "fal-ai/birefnet/v2" },
+    "voice": { "provider": "elevenlabs", "model": "eleven_v3" },
+    "sfx": { "provider": "elevenlabs", "model": "eleven_text_to_sound_v2" },
+    "music": { "provider": "elevenlabs", "model": "music_v1" }
+  },
+
+  "costs": {
+    "$comment": "Rough USD estimates for the budget guard and ledger. Check the providers' price pages and update. unit: image | second | char | call.",
+    "gemini-3-pro-image": { "unit": "image", "usd": 0.134, "batchUsd": 0.067 },
+    "gemini-nano-banana-3": { "unit": "image", "bySize": { "1K": 0.0336, "2K": 0.0504, "4K": 0.113, "8K": 0.3402 }, "usd": 0.0504, "batchFactor": 0.5, "$note": "standard USD per image by size (third-party figures 2026-12-09: check Google's pricing page); batch half; each layer of a split is billed as an image" },
+    "gemini-3.1-flash-image": { "unit": "image", "usd": 0.067, "batchUsd": 0.034 },
+    "gemini-3.1-flash-lite-image": { "unit": "image", "usd": 0.02, "batchUsd": 0.01 },
+    "fal-ai/kling-video/v2.5-turbo/pro/image-to-video": { "unit": "second", "usd": 0.07 },
+    "fal-ai/birefnet/v2": { "unit": "call", "usd": 0.0 },
+    "eleven_v3": { "unit": "char", "usd": 0.0002 },
+    "eleven_text_to_sound_v2": { "unit": "second", "usd": 0.012 },
+    "music_v1": { "unit": "second", "usd": 0.01 }
+  },
+
+  "budget": {
+    "$comment": "A request over either limit stops and asks for confirmation (rerun with --yes).",
+    "confirmAboveUsd": 1.0,
+    "confirmAboveCount": 4
+  },
+
+  "memory": {
+    "$comment": "iPad/iPhone Safari reloads the page silently above ~1-1.5 GB. Keep textures well under this.",
+    "maxTextureMB": 500
+  }
+}

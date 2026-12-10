@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.DS_Store
+*:Zone.Identifier
+*~
+__pycache__/
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Generation takes and scratch: only approved masters (art/masters, LFS) are kept
+art/takes/
+art/tmp/
+
+# Test output
+test-results/
+tools/test/shots/

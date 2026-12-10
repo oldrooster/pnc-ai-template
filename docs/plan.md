@@ -1,0 +1,37 @@
+# Plan
+
+## Phase 1: done (2026-12-09)
+- TS + Vite + Phaser 4.2 engine: data-driven rooms, polygon walk areas with pathfinding and perspective,
+  foreground props, verb coin, bag (drag to use/combine), dialogue (conditions, once, silent), speech with
+  voices, saves (slots, thumbnails, autosave), options, localisation, placeholders for all missing art,
+  debug overlay, cheats (T/I/F), in-game geometry editor (E).
+- Tools: `gen` (Gemini, fal, ElevenLabs; batch jobs, budget guard, ledger, manifest), `img`, `audio`,
+  `voice`, `strings`, `validate`, `doctor`, Playwright walkthrough and room tests.
+- Skills in `.claude/skills/`, design bible in `design/`, sample game (2 rooms, placeholders).
+
+## Done 2026-12-10
+- Nano Banana 3: `gen layers`, `gen image --transparent`, `img layers`; props can be tied to a hotspot.
+  Sample garden painted and split (hedge, oak, rake); shed bench made transparent. Bag drag fix.
+  Layers and transparency moved to generateContent so they run in batch (half price), tested.
+  All image kinds default to NB3 batch, costed by size. Grouped layers ("foreground", "props"): `img layers`
+  cuts each into pieces, sets depth, and links pickups to the hotspot they cover. Garden re-split
+  grouped (3 images, same result). Shed bench split into bench + its things (`--place`, `--detach`): pots,
+  twine, trowel and watering can are now pickups with icons cut from the same pieces.
+  Shed painted (layout guide -> 2K batch) and split: wheelbarrow, hose, lantern. Splits now default to
+  background + ONE layer of every thing (depth from screen edges / bottom edge). Fixed: `--n` with
+  Gemini made one picture; test-mode setTimeout loop slowed headless rendering to a crawl.
+
+## Phase 2: optional modules (from Bumbles), each one file in src/engine/modules/
+- [ ] **effects**: wind sway (foliage mask), dapple, motes, fog, rain, candles, fireflies, sunbeams.
+- [ ] **night**: day/night grading, `indoors`, `nightBackground`, painted night skies.
+- [ ] **world map**: fast travel between visited places.
+- [ ] **act cards**: act title cards, intro/cutscene scene.
+- [ ] **doors**: swinging doors cut from edits (`cut-door`), hinge top/bottom for hatches.
+- [ ] **close-ups**: readable documents.
+- [ ] reach animations (low/waist/mid/head/high) for picking things up.
+
+## Phase 3: polish
+- [ ] Hover/touch cursor art, UI art pass, title screen video loop.
+- [ ] `img cut-crop` / `paste-crop` (repair a painting with a crop edit) from Bumbles.
+- [ ] Headless memory budget per character sheet in validate.
+- [ ] itch.io zip script if needed.

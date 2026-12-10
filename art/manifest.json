@@ -1,0 +1,127 @@
+{
+  "background/garden": {
+    "kind": "background",
+    "id": "garden",
+    "takes": [
+      "art/takes/background/garden/2026-12-10T08-21-41-1.jpg"
+    ],
+    "updated": "2026-12-10T08:25:13.783Z",
+    "prompt": "art/prompts/background/garden.txt",
+    "refs": [
+      "art/masters/guide/garden.png"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/background/garden.jpg"
+  },
+  "background/shed": {
+    "kind": "background",
+    "id": "shed",
+    "takes": [
+      "art/takes/background/shed/2026-12-10T09-12-10-1.jpg"
+    ],
+    "updated": "2026-12-10T09:12:46.842Z",
+    "prompt": "art/prompts/background/shed.txt",
+    "refs": [
+      "art/masters/guide/shed.png"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/background/shed.jpg"
+  },
+  "layers/garden": {
+    "kind": "layers",
+    "id": "garden",
+    "takes": [],
+    "updated": "2026-12-10T08:56:16.546Z",
+    "master": "art/masters/layers/garden",
+    "output": [
+      "public/assets/backgrounds/garden.jpg",
+      "public/assets/props/garden/hedge.png",
+      "public/assets/props/garden/oak.png",
+      "public/assets/props/garden/rake.png"
+    ]
+  },
+  "layers/garden-grouped": {
+    "kind": "layers",
+    "id": "garden-grouped",
+    "takes": [
+      "art/takes/layers/garden-grouped/2026-12-10T08-55-54"
+    ],
+    "updated": "2026-12-10T08:55:54.682Z",
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "refs": [
+      "art/takes/background/garden/2026-12-10T08-21-41-1.jpg"
+    ]
+  },
+  "layers/shed": {
+    "kind": "layers",
+    "id": "shed",
+    "takes": [
+      "art/takes/layers/shed/2026-12-10T09-17-03"
+    ],
+    "updated": "2026-12-10T09:17:12.825Z",
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "refs": [
+      "art/masters/background/shed.jpg"
+    ],
+    "master": "art/masters/layers/shed",
+    "output": [
+      "public/assets/backgrounds/shed.jpg",
+      "public/assets/props/shed/wheelbarrow.png",
+      "public/assets/props/shed/hose.png",
+      "public/assets/props/shed/lantern.png"
+    ]
+  },
+  "layers/shed-bench": {
+    "kind": "layers",
+    "id": "shed-bench",
+    "takes": [
+      "art/takes/layers/shed-bench/2026-12-10T08-57-35"
+    ],
+    "updated": "2026-12-10T08:57:35.331Z",
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "refs": [
+      "art/takes/prop/bench/2026-12-10T08-29-55-1.png"
+    ]
+  },
+  "layers/shed/bench": {
+    "kind": "layers",
+    "id": "shed/bench",
+    "takes": [],
+    "updated": "2026-12-10T08:58:20.776Z",
+    "master": "art/masters/layers/shed/bench",
+    "output": [
+      "public/assets/props/shed/bench.png",
+      "public/assets/props/shed/pots.png",
+      "public/assets/props/shed/watering-can.png",
+      "public/assets/props/shed/twine.png",
+      "public/assets/props/shed/trowel.png"
+    ]
+  },
+  "prop/bench": {
+    "kind": "prop",
+    "id": "bench",
+    "takes": [
+      "art/takes/prop/bench/2026-12-10T08-29-55-1.png"
+    ],
+    "updated": "2026-12-10T08:43:13.236Z",
+    "prompt": "art/prompts/prop/bench.txt",
+    "refs": [],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3"
+  },
+  "prop/dryrun-check": {
+    "kind": "prop",
+    "id": "dryrun-check",
+    "takes": [],
+    "updated": "2026-12-10T09:43:40.563Z",
+    "prompt": "art/prompts/prop/dryrun-check.txt",
+    "refs": [],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3"
+  }
+}

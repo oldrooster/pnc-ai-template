@@ -1,0 +1,31 @@
+{
+  "name": "pnc-ai-template",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx tools/validate.ts",
+    "test": "tsx tools/test/run.ts",
+    "doctor": "tsx tools/doctor.ts",
+    "gen": "tsx tools/gen/cli.ts",
+    "img": "tsx tools/img/cli.ts",
+    "audio": "tsx tools/audio/cli.ts",
+    "voice": "tsx tools/voice/cli.ts",
+    "strings": "tsx tools/strings.ts"
+  },
+  "dependencies": {
+    "phaser": "^4.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

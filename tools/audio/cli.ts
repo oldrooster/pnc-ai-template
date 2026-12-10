@@ -1,0 +1,89 @@
+// AUDIO POST-PROCESSING with ffmpeg: trim silence, even out loudness (targets in game.config.json
+// `audio`), convert, and find a music track's fade so it loops cleanly.
+//
+//   npm run audio -- sfx <in> <name>          -> public/assets/sfx/<name>.mp3 (name may have folders: door/creak)
+//   npm run audio -- music <in> <name>        -> public/assets/music/<name>.mp3, fade-out trimmed so it loops
+//   npm run audio -- voice <in> <out> [--speed 1.1]
+//   npm run audio -- info <file>              length and loudness
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { loadConfig, ROOT } from '../lib/config';
+import { parseArgs } from '../lib/args';
+import { rel, updateManifest } from '../lib/art';
+
+const [cmd, ...rest] = process.argv.slice(2);
+const { pos, opt } = parseArgs(rest);
+const cfg = loadConfig();
+
+/** Run ffmpeg; returns its stderr (where it prints analysis). */
+function ff(args: string[]): string {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args], { encoding: 'utf8' });
+  if (r.error) throw new Error('ffmpeg is not installed: sudo apt install ffmpeg (npm run doctor)');
+  if (r.status !== 0 && !args.includes('null')) throw new Error(`ffmpeg failed: ${r.stderr.split('\n').slice(-3).join(' ')}`);
+  return r.stderr;
+}
+const measure = (args: string[]) => ff([...args, '-af', 'volumedetect', '-f', 'null', '-']);
+
+function info(file: string) {
+  const out = measure(['-i', file]);
+  const dur = out.match(/Duration: (\d+):(\d+):([\d.]+)/);
+  return {
+    seconds: dur ? Number(dur[1]) * 3600 + Number(dur[2]) * 60 + Number(dur[3]) : NaN,
+    mean: Number(out.match(/mean_volume: ([-\d.]+) dB/)?.[1]),
+    max: Number(out.match(/max_volume: ([-\d.]+) dB/)?.[1]),
+  };
+}
+
+/** Where a track starts fading out: the last 1-second window within 6 dB of the track's average. */
+function fadeStart(file: string): number {
+  const { seconds, mean } = info(file);
+  for (let s = Math.floor(seconds) - 1; s > seconds * 0.5; s--) {
+    const m = Number(measure(['-ss', String(s), '-t', '1', '-i', file]).match(/mean_volume: ([-\d.]+) dB/)?.[1]);
+    if (m > mean - 6) return Math.min(s + 1, seconds);
+  }
+  return seconds;
+}
+
+const lufs = (target: number) => `loudnorm=I=${target}:TP=-1.5:LRA=11`;
+const trimSilence = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse';
+
+function main() {
+  const [a, b] = pos;
+  switch (cmd) {
+    case 'sfx': {
+      if (!a || !b) throw new Error('sfx <in> <name>');
+      const out = path.join(ROOT, 'public/assets/sfx', `${b}.mp3`);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      ff(['-y', '-i', a, '-af', `${trimSilence},${lufs(cfg.audio.sfxLoudnessDb)}`, '-ar', '44100', '-b:a', '128k', out]);
+      updateManifest('sfx', b, (m) => (m.output = [rel(out)]));
+      const i = info(out);
+      return console.log(`Saved ${rel(out)} (${i.seconds.toFixed(2)} s, mean ${i.mean} dB). Step: { sound: '${b}.mp3' }`);
+    }
+    case 'music': {
+      if (!a || !b) throw new Error('music <in> <name>');
+      const out = path.join(ROOT, 'public/assets/music', `${b}.mp3`);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      const end = fadeStart(a);
+      ff(['-y', '-i', a, '-t', end.toFixed(2), '-af', `${lufs(cfg.audio.musicLoudnessDb)},afade=t=in:d=0.05`, '-ar', '44100', '-b:a', '160k', out]);
+      updateManifest('music', b, (m) => (m.output = [rel(out)]));
+      const i = info(out);
+      return console.log(`Saved ${rel(out)} (${i.seconds.toFixed(1)} s, fade trimmed at ${end.toFixed(1)} s, mean ${i.mean} dB). Room: music: '${b}.mp3'`);
+    }
+    case 'voice': {
+      if (!a || !b) throw new Error('voice <in> <out> [--speed 1.1]');
+      const speed = Number(opt('speed', '1'));
+      fs.mkdirSync(path.dirname(b), { recursive: true });
+      ff(['-y', '-i', a, '-af', `${trimSilence},${speed !== 1 ? `atempo=${speed},` : ''}${lufs(cfg.audio.voiceLoudnessDb)}`, '-ar', '44100', '-ac', '1', '-b:a', '96k', b]);
+      return console.log(`Saved ${b}`);
+    }
+    case 'info': {
+      if (!a) throw new Error('info <file>');
+      const i = info(a);
+      return console.log(`${a}: ${i.seconds.toFixed(2)} s, mean ${i.mean} dB, max ${i.max} dB`);
+    }
+    default:
+      console.log(fs.readFileSync(import.meta.filename, 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'));
+  }
+}
+try { main(); } catch (e) { console.error(`ERROR ${(e as Error).message}`); process.exit(1); }

@@ -1,0 +1,21 @@
+# Continuity
+
+> What's settled. Check before any new picture; add to it as things are approved.
+
+## Approved pictures
+| Asset | Master | Approved | Notes |
+|---|---|---|---|
+| garden props (hedge, oak, rake) | art/masters/layers/garden | 2026-12-10 | grouped split: foreground + props |
+| shed (background, wheelbarrow, hose, lantern) | art/masters/background/shed.jpg, art/masters/layers/shed | 2026-12-10 | layout guide art/masters/guide/shed.png |
+| shed bench + pots, twine, trowel, watering can | art/masters/layers/shed/bench | 2026-12-10 | bench picture split; items' icons cut from the same pieces |
+
+## Geography
+Which way is north in each outdoor room; what's visible from where.
+
+## Details to keep
+- (e.g. the shed door is green with a brass handle)
+- The shed: green plank door on the left, tools on hooks and a shelf (jars, the brass lantern) on the back
+  wall, a small window right of centre, cobwebs top right, a green hose hanging from the front beam, a
+  wheelbarrow and a compost sack bottom left (2026-12-10).
+- The shed bench: an iron vice on its left end; three terracotta pots, a ball of twine and a hand trowel on
+  top, a dented metal watering can on the lower shelf (2026-12-10).

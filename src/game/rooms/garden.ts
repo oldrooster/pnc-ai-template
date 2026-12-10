@@ -1,0 +1,75 @@
+// THE GARDEN (sample room). The shed's door is locked; its key is at the bottom of the pond, out of
+// reach until the rake is lengthened with the gnome's broom handle. Shapes and spots: garden.geo.json.
+import type { Room } from '../../engine/types';
+
+export const garden: Room = {
+  id: 'garden',
+  name: 'The Garden',
+  background: 'backgrounds/garden.jpg',
+  music: 'garden.mp3',
+  ambience: 'ambience/birdsong.mp3',
+  hotspots: [
+    { id: 'shed', name: 'shed', look: "My grandad's shed. The lantern's in there somewhere." },
+    {
+      id: 'shed-door',
+      name: 'shed door',
+      default: 'use',
+      walkTo: 'by-shed-door',
+      look: [
+        { if: 'shedUnlocked', steps: [{ say: "It's open now." }] },
+        { steps: [{ say: 'Locked. The key went missing last spring.' }] },
+      ],
+      use: [
+        { if: 'shedUnlocked', steps: [{ sound: 'door/creak.mp3' }, { goTo: 'shed', at: 'start' }] },
+        { steps: [{ say: "It's locked." }] },
+      ],
+      uses: [
+        {
+          item: 'key',
+          steps: [
+            { sound: 'door/unlock.mp3' },
+            { say: 'It fits!' },
+            { removeItem: 'key' },
+            { set: 'shedUnlocked' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pond',
+      name: 'pond',
+      walkTo: 'by-pond',
+      look: [
+        { unless: 'gotKey', steps: [{ say: 'Something glints at the bottom. A key?' }] },
+        { steps: [{ say: 'Just frogspawn now.' }] },
+      ],
+      use: "I'm not putting my arm in there. It's mostly frog.",
+      uses: [
+        { item: 'rake', steps: [{ say: "The rake's too short. So close." }] },
+        {
+          item: 'long-rake',
+          unless: 'gotKey',
+          steps: [
+            { say: 'Easy... easy...' },
+            { sound: 'water/splash.mp3' },
+            { giveItem: 'key' },
+            { set: 'gotKey' },
+            { say: 'Got it! The shed key.' },
+          ],
+        },
+      ],
+    },
+    { id: 'rake', name: 'rake', pickup: 'rake', look: 'A garden rake, leaning on the fence.' },
+    { id: 'gate', name: 'gate', look: "Home's that way. Not without the lantern." },
+    { id: 'oak', name: 'oak tree', walkTo: 'none', look: 'Grandad planted that oak. It has outlived three sheds.', use: "I'm not climbing it. I've met the squirrels." },
+  ],
+  characters: [{ id: 'gnome', at: 'gnome', face: 'left', talk: 'gnome', look: 'A garden gnome. He looks like he knows things.' }],
+  props: [
+    // Split from the painting with Nano Banana 3 layers (npm run gen -- layers; img layers), so each sits exactly
+    // where it was painted. Foreground: over everyone. The rake: people lower on screen than its foot pass in front.
+    { id: 'hedge', image: 'props/garden/hedge.png', x: 0, y: 844, layer: 'front' },
+    { id: 'oak', image: 'props/garden/oak.png', x: 969, y: 0, layer: 'front' },
+    { id: 'rake', image: 'props/garden/rake.png', x: 821, y: 561, layer: 722, hotspot: 'rake' },
+  ],
+  firstVisit: [{ say: "Right. Grandad's lantern is in the shed. How hard can it be?" }],
+};

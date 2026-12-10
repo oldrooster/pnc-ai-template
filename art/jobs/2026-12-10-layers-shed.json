@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-layers-shed",
+  "kind": "layers",
+  "created": "2026-12-10T09:12:54.372Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/arop8lmpc7yx5nquly5ligu4bogkt2mthqxe",
+    "keys": [
+      "layers__shed"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "layers__shed": "{\"names\":[\"background\",\"foreground\",\"props\"],\"source\":\"art/masters/background/shed.jpg\"}"
+  },
+  "state": "done"
+}

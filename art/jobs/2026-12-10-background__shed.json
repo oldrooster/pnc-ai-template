@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-background__shed",
+  "kind": "image",
+  "created": "2026-12-10T09:09:14.644Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/qsvhf3ivmrsr5796ra2lcoxm3k3f75hb8iyn",
+    "keys": [
+      "background__shed"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "background__shed": "background__shed"
+  },
+  "state": "done"
+}

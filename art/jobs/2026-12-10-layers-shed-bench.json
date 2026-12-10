@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-layers-shed-bench",
+  "kind": "layers",
+  "created": "2026-12-10T08:54:54.644Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/o74z3ymatsow5wasm7tv8bybwh9fsvmbg1qs",
+    "keys": [
+      "layers__shed-bench"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "layers__shed-bench": "{\"names\":[\"background\",\"bench\",\"props\"],\"source\":\"art/takes/prop/bench/2026-12-10T08-29-55-1.png\"}"
+  },
+  "state": "done"
+}

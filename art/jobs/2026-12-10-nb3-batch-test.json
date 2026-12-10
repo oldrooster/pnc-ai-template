@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-nb3-batch-test",
+  "kind": "test",
+  "created": "2026-12-10T08:37:39.027Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/1cx0rvp1re06fu716pi7sl06hkpa9p7k19i1",
+    "keys": [
+      "transparent-bench",
+      "layers-garden"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {},
+  "state": "done",
+  "note": "Batch test passed: transparent prop and 4-layer split both returned via batchGenerateContent in ~4 min. Results were inspected, not kept."
+}

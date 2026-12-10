@@ -1,0 +1,8 @@
+{"at":"2026-12-10T08:21:23.132Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":false,"keys":["background__garden"],"units":1,"estUsd":0.0504}
+{"at":"2026-12-10T08:29:39.010Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":false,"keys":["prop__bench"],"units":1,"estUsd":0.0504}
+{"at":"2026-12-10T08:23:14Z","kind":"layers","provider":"gemini","model":"gemini-nano-banana-3","keys":["garden"],"units":4,"estUsd":0.2016,"note":"probe script before gen layers existed"}
+{"at":"2026-12-10T08:37:00Z","kind":"test","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["transparent-bench","layers-garden"],"units":5,"estUsd":0.118,"note":"batch test: transparency + layer split via batchGenerateContent; both worked"}
+{"at":"2026-12-10T08:51:15.764Z","kind":"layers","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["garden-grouped"],"units":3,"estUsd":0.0756}
+{"at":"2026-12-10T08:54:46.313Z","kind":"layers","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["shed-bench"],"units":3,"estUsd":0.0504}
+{"at":"2026-12-10T09:09:06.658Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["background__shed"],"units":2,"estUsd":0.0504}
+{"at":"2026-12-10T09:12:47.764Z","kind":"layers","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["shed"],"units":3,"estUsd":0.0756}

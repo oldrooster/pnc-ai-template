@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-layers-garden-grouped",
+  "kind": "layers",
+  "created": "2026-12-10T08:51:23.510Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/cpgzb30om84wlwfzgsemm5ytpp05j92p5gr0",
+    "keys": [
+      "layers__garden-grouped"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "layers__garden-grouped": "{\"names\":[\"background\",\"foreground\",\"props\"],\"source\":\"art/takes/background/garden/2026-12-10T08-21-41-1.jpg\"}"
+  },
+  "state": "done"
+}

@@ -1,0 +1,54 @@
+# Lessons (from building Bumbles, Ravensgate and Sidney & Doug)
+
+Read the section you need; each is a mistake we've already paid for.
+
+## Phaser 4
+- Drawing onto a `DynamicTexture`/`RenderTexture` is queued until `.render()` is called.
+- Masks are filters: `obj.enableFilters(); obj.filters.external.addMask(maskObject, false, camera)`.
+  `setMask`, `createBitmapMask`, `createGeometryMask` don't work in WebGL; `preFX`/`postFX` are gone
+  (`obj.filters.internal` / `external`).
+- A blank where something should be, with no console error, is usually one of these.
+- `scene.sound`/`scene.music`-style names are taken on a Scene: don't name methods `sound`.
+
+## iPad / iPhone memory
+- Safari silently reloads the page at ~1-1.5 GB. Keep textures under `memory.maxTextureMB` (500).
+  `npm test -- --rooms` measures every room.
+- Crop sprite sheets to the character (`npm run img -- sheet` does); 512x512 frames of mostly empty
+  space cost hundreds of MB.
+- Load per room, free on leaving (the engine does). Voices load when said and are freed after.
+- Quantise sheets to 256 colours when it's invisible (mean change <= 3.6, worst 1% <= 16).
+
+## Pictures
+- **Layout guide last**: models take the shape of the last reference image. Style reference first.
+- Room paintings follow the guide closely but not exactly: measure the painting, not the guide.
+- Describe what's there, not "no X". Describe only what belongs in a sprite clip ("peers into a pot" drew a pot).
+- Edits: send **square crops**; a non-square crop to a Pro edit came back unchanged.
+- The cheap model is weak at counts and exact shapes: redo a failed edit on the better model rather than retrying the cheap one.
+- Every later fix goes into the full-size master first; the game file is remade from it.
+- Look at a painting at full size before judging it; contact sheets make painterly work look flat.
+- Magenta (#ff00ff) flood for cut-outs: ask the model to "paint almost the whole picture flat magenta,
+  keep only ...". Use `--strict` when the kept thing has purple or pink in it.
+- An idle needs a pose with the mouth closed, or every clip from it looks like talking.
+- Same feet line and scale for everyone; a sheet drawn bigger gets its own `scale`.
+- Gemini image models return one picture per request: `--n 3` sends 3 requests (fixed 2026-12-10).
+- Batch mode is half price. Keep every batch id findable (`art/jobs/`).
+- Foreground layers: paint them into the room, then split with Nano Banana 3 layers. It's aligned to the
+  pixel and the background behind is painted in. Better than magenta flooding, and better than separate props.
+  Put every thing in ONE layer (2026-12-10): each layer is billed as an image, and `img layers` cuts the
+  pieces apart and sets their depth anyway. A second layer only when things overlap. One screen-sized texture with two trees in it wastes iPad memory.
+- Never use an audio provider's image models (ElevenLabs images cost ~50x Gemini).
+
+## Testing
+- Never use Phaser's `fps.forceSetTimeOut` in tests (2026-12-10): headless Chrome's software GPU falls behind
+  the timer loop, frames back up and screenshots time out. requestAnimationFrame works headless.
+
+## Sound
+- SFX: always set the length; without it they're 0.5-2 s. One take; redo only if asked.
+- Music: generated tracks fade out at the end and come out loud: `npm run audio -- music` trims the fade
+  and evens the loudness so it loops.
+- Voices: one take per line. Delivery tags in `spoken` add ~15-20% characters (and cost).
+
+## Working
+- Leave work in flight findable from files; a new session won't have this one's memory.
+- Hints are subtle: characters never name the answer.
+- Never more than four dialogue choices at once.

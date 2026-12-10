@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run typecheck)",
+      "Bash(npm run validate:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run doctor)",
+      "Bash(npm run strings:*)",
+      "Bash(npm run img:*)",
+      "Bash(npm run audio:*)",
+      "Bash(npm run voice -- status)",
+      "Bash(npm run voice -- chunks:*)",
+      "Bash(npm run gen -- jobs)",
+      "Bash(npm run gen -- fetch:*)",
+      "Bash(npm run gen -- cost)",
+      "Bash(npm run gen -- master:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}
