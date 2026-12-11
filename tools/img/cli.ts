@@ -28,7 +28,8 @@
 //   npm run img -- loop <dir> [--min 8] [--max 16]               the best pair of frames to loop between
 //        (a walk cycle is two steps: ~10-14 frames at 12 fps; --max keeps the sheet small)
 //   npm run img -- sheet <dir> <out.png> [--from 3 --to 18] [--scale 0.6]   frames -> one cropped sheet + its
-//        AnimDef; --scale shrinks frames to their largest on-screen size (same --scale for all of a character's sheets)
+//        AnimDef; --scale shrinks frames to their largest on-screen size (same --scale for all of a character's sheets);
+//        --feet median for walkUp/walkDown (the ground line from the typical frame, not the lowest step)
 //   npm run img -- pixelate <in> <out> --width 320 --height 180 [--colors 32]
 //   npm run img -- info <file>
 import fs from 'node:fs';
@@ -209,7 +210,14 @@ async function sheet(dir: string, out: string) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await sharp({ create: { width: cols * fw, height: rows * fh, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(parts).png({ compressionLevel: 9 }).toFile(out);
   if (!has('no-quantize')) await quantize(out);
-  const feetY = y1 - y0; // the lowest opaque row: where the feet are
+  // Where the feet are. Default: the lowest opaque row of any frame (side walks: the planted foot). --feet
+  // median: the middle frame's lowest row, for walks towards/away from the camera, where the stepping boot
+  // travels down the picture: anchoring on its lowest point makes every other frame float (looks taller).
+  let feetY = y1 - y0;
+  if (opt('feet') === 'median') {
+    const lows = frames.map((f) => { const b = bbox(f, 16); return b ? b.y + b.h - 1 - y0 : feetY; }).sort((p, q) => p - q);
+    feetY = lows[Math.floor(lows.length / 2)];
+  }
   console.log(`Saved ${out}: ${frames.length} frames of ${fw}x${fh}, ${cols * fw}x${rows * fh} (${((cols * fw * rows * fh * 4) / 1048576).toFixed(1)} MB in memory)`);
   console.log(`AnimDef: { sheet: '${rel(out).replace(/^public\/assets\//, '')}', frameWidth: ${fw}, frameHeight: ${fh}, frames: ${frames.length}, frameRate: 12, feetY: ${feetY} }`);
 }

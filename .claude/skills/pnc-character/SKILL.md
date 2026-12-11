@@ -69,10 +69,15 @@ shape decides how many pixels land on the character: at 480p, 16:9 gives a figur
    (crops to the character, prints the AnimDef with `feetY`). **--scale**: frames are ~650 px tall but the
    screen shows at most `character scale x nearScale x height` (Pip: ~380 px): oversized frames cost ~3x the
    memory. Use the same S for all of a character's sheets (Pip: 0.6, five sheets 25 MB instead of ~70).
+   walkUp/walkDown: add `--feet median`. The stepping boot travels down the picture, and anchoring on its
+   lowest point made Pip float up to 23 px and look 4-6% taller than idle (2026-12-11).
 7. Paste the AnimDefs into `characters.ts` under `animations`; set the character's `scale` for its height
    on screen (divide by S). Walk `frameRate` so feet don't slide: foot pixels per frame x frameRate x
    scale = walkSpeed. Measure the planted foot (its x along the bottom rows, frame to frame): Wan's
    in-place walk shuffled (~10 px/frame), MiniMax strode (~22 px/frame, full-size frames).
+8. Same height in every sheet: compare the head's average height above `feetY` with idle's (per frame:
+   feetY minus the top opaque row) and set the sheet's own `scale` to idle / that (Pip's walkUp 0.984,
+   walkDown 0.982). Otherwise switching idle -> walk makes the character pop bigger or smaller.
 
 A full set (4 poses x 2 takes + 5 clips) cost ~$0.35 for Pip. Which model: `docs/providers.md` (MiniMax H3
 turbo, the default, made all of Pip's sheets; the cheapest ones only fidgeted; Wan turbo shuffled).

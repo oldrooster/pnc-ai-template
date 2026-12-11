@@ -27,7 +27,8 @@ Poses (NB3 edits of the master, 9:16, take 1 of 2 each; 2026-12-11): art/masters
 padded to 75% height as art/masters/character/pip-<pose>-video-start.png (`img pad`).
 Animations (MiniMax H3 turbo, approved clips in art/masters/animation/, sheets at `--scale 0.6`):
 - walk: pip-walk.mp4 frames 7-19, 15 fps, walkSpeed 190 (approved by the user 2026-12-11)
-- walkUp: pip-walkUp.mp4 frames 4-15; walkDown: pip-walkDown.mp4 frames 8-19 (14 fps)
+- walkUp: pip-walkUp.mp4 frames 4-15; walkDown: pip-walkDown.mp4 frames 8-19 (14 fps; `--feet median`,
+  scale 0.984 / 0.982 to match idle's height: fixed 2026-12-11 after Pip seemed to grow walking up/down)
 - idle: pip-idle.mp4 frames 0-25; talk: pip-talk.mp4 frames 0-25 (12 fps; lively gestures)
 Prompts: art/prompts/animation/pip-{walk-side,walkUp,walkDown,idle,talk}.txt.
 

@@ -26,8 +26,9 @@ export const characters: Record<string, Character> = {
       idle: { sheet: 'characters/pip/idle.png', frameWidth: 163, frameHeight: 393, frames: 26, frameRate: 12, feetY: 388 },
       talk: { sheet: 'characters/pip/talk.png', frameWidth: 196, frameHeight: 394, frames: 26, frameRate: 12, feetY: 389 },
       walk: { sheet: 'characters/pip/walk.png', frameWidth: 206, frameHeight: 392, frames: 13, frameRate: 15, feetY: 387 },
-      walkUp: { sheet: 'characters/pip/walkUp.png', frameWidth: 175, frameHeight: 415, frames: 12, frameRate: 14, feetY: 410 },
-      walkDown: { sheet: 'characters/pip/walkDown.png', frameWidth: 171, frameHeight: 407, frames: 12, frameRate: 14, feetY: 402 },
+      // walkUp/walkDown: --feet median (the stepping boot travels down the picture), and scaled to idle's height
+      walkUp: { sheet: 'characters/pip/walkUp.png', frameWidth: 175, frameHeight: 415, frames: 12, frameRate: 14, feetY: 398, scale: 0.984 },
+      walkDown: { sheet: 'characters/pip/walkDown.png', frameWidth: 171, frameHeight: 407, frames: 12, frameRate: 14, feetY: 397, scale: 0.982 },
     },
   },
   gnome: {

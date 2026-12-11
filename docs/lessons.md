@@ -56,6 +56,9 @@ Read the section you need; each is a mistake we've already paid for.
   memory. `img sheet --scale 0.6` took Pip's five sheets from ~70 MB to 25 MB (2026-12-11).
 - Same start and end frame makes MiniMax loop idles and talks almost perfectly (end vs start under 1.1):
   use the whole clip. Walks: one cycle with `img loop --max 16`.
+- Walks towards/away from the camera need `img sheet --feet median`: the lowest pixel of any frame is the
+  stepping boot mid-stride, and anchoring there made Pip float and look 4-6% taller than idle. Then match
+  each sheet's head height above the feet to idle's with the sheet's `scale` (Pip: 0.984 / 0.982).
 - MiniMax overacts talk ("one small hand gesture" became two hands and a wink): say what stays still.
 - Measure the planted foot before setting walkSpeed: Wan's in-place walk shuffled (~10 px/frame), MiniMax
   strode (~22 px/frame at 12 fps, Pip's walkSpeed 190 at 15 fps).
