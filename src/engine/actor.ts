@@ -10,6 +10,7 @@ import { animsToLoad, hasTexture, sheetKey } from './assets';
 import { placeholderCharacter, PH_FRAMES } from './placeholders';
 import { scaleAt } from './nav';
 import type { RoomGeo } from './types';
+import { gameSpeed } from './speed';
 
 export class Actor {
   sprite: Phaser.GameObjects.Sprite;
@@ -131,7 +132,7 @@ export class Actor {
         this.play(this.has(anim) ? anim : 'walk');
         // Speed shrinks with distance into the room, so steps look the same size.
         const midScale = scaleAt((this.y + to.y) / 2, this.geo.scale);
-        const speed = (speedOverride ?? this.def.walkSpeed ?? 420) * midScale * (TEST ? 8 : 1);
+        const speed = (speedOverride ?? this.def.walkSpeed ?? 420) * midScale * gameSpeed() * (TEST ? 8 : 1); // gameSpeed: the Options slider
         this.walkTween = this.scene.tweens.add({
           targets: this.sprite,
           x: to.x,

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx tools/validate.ts",
     "test": "tsx tools/test/run.ts",
+    "snap": "tsx tools/test/snap.ts",
     "doctor": "tsx tools/doctor.ts",
     "gen": "tsx tools/gen/cli.ts",
     "img": "tsx tools/img/cli.ts",

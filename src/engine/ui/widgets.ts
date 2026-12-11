@@ -50,3 +50,38 @@ export function textButton(scene: Phaser.Scene, x: number, y: number, label: str
   bg.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, e: Phaser.Types.Input.EventData) => e.stopPropagation());
   return { bg, t, destroy: () => { bg.destroy(); t.destroy(); } };
 }
+
+/** A slider in a menu: a label with the value, a track and a knob. Drag or tap anywhere on the track; the
+ *  value snaps to `step`. `onChange` runs while dragging (live), `onDone` when the finger lifts. */
+export function slider(scene: Phaser.Scene, x: number, y: number, o: {
+  label: (v: number) => string; value: number; min: number; max: number; step: number;
+  onChange: (v: number) => void; onDone?: (v: number) => void; w?: number; depth?: number;
+}) {
+  const w = o.w ?? 620 * UI, depth = o.depth ?? DEPTH.modal + 1;
+  const left = x - w / 2, ty = y + 26 * UI;
+  const text = scene.add.text(x, y - 22 * UI, o.label(o.value), { fontFamily: theme.uiFont, fontSize: `${Math.round(theme.buttonPx)}px`, color: theme.text })
+    .setOrigin(0.5).setScrollFactor(0).setDepth(depth + 1);
+  const track = scene.add.rectangle(left, ty, w, 10 * UI, 0x2c2742, 1).setOrigin(0, 0.5).setStrokeStyle(2 * UI, theme.rim).setScrollFactor(0).setDepth(depth);
+  const fill = scene.add.rectangle(left, ty, 1, 10 * UI, theme.rim, 1).setOrigin(0, 0.5).setScrollFactor(0).setDepth(depth);
+  const knob = scene.add.circle(left, ty, 22 * UI, theme.rimHot, 1).setStrokeStyle(3 * UI, 0x000000).setScrollFactor(0).setDepth(depth + 1);
+  // A tall invisible hit area, so it's easy to grab on a touch screen.
+  const hit = scene.add.rectangle(left, ty, w, 90 * UI, 0, 0).setOrigin(0, 0.5).setScrollFactor(0).setDepth(depth + 2).setInteractive({ useHandCursor: true });
+  let value = o.value, dragging = false;
+  const show = () => {
+    const f = (value - o.min) / (o.max - o.min);
+    knob.x = left + f * w; fill.width = Math.max(1, f * w); text.setText(o.label(value));
+  };
+  const setFrom = (px: number) => {
+    const f = Math.min(1, Math.max(0, (px - left) / w));
+    const v = Math.round((o.min + f * (o.max - o.min)) / o.step) * o.step;
+    const nv = Math.round(v * 1000) / 1000;
+    if (nv !== value) { value = nv; show(); o.onChange(value); }
+  };
+  const stop = (e?: Phaser.Types.Input.EventData) => { e?.stopPropagation(); if (dragging) { dragging = false; o.onDone?.(value); } };
+  hit.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, e: Phaser.Types.Input.EventData) => { e.stopPropagation(); dragging = true; setFrom(p.x); });
+  hit.on('pointermove', (p: Phaser.Input.Pointer) => { if (dragging && p.isDown) setFrom(p.x); });
+  hit.on('pointerup', (_p: Phaser.Input.Pointer, _x: number, _y: number, e: Phaser.Types.Input.EventData) => stop(e));
+  hit.on('pointerout', () => stop());
+  show();
+  return { destroy: () => { [text, track, fill, knob, hit].forEach((g) => g.destroy()); } };
+}

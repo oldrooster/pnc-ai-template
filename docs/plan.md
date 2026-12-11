@@ -27,7 +27,19 @@
   `img frames` falls back to the browser without ffmpeg; `img check-frames`; `img loop --max`.
 - Pip's full set: idle, talk, walk, walkUp, walkDown (MiniMax H3 turbo, all poses padded to 75%), sheets at
   --scale 0.6 (25 MB). `img pad`, `img sheet --scale`. Skill rewritten from the run (~$0.35 a character).
-- Next: the gnome with the same recipe; a calmer talk variant if the lively one is too much under speech.
+- Scene clips (pnc-scene-clip): `npm run snap` (a square of the game, `--check` plays the result), `gen video
+  --set resolution=768P`, `img scene-clip` (align, per-frame exposure fix, motion mask, full-res rectangle, WebP atlas), the `clip` step and
+  room `clips`. First: Pip fishing the key from the pond (16:9 centred on Pip, MiniMax 768P, 6 s, ~$0.24 a take; full resolution, opaque rectangle, near-lossless WebP atlas: ~97 MB in memory, 14.5 MB download).
+- Pip's sheets padded so the feet are at the frame centre (no slide between idle/talk/walk); `img sheet`
+  does it, `img centre-feet` for older sheets. by-pond spot nudged 5 px to keep the pond clip lined up.
+- Scene clips: an opaque rectangle (per-pixel masks left speckles; `--mask` keeps them), near-lossless WebP pages
+  (lossy q90 and a spatially varying colour fix caused soft, colour-bled frames in the game).
+- Options: a game speed slider (animations + walking, 50-200%), `slider()` widget. Pip walkSpeed 190 -> 250
+  (he moonwalked: stride measured at the toe now).
+- `img defringe` (in `img sheet` too): Pip's sheets had a magenta rim on 70-84% of edge pixels; now none.
+- Key colour per character: magenta default, green or blue chosen from the prompt (pnc-character section 0);
+  `tools/img/key.ts` detects it everywhere. The gnome: idle + talk on green (~$0.15), artFacing right.
+- Next: a calmer talk variant if the lively one is too much under speech.
 
 ## Phase 2: optional modules (from Bumbles), each one file in src/engine/modules/
 - [ ] **effects**: wind sway (foliage mask), dapple, motes, fog, rain, candles, fireflies, sunbeams.

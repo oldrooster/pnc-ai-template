@@ -6,6 +6,8 @@
 | Asset | Master | Approved | Notes |
 |---|---|---|---|
 | garden props (hedge, oak, rake) | art/masters/layers/garden | 2026-12-10 | grouped split: foreground + props |
+| garden clip fish-key (Pip rakes the pond) | art/masters/clips/fish-key | 2026-12-11 | 16:9 snap centred on Pip at by-pond, rake prop hidden; MiniMax 768P 6 s; re-made with the gnome's art |
+| the gnome (idle, talk) | art/masters/character/gnome.jpg | 2026-12-11 | green key; sheets at --scale 0.4 |
 | shed (background, wheelbarrow, hose, lantern) | art/masters/background/shed.jpg, art/masters/layers/shed | 2026-12-10 | layout guide art/masters/guide/shed.png |
 | shed bench + pots, twine, trowel, watering can | art/masters/layers/shed/bench | 2026-12-10 | bench picture split; items' icons cut from the same pieces |
 

@@ -85,3 +85,9 @@ on-model first time, all overfilled (84-87%) and padded to 75% with `img pad`. C
 | talk (three-quarter) | size 1.0%, end vs start 0.7, legs 3.0 | Mouth moves; bigger gestures than asked (both hands, a wink) |
 
 Pip's whole set (poses + 5 clips) cost ~$0.35.
+
+### Scene clips with MiniMax H3 turbo 768P (2026-12-11)
+A 768x768 snap of the game as start and end frame, 6 s, `--set resolution=768P`: ~$0.24, 768x768 back,
+~6.5 s at 24 fps, camera locked (lined up 0,0). It acted the whole prompt in order (lift the rake, fish,
+pocket the key, step back) and ended on the start pose. Exposure drifted ~5 levels darker (fixed per frame by
+`img scene-clip`). 16:9 (1366x768 snap): 1344x768 back, centre-cropped 11 px a side; also good.

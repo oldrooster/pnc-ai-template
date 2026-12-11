@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-11-character__gnome",
+  "kind": "image",
+  "created": "2026-12-11T08:28:17.854Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/za7y5qv4ni28c36i30y5aq27ogcfbsccvllv",
+    "keys": [
+      "character__gnome",
+      "character__gnome~2",
+      "character__gnome~3"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "character__gnome": "character__gnome"
+  },
+  "state": "done"
+}

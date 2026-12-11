@@ -2,8 +2,8 @@
 // is stripped by sharp). Sizes and thresholds come from game.config.json `art`.
 //
 //   npm run img -- bg <master> --id garden [--width 2560]       room painting -> public/assets/backgrounds/<id>.jpg
-//   npm run img -- cutout <in> <out> [--key #ff00ff] [--tol 90] [--room-width 1920] [--strict]
-//        Key out a flat magenta background (a foreground prop painted on magenta, or a room-painting edit with
+//   npm run img -- cutout <in> <out> [--key magenta|green|blue|#hex] [--tol 90] [--room-width 1920] [--strict]
+//        Key out a flat key-colour background (found from the border unless --key; see tools/img/key.ts) (a foreground prop painted on magenta, or a room-painting edit with
 //        everything but the prop flooded magenta), trim, and print where it goes. With --room-width the input
 //        is a whole room painting: the prop is scaled to the room and its x/y are printed for the room's `props`.
 //   npm run img -- trim <in> <out> [--room-width 1920]           same, for an image that already has transparency
@@ -24,12 +24,20 @@
 //        height, centred, same canvas (video start frames: models bob and zoom, keep room)
 //   npm run img -- check-frames <dir>                            judge an animation clip: background, size, drift,
 //        feet line, loop, leg motion (one line of numbers)
-//   npm run img -- key-frames <dir> [--key #ff00ff] [--tol 90]   cutout every frame in a folder, in place
+//   npm run img -- key-frames <dir> [--key magenta|green|blue] [--tol 90]   cutout every frame in a folder, in place
 //   npm run img -- loop <dir> [--min 8] [--max 16]               the best pair of frames to loop between
 //        (a walk cycle is two steps: ~10-14 frames at 12 fps; --max keeps the sheet small)
 //   npm run img -- sheet <dir> <out.png> [--from 3 --to 18] [--scale 0.6]   frames -> one cropped sheet + its
 //        AnimDef; --scale shrinks frames to their largest on-screen size (same --scale for all of a character's sheets);
 //        --feet median for walkUp/walkDown (the ground line from the typical frame, not the lowest step)
+//   npm run img -- scene-clip <video|frames-dir> --snap art/takes/clips/<id> --out public/assets/clips/<room>/<id>
+//        [--scale 1] [--fps 12] [--from N --to N] [--threshold 40] [--grow 3] [--edge 12] [--webp near|lossless|90] [--no-colour] [--mask]
+//        a video made from an `npm run snap` box -> an atlas (<id>.json + <id>-N.webp pages): the rectangle around what moves, lined up and colour-matched
+//        to the painting, plus the room's `clips` entry (pnc-scene-clip). Writes preview.jpg in the snap folder.
+//   npm run img -- defringe <png...> [--band 3]                  remove a key-colour halo from cut-out edges, in place
+//        (edge pixels take the clean colour just inside; img sheet does it itself)
+//   npm run img -- centre-feet <sheet.png> --frame 163x393 --frames 26 --feet 388   pad an older sheet's frames so
+//        the feet are at the frame centre (img sheet does it already): idle/talk/walk then don't slide on a switch
 //   npm run img -- pixelate <in> <out> --width 320 --height 180 [--colors 32]
 //   npm run img -- info <file>
 import fs from 'node:fs';
@@ -41,6 +49,8 @@ import { rel, updateManifest } from '../lib/art';
 import { parseArgs } from '../lib/args';
 import { islands, bestHotspot, roomHotspots, detach } from './islands';
 import { browserFrames, checkFrames } from './clip';
+import { sceneClip } from './sceneclip';
+import { parseKey, keyName, leanOf, despill, detectKey, edgeKey } from './key';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const { pos, opt, has } = parseArgs(rest);
@@ -53,24 +63,52 @@ async function rgba(file: string | Buffer): Promise<Raw> {
   return { data, width: info.width, height: info.height };
 }
 const toPng = (r: Raw) => sharp(r.data, { raw: { width: r.width, height: r.height, channels: 4 } }).png();
-const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.replace('#', '').padStart(6, '0').slice(i - 1, i + 1), 16));
+
+/** Remove the key colour's halo from a cut-out's edge. Keying leaves edge pixels part-blended with the
+ *  background (Pip's sheets: 70-84% of edge pixels magenta-tinted, by ~60 levels, from video compression).
+ *  In the band of `band` px next to transparency, each pixel's lean towards the key (key.ts; magenta:
+ *  min(R,B) - G) is taken off the key's channels: a pink rim turns back into the colour under it and a
+ *  purple-black ink line back into black. The key: given, or the one the edge pixels lean towards. (Borrowing the colour from further in was tried: it painted over the ink outline, 2026-12-11.)
+ *  The inside of the figure is never touched. Returns pixels fixed. */
+function defringe(r: Raw, keyIn: number[] | null = null, band = 3, tint = 8) {
+  const { data: d, width: W, height: H } = r;
+  const key = keyIn ?? edgeKey(d, W, H); // auto: the key the edge leans towards
+  if (!key) return 0;
+  const lean = leanOf(key);
+  // Distance (in px, up to band) from transparency, by repeated 4-neighbour passes.
+  const far = band + 1, dist = new Uint8Array(W * H).fill(far);
+  for (let k = 0; k < W * H; k++) if (d[k * 4 + 3] < 16) dist[k] = 0;
+  for (let step = 1; step <= band; step++) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const k = y * W + x;
+      if (dist[k] !== far) continue;
+      if ((x > 0 && dist[k - 1] === step - 1) || (x < W - 1 && dist[k + 1] === step - 1) || (y > 0 && dist[k - W] === step - 1) || (y < H - 1 && dist[k + W] === step - 1)) dist[k] = step;
+    }
+  }
+  let fixed = 0;
+  for (let k = 0; k < W * H; k++) {
+    if (dist[k] === 0 || dist[k] > band) continue;
+    const i = k * 4, sp = lean(d[i], d[i + 1], d[i + 2]);
+    if (sp <= tint) continue;
+    despill(d, i, key, sp); fixed++;
+  }
+  return fixed;
+}
 
 /** Make pixels near the key colour transparent, with a soft edge and the colour cast removed from edges. */
 function keyOut(r: Raw, key: number[], tol: number, strict: boolean) {
-  const d = r.data;
+  const d = r.data, lean0 = leanOf(key);
   for (let i = 0; i < d.length; i += 4) {
     const [R, G, B] = [d[i], d[i + 1], d[i + 2]];
     const dist = Math.hypot(R - key[0], G - key[1], B - key[2]);
-    // Magenta-ish: strong red and blue, weak green. --strict only keys the very flat colour (purple subjects).
-    const magentaness = Math.min(R, B) - G;
+    // Leaning towards the key (magenta: strong red and blue, weak green; see key.ts). --strict only keys the
+    // very flat colour (a subject close to the key: better, put it on another key).
+    const lean = lean0(R, G, B);
     if (dist < tol * (strict ? 0.5 : 1)) d[i + 3] = 0;
-    else if (dist < tol * 1.8 && magentaness > (strict ? 120 : 60)) {
+    else if (dist < tol * 1.8 && lean > (strict ? 120 : 60)) {
       const a = Math.min(1, (dist - tol) / (tol * 0.8));
       d[i + 3] = Math.round(d[i + 3] * a);
-      // despill: pull red and blue down towards green
-      const g = d[i + 1];
-      d[i] = Math.round(g + (d[i] - g) * a);
-      d[i + 2] = Math.round(g + (d[i + 2] - g) * a);
+      despill(d, i, key, Math.round(lean * (1 - a))); // pull the key's channels down towards the others
     }
   }
 }
@@ -194,6 +232,9 @@ async function sheet(dir: string, out: string) {
     const m = await sharp(f).metadata();
     return rgba(await sharp(f).resize(Math.round(m.width! * k), Math.round(m.height! * k)).png().toBuffer());
   }));
+  // No key-colour halo round the character (img defringe): the key given, or the one the edges lean to.
+  const fringeKey = parseKey(opt('key')) ?? edgeKey(frames[0].data, frames[0].width, frames[0].height);
+  for (const f of frames) defringe(f, fringeKey);
   // One crop box for all frames (so the character doesn't jump), a few px padding.
   let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
   for (const f of frames) { const b = bbox(f, 16); if (b) { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w - 1); y1 = Math.max(y1, b.y + b.h - 1); } }
@@ -218,8 +259,40 @@ async function sheet(dir: string, out: string) {
     const lows = frames.map((f) => { const b = bbox(f, 16); return b ? b.y + b.h - 1 - y0 : feetY; }).sort((p, q) => p - q);
     feetY = lows[Math.floor(lows.length / 2)];
   }
-  console.log(`Saved ${out}: ${frames.length} frames of ${fw}x${fh}, ${cols * fw}x${rows * fh} (${((cols * fw * rows * fh * 4) / 1048576).toFixed(1)} MB in memory)`);
-  console.log(`AnimDef: { sheet: '${rel(out).replace(/^public\/assets\//, '')}', frameWidth: ${fw}, frameHeight: ${fh}, frames: ${frames.length}, frameRate: 12, feetY: ${feetY} }`);
+  const cw = await centreFeet(out, fw, fh, frames.length, feetY); // so switching sheets doesn't slide the character
+  const crows = Math.ceil(frames.length / Math.max(1, Math.floor(4096 / cw))), ccols = Math.ceil(frames.length / crows);
+  console.log(`Saved ${out}: ${frames.length} frames of ${cw}x${fh}, ${ccols * cw}x${crows * fh} (${((ccols * cw * crows * fh * 4) / 1048576).toFixed(1)} MB in memory)`);
+  console.log(`AnimDef: { sheet: '${rel(out).replace(/^public\/assets\//, '')}', frameWidth: ${cw}, frameHeight: ${fh}, frames: ${frames.length}, frameRate: 12, feetY: ${feetY} }`);
+}
+
+/** Pad a character sheet's frames so the feet are at the frame's centre. The engine stands a character on
+ *  the frame's centre (origin x 0.5, mirrored around it too), but each sheet is cropped to its own motion: a
+ *  talk's hand gestures widen one side, so idle and talk had the feet ~6 px apart and Pip slid on every switch.
+ *  The feet x = the median over frames of the opaque pixels' centre in the 40 rows above feetY. */
+async function centreFeet(file: string, fw: number, fh: number, frames: number, feetY: number) {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const cols = Math.floor(info.width / fw);
+  const at = (f: number) => ({ ox: (f % cols) * fw, oy: Math.floor(f / cols) * fh });
+  const xs: number[] = [];
+  for (let f = 0; f < frames; f++) {
+    const { ox, oy } = at(f); let sx = 0, n = 0;
+    for (let y = Math.max(0, feetY - 40); y <= Math.min(fh - 1, feetY); y++) for (let x = 0; x < fw; x++) if (data[((oy + y) * info.width + ox + x) * 4 + 3] > 128) { sx += x; n++; }
+    if (n) xs.push(sx / n);
+  }
+  if (!xs.length) return fw;
+  const fx = Math.round(xs.sort((a, b) => a - b)[xs.length >> 1]);
+  const half = Math.max(fx, fw - fx), nw = half * 2, left = half - fx; // new width, padding on the left
+  if (nw === fw && left === 0) return fw;
+  const rows = Math.ceil(frames / Math.max(1, Math.floor(4096 / nw))), ncols = Math.ceil(frames / rows);
+  const parts = await Promise.all(Array.from({ length: frames }, async (_, f) => {
+    const { ox, oy } = at(f);
+    return { input: await sharp(file).extract({ left: ox, top: oy, width: fw, height: fh }).png().toBuffer(), left: (f % ncols) * nw + left, top: Math.floor(f / ncols) * fh };
+  }));
+  const buf = await sharp({ create: { width: ncols * nw, height: rows * fh, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(parts).png({ compressionLevel: 9 }).toBuffer();
+  fs.writeFileSync(file, buf);
+  if (!has('no-quantize')) await quantize(file);
+  console.log(`Feet centred: they were at x ${fx} of ${fw}; frames now ${nw} wide (${left} px added on the left, ${nw - fw - left} on the right)`);
+  return nw;
 }
 
 async function loop(dir: string) {
@@ -263,7 +336,9 @@ async function main() {
     case 'cutout': {
       if (!a || !b) throw new Error('cutout <in> <out>');
       const r = await rgba(a);
-      keyOut(r, hex(opt('key', art.cutoutKey)!), Number(opt('tol', '90')), has('strict'));
+      const key = parseKey(opt('key')) ?? await detectKey(a);
+      keyOut(r, key, Number(opt('tol', '90')), has('strict'));
+      console.log(`Key: ${keyName(key)}`);
       return placeTrimmed(r, b);
     }
     case 'layers': {
@@ -359,12 +434,48 @@ async function main() {
       }
       return console.log(`${frameFiles(b).length} frames in ${b}`);
     }
+    case 'defringe': {
+      // Cut-outs (sprite sheets, props) with a halo of the key colour: fixed in place. img sheet does it itself.
+      if (!pos.length) throw new Error('defringe <png> [more.png ...] [--band 3]');
+      for (const f of pos) {
+        const r = await rgba(f);
+        const n = defringe(r, parseKey(opt('key')), Number(opt('band', '3')));
+        await toPng(r).png({ compressionLevel: 9 }).toFile(f + '.tmp');
+        fs.renameSync(f + '.tmp', f);
+        if (!has('no-quantize')) await quantize(f);
+        console.log(`${f}: ${n} edge pixels defringed`);
+      }
+      return;
+    }
+    case 'centre-feet': {
+      // An existing sheet: pad its frames so the feet are at the centre (img sheet now does this itself).
+      const [fw, fh] = (opt('frame') ?? '').split('x').map(Number);
+      if (!a || !fw || !fh || !opt('frames') || !opt('feet')) throw new Error('centre-feet <sheet.png> --frame 163x393 --frames 26 --feet 388');
+      const nw = await centreFeet(a, fw, fh, Number(opt('frames')), Number(opt('feet')));
+      return console.log(`frameWidth: ${nw}`);
+    }
+    case 'scene-clip': {
+      const snap = opt('snap'), out = opt('out');
+      if (!a || !snap || !out) throw new Error('scene-clip <video|frames-dir> --snap <snap dir> --out <public/assets/clips/room/id>');
+      let dir = a;
+      if (!fs.statSync(a).isDirectory()) { // a video: decode it into the snap folder first
+        dir = path.join(snap, 'frames'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+        if (hasFfmpeg()) ffmpeg('-i', a, '-vf', `fps=${opt('fps', '12')}`, path.join(dir, 'f%04d.png'));
+        else await browserFrames(a, dir, Number(opt('fps', '12')));
+      }
+      return sceneClip(frameFiles(dir), snap, out, {
+        scale: Number(opt('scale', '1')), threshold: Number(opt('threshold', '40')), grow: Number(opt('grow', '3')),
+        feather: Number(opt('feather', '16')), from: Number(opt('from', '0')), to: opt('to') ? Number(opt('to')) : undefined,
+        preview: path.join(snap, 'preview.jpg'), mask: has('mask'), edge: Number(opt('edge', '12')),
+        webp: (['lossless', 'near'].includes(opt('webp', 'near')!) ? opt('webp', 'near') : Number(opt('webp'))) as 'near', colour: !has('no-colour'),
+      });
+    }
     case 'pad': {
       // A pose on a flat key colour -> the same canvas size with the figure at --height of it (default 0.75),
       // centred, feet at --feet (default 0.88). Fills with the picture's own background colour, so there's no seam.
       if (!a || !b) throw new Error('pad <pose> <out.png> [--height 0.75] [--feet 0.88]');
       const { data, info } = await sharp(a).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-      const W = info.width, H = info.height, key = hex(opt('key', art.cutoutKey)!);
+      const W = info.width, H = info.height, key = parseKey(opt('key')) ?? await detectKey(a);
       let x0 = W, y0 = H, x1 = -1, y1 = -1; const bg = [0, 0, 0]; let n = 0;
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
         const i = (y * W + x) * 3;
@@ -383,14 +494,16 @@ async function main() {
       return console.log(`Saved ${b}: figure was ${(((y1 - y0 + 1) / H) * 100).toFixed(0)}% of the height, now ${((fh / H) * 100).toFixed(0)}%`);
     }
     case 'check-frames': {
-      if (!a) throw new Error('check-frames <dir> [--key #ff00ff]');
-      return console.log(await checkFrames(a, hex(opt('key', art.cutoutKey)!)));
+      if (!a) throw new Error('check-frames <dir> [--key magenta|green|blue]');
+      return console.log(await checkFrames(a, parseKey(opt('key')) ?? await detectKey(frameFiles(a)[0])));
     }
     case 'key-frames': {
-      if (!a) throw new Error('key-frames <dir>');
+      if (!a) throw new Error('key-frames <dir> [--key magenta|green|blue]');
+      const key = parseKey(opt('key')) ?? await detectKey(frameFiles(a)[0]);
+      console.log(`Key: ${keyName(key)}`);
       for (const f of frameFiles(a)) {
         const r = await rgba(f);
-        keyOut(r, hex(opt('key', art.cutoutKey)!), Number(opt('tol', '90')), has('strict'));
+        keyOut(r, key, Number(opt('tol', '90')), has('strict'));
         await toPng(r).toFile(f + '.tmp');
         fs.renameSync(f + '.tmp', f);
       }

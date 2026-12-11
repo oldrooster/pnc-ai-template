@@ -56,6 +56,13 @@ export function queueRoom(scene: Phaser.Scene, roomId: string): string[] {
       }
     }
   }
+  // Scene clips: their atlases (one or more pages, frames trimmed: see pnc-scene-clip) load with the room.
+  for (const c of Object.values(room.clips ?? {})) {
+    keys.push(c.atlas);
+    if (!scene.textures.exists(c.atlas) && !missing.has(c.atlas)) {
+      scene.load.multiatlas(c.atlas, ASSET_ROOT + c.atlas, ASSET_ROOT + c.atlas.replace(/[^/]*$/, ''));
+    }
+  }
   // Item icons are small: load the bag's and this room's pickups.
   const items = new Set([...state.inventory, ...(room.hotspots ?? []).map((h) => h.pickup).filter(Boolean) as string[]]);
   for (const id of items) {

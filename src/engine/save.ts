@@ -72,11 +72,11 @@ export function deleteSave(slot: string) {
   localStorage.removeItem(`${key(slot)}:thumb`);
 }
 
-// Options (volumes, text size, language) are kept apart from saves.
-export interface Options { music: number; sfx: number; voice: number; textScale: number; locale: string; reduceFlashing: boolean }
+// Options (volumes, text size, language, game speed) are kept apart from saves.
+export interface Options { music: number; sfx: number; voice: number; textScale: number; locale: string; reduceFlashing: boolean; speed: number }
 const OPTIONS_KEY = `${prefix}:options`;
 export function loadOptions(): Options {
-  const defaults: Options = { music: 0.6, sfx: 0.9, voice: 1, textScale: 1, locale: config.locales[0], reduceFlashing: false };
+  const defaults: Options = { music: 0.6, sfx: 0.9, voice: 1, textScale: 1, locale: config.locales[0], reduceFlashing: false, speed: 1 };
   try {
     return { ...defaults, ...JSON.parse(localStorage.getItem(OPTIONS_KEY) ?? '{}') };
   } catch {

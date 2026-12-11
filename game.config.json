@@ -16,6 +16,7 @@
     "itemOutlinePx": 2,
     "characterFrame": 512,
     "cutoutKey": "#ff00ff",
+    "$cutoutKey": "the default flat background for cut-outs (magenta). A character in pink/purple/magenta goes on green #00ff00, a mostly-green one on blue #0000ff (pnc-character); the img tools detect which",
     "quantize": { "colors": 256, "maxMeanDelta": 3.6, "maxP99Delta": 16 },
     "pixel": null,
     "$pixelExample": { "baseWidth": 320, "baseHeight": 180, "paletteColors": 32 }
@@ -65,7 +66,7 @@
     "fal-ai/longcat-video/distilled/image-to-video/480p": { "unit": "second", "usd": 0.005 },
     "fal-ai/ltx-2.3-22b/distilled/image-to-video": { "unit": "clip", "usd": 0.035, "$note": "$0.001205 per megapixel-frame: came out 1024x576, 49 frames = ~$0.035 for 2 s" },
     "fal-ai/wan/v2.2-a14b/image-to-video/turbo": { "unit": "clip", "usd": 0.05, "$note": "480p; 580p $0.075, 720p $0.10" },
-    "minimax/h3-max-turbo/image-to-video": { "unit": "second", "usd": 0.025, "$note": "480p; 768p $0.04" },
+    "minimax/h3-max-turbo/image-to-video": { "unit": "second", "usd": 0.025, "bySize": { "480P": 0.025, "768P": 0.04 }, "$note": "priced by resolution (bySize)" },
     "fal-ai/vidu/q3/image-to-video/turbo": { "unit": "second", "usd": 0.035, "$note": "360p/540p; 720p+ x2.2" },
     "fal-ai/birefnet/v2": { "unit": "call", "usd": 0.0 },
     "eleven_v3": { "unit": "char", "usd": 0.0002 },

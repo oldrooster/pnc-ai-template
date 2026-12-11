@@ -21,7 +21,7 @@ for (const i of Object.values(game.items)) strings.add(i.name);
 // The engine's own interface text (keep in step with t()/fmt() calls in src/engine).
 const UI = ['Look at {a}', 'Use {a}', 'Use {a}...', 'Use {a} on {b}', 'Pick up {a}', 'Talk to {a}', 'Go to {a}', "It's {a}.", 'Empty',
   'Paused', 'Resume', 'Save', 'Load', 'Options', 'Title screen', 'Autosave', 'Slot', 'empty', 'Back', 'Music', 'Sounds', 'Voices',
-  'Text size', 'Language', 'Continue', 'New game'];
+  'Text size', 'Speed', 'Language', 'Continue', 'New game'];
 UI.forEach((s) => strings.add(s));
 
 const dir = path.join(ROOT, 'src/game/locales');

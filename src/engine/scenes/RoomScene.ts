@@ -536,6 +536,31 @@ export class RoomScene extends Phaser.Scene implements Stage {
     if (once) { await a.play(anim, true); a.settle(); } else a.setHold(anim === 'idle' ? null : anim);
   }
 
+  /** Play one of the room's scene clips once, hiding the player (and `hide`) while it runs. */
+  async clip(id: string, extraHide: string[] = []) {
+    const c = this.room.clips?.[id];
+    if (!c) return console.warn(`clip: no clip "${id}" in ${this.room.id}`);
+    if (!hasTexture(this, c.atlas)) return console.warn(`clip: ${c.atlas} isn't loaded`);
+    const key = `clip:${this.room.id}:${id}`;
+    if (!this.anims.exists(key)) {
+      this.anims.create({ key, frames: this.anims.generateFrameNames(c.atlas, { prefix: 'f', start: 0, end: c.frames - 1, zeroPad: 3 }), frameRate: c.frameRate, repeat: 0 });
+    }
+    // Hide sprites directly (not via `hidden`, which removes people) and put back exactly what was shown.
+    const sprites = [game().player, ...(c.hide ?? []), ...extraHide]
+      .map((h) => (this.actor(h)?.sprite ?? this.props.get(h)) as Phaser.GameObjects.Components.Visible | undefined)
+      .filter((o): o is Phaser.GameObjects.Components.Visible => Boolean(o?.visible));
+    // Just under the foreground cut-outs, which are snapped into the clip anyway.
+    const sprite = this.add.sprite(c.x, c.y, c.atlas, 'f000').setOrigin(0).setScale(c.scale ?? 1).setDepth(DEPTH.front - 1);
+    sprites.forEach((o) => o.setVisible(false));
+    await new Promise<void>((done) => {
+      sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => done());
+      sprite.play(key);
+    });
+    sprites.forEach((o) => o.setVisible(true));
+    sprite.destroy();
+    this.refresh();
+  }
+
   setVisible(id: string, on: boolean) {
     if (on) this.hidden.delete(id); else this.hidden.add(id);
     this.refresh();
@@ -640,6 +665,16 @@ export class RoomScene extends Phaser.Scene implements Stage {
       walkTo: (x: number, y: number) => scene.tap(x, y),
       goTo: (room: string, at?: string) => scene.goTo(room, at),
       textureMB: () => textureMB(scene),
+      // For snaps (npm run snap): stand someone somewhere, re-show after flag changes, hide the UI, the player.
+      place: (who: string, at: string, face?: Facing) => scene.place(who, at, face),
+      refresh: () => scene.refresh(),
+      snapMode: (on: boolean) => {
+        for (const o of scene.children.list as (Phaser.GameObjects.GameObject & Phaser.GameObjects.Components.Depth & Phaser.GameObjects.Components.Visible)[]) {
+          if (o.depth >= DEPTH.speech) o.setVisible(!on);
+        }
+      },
+      showPlayer: (on: boolean) => scene.player.sprite.setVisible(on),
+      camera: () => ({ x: scene.cameras.main.scrollX, y: scene.cameras.main.scrollY }),
       people: () => charactersIn(scene.room),
       rooms: () => Object.keys(game().rooms),
     };

@@ -21,3 +21,9 @@
 {"at":"2026-12-11T01:20:18.105Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-walkDown"],"units":2,"estUsd":0.05}
 {"at":"2026-12-11T01:20:20.750Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-idle"],"units":2,"estUsd":0.05}
 {"at":"2026-12-11T01:20:24.841Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-talk"],"units":2,"estUsd":0.05}
+{"at":"2026-12-11T03:19:26.009Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["garden-fish-key"],"units":6,"estUsd":0.24}
+{"at":"2026-12-11T03:54:03.973Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["garden-fish-key"],"units":6,"estUsd":0.24}
+{"at":"2026-12-11T08:28:08.541Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["character__gnome"],"units":3,"estUsd":0.0504}
+{"at":"2026-12-11T08:31:16.792Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["gnome-idle"],"units":2,"estUsd":0.05}
+{"at":"2026-12-11T08:31:19.272Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["gnome-talk"],"units":2,"estUsd":0.05}
+{"at":"2026-12-11T08:35:12.689Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["garden-fish-key"],"units":6,"estUsd":0.24}

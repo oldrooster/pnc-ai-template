@@ -10,7 +10,7 @@ art and audio. Desktop and touch (iPad). This file stays short: details load on 
 - `design/`: the game bible, small files (`design/README.md` says which to read for what).
 - `game.config.json`: resolution, pixel art, which provider/model makes each asset kind, costs, budget.
 - `art/`: prompts, approved masters (Git LFS), manifest, cost ledger, jobs in flight. Takes are gitignored.
-- `tools/`: CLIs run with `npm run <gen|img|audio|voice|strings|validate|test|doctor>`; each prints its usage with no arguments.
+- `tools/`: CLIs run with `npm run <gen|img|snap|audio|voice|strings|validate|test|doctor>`; each prints its usage with no arguments.
 - `docs/lessons.md`: Phaser 4 gotchas, iPad memory, image-model lessons. `docs/plan.md`: what's next.
 
 ## Always

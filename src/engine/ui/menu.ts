@@ -1,9 +1,10 @@
-// THE SETTINGS MENU (cog, top right): Resume, Save, Load, Options (volumes, text size, language),
+// THE SETTINGS MENU (cog, top right): Resume, Save, Load, Options (volumes, text size, game speed, language),
 // Title screen. Saves show a thumbnail, the room and when.
 import Phaser from 'phaser';
 import { DEPTH, UI, WIDTH, HEIGHT, config } from '../config';
 import { theme } from './theme';
-import { panel, textButton } from './widgets';
+import { panel, slider, textButton } from './widgets';
+import { SPEED, setGameSpeed } from '../speed';
 import { saveSlots, slotInfo, save, load, saveOptions, type Options } from '../save';
 import { setVolumes } from '../audio';
 import { setLocale, t } from '../i18n';
@@ -68,7 +69,7 @@ export class Menu {
   }
 
   private optionsPage() {
-    let y = this.frame('Options', 860 * UI);
+    let y = this.frame('Options', 980 * UI);
     const o = this.host.options;
     const pct = (v: number) => `${Math.round(v * 100)}%`;
     const cycle = (v: number) => (v >= 1 ? 0 : Math.round((v + 0.25) * 100) / 100);
@@ -76,7 +77,14 @@ export class Menu {
     this.button(y, `${t('Music')}: ${pct(o.music)}`, () => { o.music = cycle(o.music); apply(); }); y += 100 * UI;
     this.button(y, `${t('Sounds')}: ${pct(o.sfx)}`, () => { o.sfx = cycle(o.sfx); apply(); }); y += 100 * UI;
     this.button(y, `${t('Voices')}: ${pct(o.voice)}`, () => { o.voice = cycle(o.voice); apply(); }); y += 100 * UI;
-    this.button(y, `${t('Text size')}: ${pct(o.textScale)}`, () => { o.textScale = o.textScale >= 1.5 ? 1 : o.textScale + 0.25; apply(); }); y += 100 * UI;
+    this.button(y, `${t('Text size')}: ${pct(o.textScale)}`, () => { o.textScale = o.textScale >= 1.5 ? 1 : o.textScale + 0.25; apply(); }); y += 110 * UI;
+    // Game speed: animations and walking together (src/engine/speed.ts). Live while dragging, saved on release.
+    this.parts.push(slider(this.scene, WIDTH / 2, y, {
+      label: (v) => `${t('Speed')}: ${pct(v)}`, value: o.speed, ...SPEED,
+      onChange: (v) => { o.speed = v; setGameSpeed(this.scene.game, v); },
+      onDone: () => saveOptions(o),
+    }));
+    y += 120 * UI;
     if (config.locales.length > 1) {
       this.button(y, `${t('Language')}: ${o.locale}`, () => {
         const i = config.locales.indexOf(o.locale);

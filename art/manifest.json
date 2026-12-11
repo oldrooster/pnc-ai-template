@@ -1,4 +1,51 @@
 {
+  "animation/garden-fish-key": {
+    "kind": "animation",
+    "id": "garden-fish-key",
+    "takes": [
+      "art/takes/animation/garden-fish-key/2026-12-11T03-20-32-1.mp4",
+      "art/takes/animation/garden-fish-key/2026-12-11T03-54-42-1.mp4",
+      "art/takes/animation/garden-fish-key/2026-12-11T08-35-25-1.mp4"
+    ],
+    "updated": "2026-12-11T08:35:25.883Z",
+    "prompt": "art/prompts/animation/garden-fish-key.txt",
+    "refs": [
+      "art/takes/clips/fish-key/start.png",
+      "art/takes/clips/fish-key/start.png"
+    ],
+    "provider": "fal",
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
+  "animation/gnome-idle": {
+    "kind": "animation",
+    "id": "gnome-idle",
+    "takes": [
+      "art/takes/animation/gnome-idle/2026-12-11T08-31-25-1.mp4"
+    ],
+    "updated": "2026-12-11T08:31:25.642Z",
+    "prompt": "art/prompts/animation/gnome-idle.txt",
+    "refs": [
+      "art/masters/character/gnome-video-start.png",
+      "art/masters/character/gnome-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
+  "animation/gnome-talk": {
+    "kind": "animation",
+    "id": "gnome-talk",
+    "takes": [
+      "art/takes/animation/gnome-talk/2026-12-11T08-31-52-1.mp4"
+    ],
+    "updated": "2026-12-11T08:31:52.637Z",
+    "prompt": "art/prompts/animation/gnome-talk.txt",
+    "refs": [
+      "art/masters/character/gnome-video-start.png",
+      "art/masters/character/gnome-video-start.png"
+    ],
+    "provider": "fal",
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
   "animation/pip-idle": {
     "kind": "animation",
     "id": "pip-idle",
@@ -198,6 +245,23 @@
     "provider": "gemini",
     "model": "gemini-nano-banana-3",
     "master": "art/masters/background/shed.jpg"
+  },
+  "character/gnome": {
+    "kind": "character",
+    "id": "gnome",
+    "takes": [
+      "art/takes/character/gnome/2026-12-11T08-30-57-1.jpg",
+      "art/takes/character/gnome/2026-12-11T08-30-57-2.jpg",
+      "art/takes/character/gnome/2026-12-11T08-30-57-3.jpg"
+    ],
+    "updated": "2026-12-11T08:31:10.749Z",
+    "prompt": "art/prompts/character/gnome.txt",
+    "refs": [
+      "art/masters/character/pip.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/character/gnome.jpg"
   },
   "character/pip": {
     "kind": "character",

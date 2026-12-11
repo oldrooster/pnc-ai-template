@@ -12,6 +12,7 @@
 //   npm run gen -- batch --jobs art/jobs-in/rooms.json     [{ kind, id, prompt, refs, aspect, size }, ...]
 //   npm run gen -- video --id pip-walk --image start.png [--end start.png] --prompt "..." [--seconds 2] [--model <id>]
 //        --model tries another image-to-video model (it needs a `videoModels` profile and a cost in game.config.json)
+//        --set key=value (repeatable) overrides one of the model's input fields, e.g. --set resolution=768P
 //   npm run gen -- removebg --in x.png --out y.png
 //   npm run gen -- sfx --id door-creak --prompt "..." --seconds 1.5 [--loop]
 //   npm run gen -- music --id garden --prompt "..." [--seconds 60]
@@ -186,14 +187,23 @@ async function main() {
       if (args.model && !profile) throw new Error(`No videoModels profile for ${e.model} in game.config.json`);
       const seconds = Number(args.seconds ?? e.seconds ?? 5);
       const id = need('id');
+      // --set key=value overrides the model's input (numbers and true/false are converted)
+      const set: Record<string, unknown> = {};
+      for (const kv of parsed.all('set')) {
+        const [k, ...v] = kv.split('='); const val = v.join('=');
+        set[k] = val === 'true' ? true : val === 'false' ? false : val !== '' && !isNaN(Number(val)) ? Number(val) : val;
+      }
+      const input = { ...profile?.input, ...e.input, ...set };
+      const res = typeof input.resolution === 'string' ? input.resolution : undefined; // priced by costs[model].bySize
       const unit = (loadConfig().costs as Record<string, { unit?: string }>)[e.model]?.unit;
       const units = unit === 'second' ? seconds : 1;
-      guard({ what: `${e.provider} ${e.model} video`, count: 1, usd: estimate(e.model, units) }, yes);
+      const usd = estimate(e.model, units, false, res);
+      guard({ what: `${e.provider} ${e.model} video${res ? ` ${res}` : ''}`, count: 1, usd }, yes);
       const prov = provider(e.provider);
       if (!prov.video) throw new Error(`${e.provider} can't make video`);
       const pr = promptFor('animation', id, need('prompt'));
-      const job = await prov.video({ key: `animation__${id}`, prompt: pr.text, image: need('image'), endImage: args.end, seconds, model: e.model, input: e.input, profile });
-      ledger({ kind: 'video', provider: e.provider, model: e.model, keys: [id], units, estUsd: estimate(e.model, units) });
+      const job = await prov.video({ key: `animation__${id}`, prompt: pr.text, image: need('image'), endImage: args.end, seconds, model: e.model, input: { ...e.input, ...set }, profile });
+      ledger({ kind: 'video', provider: e.provider, model: e.model, keys: [id], units, estUsd: usd });
       updateManifest('animation', id, (m) => { m.prompt = pr.file; m.refs = [args.image, args.end].filter(Boolean).map((f) => rel(path.resolve(f))); m.provider = e.provider; m.model = e.model; });
       const jobId = `${new Date().toISOString().slice(0, 10)}-animation-${id}`;
       writeJob({ id: jobId, kind: 'animation', created: new Date().toISOString(), job, ids: { [id]: id }, state: 'pending' });

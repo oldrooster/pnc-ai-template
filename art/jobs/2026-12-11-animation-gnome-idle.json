@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-11-animation-gnome-idle",
+  "kind": "animation",
+  "created": "2026-12-11T08:31:16.801Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a2643a-60b4-7a42-b708-e3c8b2761648\",\"response_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a2643a-60b4-7a42-b708-e3c8b2761648\",\"status_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a2643a-60b4-7a42-b708-e3c8b2761648/status\",\"cancel_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a2643a-60b4-7a42-b708-e3c8b2761648/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__gnome-idle"
+    ],
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
+  "ids": {
+    "gnome-idle": "gnome-idle"
+  },
+  "state": "done"
+}

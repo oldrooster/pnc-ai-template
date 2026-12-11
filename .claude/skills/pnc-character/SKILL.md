@@ -7,10 +7,26 @@ description: Design a character and make their sprite sheets (idle, walk, walkUp
 
 Read `design/characters/<id>.md` (create from `_template.md` if missing: personality first), `design/style.md`.
 
+## 0. Choose the background (key) colour, before the first prompt
+Every picture of a character is painted on one flat colour that is then cut out, so it must be a colour
+the character never wears. Decide it from the character's description (their prompt), once, and use it
+for every picture of them:
+| Key | Use when the character... |
+|---|---|
+| **magenta #ff00ff** (default) | has no pink, purple or magenta (Pip: yellow, red, cream, navy, green) |
+| **green #00ff00** | has pink, purple, magenta, violet or lilac anywhere (hair, clothes, a flower, a nose) |
+| **blue #0000ff** | has a lot of green (a frog, a goblin, a green coat), or both pink/purple and green |
+Never a key the character wears plenty of; if they have all three, the one they have least of.
+Small touches count (a pink nose, a purple button lose their colour or turn see-through), and so does
+anything the prompt leaves to the model ("colourful", "a bunch of flowers"): name its colours. Write the
+choice and why in the character's design file, and put the key's name and hex in every prompt of theirs
+(base, poses, animation: "a completely flat, even green (#00ff00) background"). The img tools find the
+key themselves (border colour before keying, the edge halo after); `--key green` forces it.
+
 ## 1. The base picture
 - Prompt (kept in the character file, reused exactly every time): full figure head to feet, [look],
   relaxed three-quarter view facing right, mouth closed, arms relaxed, centred, filling about three
-  quarters of the height with clear space all round, on a flat magenta #ff00ff background, even lighting,
+  quarters of the height with clear space all round, on a flat [key] background (section 0), even lighting,
   no shadow. The player's approved picture is the style reference for every other character
   (`--ref art/masters/character/<player>.jpg`; the first character uses a room painting).
 - `npm run gen -- image --kind character --id <id> --prompt art/prompts/character/<id>.txt --ref ... --aspect 9:16 --n 3`;
@@ -22,7 +38,7 @@ in ONE batch (`gen batch --jobs art/jobs-in/<id>-poses.json --n 2`: entries
 `{ "kind": "edit", "id": "<id>-<pose>", "prompt": "art/prompts/edit/<id>-<pose>.txt", "refs": ["art/masters/character/<id>.jpg"], "aspect": "9:16" }`).
 Prompt: "The same [child] as in the reference picture: exactly the same face, hair, clothes, colours,
 proportions and painting style. Show [the pose]. Full figure from head to [feet], centred, about three
-quarters of the height, clear space all round. On a completely flat, even magenta (#ff00ff) background,
+quarters of the height, clear space all round. On a completely flat, even [key, e.g. magenta (#ff00ff)] background,
 even soft lighting, no shadow on the ground." Pip's four poses all came out on-model first time (2026-12-11).
 
 | Animation | Pose (start = end frame) | Prompt's pose |
@@ -46,7 +62,7 @@ shape decides how many pixels land on the character: at 480p, 16:9 gives a figur
 1. `npm run gen -- video --id <id>-<anim> --image <pose-video-start> --end <pose-video-start> --prompt art/prompts/animation/<id>-<anim>.txt --seconds 2`
    (default model in `providers.animation`; `--model <id>` for any in `videoModels`; ~$0.05, ~20 s a
    clip). Same start and end frame = it loops. Prompt: static locked-off camera; the character [...]; stays
-   in exactly the same spot and size, full figure always in frame; the flat magenta background stays
+   in exactly the same spot and size, full figure always in frame; the flat [key] background stays
    perfectly flat, even and unchanged; smooth, seamless loop. Describe only what's there.
    - walks: "walks in place, as if on a treadmill, [facing right / seen from directly behind, away from
      us / facing us, towards us]: a steady, natural walking cycle with long purposeful strides, arms
@@ -62,7 +78,7 @@ shape decides how many pixels land on the character: at 480p, 16:9 gives a figur
    background at worst is under ~99% or the size varies over ~5%. Pip's good clips: walks size 2-3.4%,
    end vs start 0.9-8; idle/talk size 0.5-1%, end vs start under 1.1. Leg motion under ~6 means a walk
    didn't walk (idle/talk are meant to be low: 1-3). walkUp/walkDown's feet line moves ~4-5%: normal.
-4. `npm run img -- key-frames art/takes/frames/<id>-<anim>` (magenta out)
+4. `npm run img -- key-frames art/takes/frames/<id>-<anim>` (the key colour out; it says which it found)
 5. Loop: walks `npm run img -- loop <dir> --min 8 --max 16` (one cycle = two steps, ~12 frames at 12 fps;
    without --max it picks the whole clip). Idle/talk: the whole clip (`--min 18` finds frames 0..n-2).
 6. `npm run img -- sheet <dir> public/assets/characters/<id>/<anim>.png --from A --to B --scale S`
@@ -73,11 +89,24 @@ shape decides how many pixels land on the character: at 480p, 16:9 gives a figur
    lowest point made Pip float up to 23 px and look 4-6% taller than idle (2026-12-11).
 7. Paste the AnimDefs into `characters.ts` under `animations`; set the character's `scale` for its height
    on screen (divide by S). Walk `frameRate` so feet don't slide: foot pixels per frame x frameRate x
-   scale = walkSpeed. Measure the planted foot (its x along the bottom rows, frame to frame): Wan's
-   in-place walk shuffled (~10 px/frame), MiniMax strode (~22 px/frame, full-size frames).
+   scale = walkSpeed. Measure the planted foot's TOE edge (the front of its pixel run a few rows above
+   feetY, over the frames it's down), not the foot's centre: the centre creeps forward as the heel lifts and
+   under-reads. Pip: centre 13.8 px/frame -> walkSpeed 190 moonwalked; toe 18.5 -> 250 (2026-12-11).
+   Wan's in-place walk shuffled (~10 px/frame), MiniMax strode (~22 px/frame, full-size frames).
 8. Same height in every sheet: compare the head's average height above `feetY` with idle's (per frame:
    feetY minus the top opaque row) and set the sheet's own `scale` to idle / that (Pip's walkUp 0.984,
    walkDown 0.982). Otherwise switching idle -> walk makes the character pop bigger or smaller.
+9. No halo: keying the background leaves edge pixels tinted (magenta: pink) (Pip: 70-84% of edge pixels, ~60
+   levels, from video compression). `img sheet` despills a 3 px edge band itself; an older sheet or a
+   cut-out: `npm run img -- defringe <png...>`. Despill only: borrowing colour from inside the figure
+   painted over the dark ink outline (2026-12-11).
+10. Same place in every sheet: the engine stands a character on the frame's centre, so `img sheet` pads
+   each sheet's frames until the feet (the median centre of the bottom 40 rows) are at the centre. Each
+   sheet is cropped to its own motion, so before this Pip's feet were 7 px right of centre in idle and
+   1 px in talk: he slid ~6 px on every idle/talk switch (2026-12-11). An older sheet:
+   `npm run img -- centre-feet <sheet> --frame WxH --frames N --feet feetY`, then its new frameWidth.
+   Changing a character's sheets moves them a little: re-check any scene clip snapped with them
+   (pnc-scene-clip) and nudge its spot so they stand where the clip has them.
 
 A full set (4 poses x 2 takes + 5 clips) cost ~$0.35 for Pip. Which model: `docs/providers.md` (MiniMax H3
 turbo, the default, made all of Pip's sheets; the cheapest ones only fidgeted; Wan turbo shuffled).

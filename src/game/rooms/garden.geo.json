@@ -13,7 +13,7 @@
   "spots": {
     "start": { "x": 700, "y": 860, "face": "right" },
     "by-shed-door": { "x": 380, "y": 730, "face": "up" },
-    "by-pond": { "x": 1180, "y": 880, "face": "right" },
+    "by-pond": { "x": 1185, "y": 880, "face": "right" },
     "gnome": { "x": 1080, "y": 760 }
   }
 }

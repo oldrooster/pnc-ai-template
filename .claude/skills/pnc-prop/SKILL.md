@@ -53,7 +53,8 @@ exactly the style, palette and lighting of the reference picture...". Then `npm 
 scale it to the room (compare with a door's height) and place it by hand.
 
 ## C. Fallback (models without alpha): magenta
-Ask for the thing on flat magenta #ff00ff (or edit the room with everything else flooded magenta), then
+Ask for the thing on flat magenta #ff00ff (green #00ff00 if it has pink/purple in it, blue #0000ff if it's
+mostly green: pnc-character section 0; `img cutout` finds which), or edit the room with everything else flooded in it, then
 `npm run img -- cutout <in> <out> [--room-width W] [--strict]`.
 
 Then: `npm run validate && npm test -- --rooms --shots`, look at that one screenshot, record in

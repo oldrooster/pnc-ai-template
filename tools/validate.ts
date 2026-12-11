@@ -68,6 +68,16 @@ for (const [id, { room, geo }] of Object.entries(game.rooms)) {
   }
   for (const p of room.props ?? []) { assets.set(p.image, `${w} / prop ${p.id}`); cond(`${w} / prop ${p.id}`, p); }
   for (const t of room.triggers ?? []) if (!geo.triggers?.[t.id]) err(`${w} / trigger ${t.id}: no shape in the geo file`);
+  for (const [cid, c] of Object.entries(room.clips ?? {})) {
+    assets.set(c.atlas, `${w} / clip ${cid}`);
+    // Its memory: the atlas pages' sizes (the JSON lists them).
+    const file = path.join(ROOT, 'public/assets', c.atlas);
+    if (fs.existsSync(file)) {
+      const pages = (JSON.parse(fs.readFileSync(file, 'utf8')) as { textures: { size: { w: number; h: number } }[] }).textures;
+      const mb = pages.reduce((t, p) => t + p.size.w * p.size.h * 4, 0) / 1048576;
+      if (mb > 150) warn(`${w} / clip ${cid}: ~${mb.toFixed(0)} MB of texture: make it smaller (img scene-clip --scale, --fps, --from/--to)`);
+    }
+  }
 }
 
 // ---- every step
@@ -85,6 +95,7 @@ for (const { where, step } of allSteps()) {
   const r = roomOf(where);
   if (r && 'walkTo' in s) spotIn(r, s.walkTo, where);
   if (r && 'run' in s && !game.rooms[r].room.scripts?.[s.run as string]) err(`${where}: no script "${s.run}" in room ${r}`);
+  if (r && 'clip' in s && !game.rooms[r].room.clips?.[s.clip as string]) err(`${where}: no clip "${s.clip}" in room ${r}`);
 }
 game.combinations.forEach((c) => c.items.forEach((i) => { if (!game.items[i]) err(`combination ${c.items.join('+')}: unknown item "${i}"`); else itemsNeeded.set(i, `combination ${c.items.join('+')}`); }));
 

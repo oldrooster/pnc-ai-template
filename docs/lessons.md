@@ -59,9 +59,32 @@ Read the section you need; each is a mistake we've already paid for.
 - Walks towards/away from the camera need `img sheet --feet median`: the lowest pixel of any frame is the
   stepping boot mid-stride, and anchoring there made Pip float and look 4-6% taller than idle. Then match
   each sheet's head height above the feet to idle's with the sheet's `scale` (Pip: 0.984 / 0.982).
+- Walk speed from the planted foot's toe edge, not its centre (the centre creeps forward as the heel lifts):
+  Pip at 190 px/s moonwalked; the toe said 250 (18.5 px/frame x 15 fps x scale 0.933).
+- Choose the key colour per character (pnc-character section 0): magenta by default, green for anything
+  pink/purple (the gnome's cheeks and nose), blue for mostly-green ones. The img tools detect the key, so
+  nothing else changes; the gnome on green came out clean first time (2026-12-11).
+- Magenta-keyed sprites keep a pink rim (video compression blends the edge with the key): despill the
+  edge band (`img defringe`, built into `img sheet`). Don't fill the edge with colour from inside: it
+  erased the ink outline.
+- Feet at the frame centre in every sheet (`img sheet` does it): each sheet is cropped to its own motion,
+  so a talk's gestures shifted the crop and Pip slid ~6 px switching idle <-> talk (2026-12-11).
 - MiniMax overacts talk ("one small hand gesture" became two hands and a wink): say what stays still.
 - Measure the planted foot before setting walkSpeed: Wan's in-place walk shuffled (~10 px/frame), MiniMax
   strode (~22 px/frame at 12 fps, Pip's walkSpeed 190 at 15 fps).
+
+- Scene clips (2026-12-11): an action that touches the room (raking a pond) looks right made from a snap of
+  the game, not from a character sprite placed over it. MiniMax 768P keeps a 768 square 1:1 and the
+  camera still (lined up 0,0), but the exposure drifts over the clip (darker, unevenly): correct each frame
+  with one uniform shift per frame (a field that varied across the frame tinted the area round the moving
+  parts: "bleeding colours"), and find motion on 8 px cell averages, not pixels (shimmer masked everything).
+  MiniMax crops a non-square input to its own aspect (1366x768 -> 1344x768, centred): map the frame
+  back by the crop, never stretch it (stretched, the whole box differed and got masked).
+  Keep scene clips at full resolution (half size looked soft next to the painting), as an opaque rectangle
+  (a per-pixel motion mask left speckles and halos) in near-lossless WebP atlas pages (lossy q90 was a third the size but soft and colour-bled: lossy WebP
+  halves colour resolution; near-lossless 60 is invisible, ~70% of lossless).
+  sharp: `.blur()` on a 1-channel raw buffer comes back as 3 channels unless `.extractChannel(0)`; and
+  `resize` runs before `composite` in one pipeline (composite first, resize in a second sharp call).
 
 ## Sound
 - SFX: always set the length; without it they're 0.5-2 s. One take; redo only if asked.

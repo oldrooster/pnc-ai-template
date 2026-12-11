@@ -18,3 +18,4 @@ graph TD
 - **Goal:** open the shed. **Solution:** rake + gnome's broom handle = long rake; use on pond; key on door.
 - **Hints in the game:** pond look ("Something glints"), rake on pond ("too short"), the gnome.
 - **Flags:** gotHandle, gotKey, shedUnlocked.
+- **Fishing the key** plays the scene clip `fish-key` (Pip rakes the pond, pockets the key; 2026-12-11).

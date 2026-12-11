@@ -25,6 +25,7 @@ export interface Stage {
   theEnd(text: string): void;
   script(name: string): Step[] | undefined;
   module(step: Step & { module: string }): Promise<void>;
+  clip(id: string, hide?: string[]): Promise<void>;
 }
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -87,6 +88,7 @@ export class Director {
     if ('fade' in s) return st.fade(s.fade, s.duration);
     if ('startAct' in s) { state.act = s.startAct; return st.refresh(); }
     if ('theEnd' in s) return st.theEnd(s.theEnd);
+    if ('clip' in s) return st.clip(s.clip, s.hiding);
     if ('module' in s) return st.module(s as Step & { module: string });
     console.warn('Unknown step', s);
   }

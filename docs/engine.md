@@ -41,6 +41,8 @@ export const garden: Room = {
   (`[{ if/unless/has..., steps }]`, first match wins).
 - **Props `layer`**: `'front'` = foreground cut-out over everyone; `'back'` = on the painting; a number =
   a baseline y (people below it are drawn in front, above it behind).
+- **Scene clips** (`clips: { id: {atlas, frames, frameRate, x, y, scale?, hide?} }`, a multi-page atlas of trimmed frames):
+  an animation of part of the room, made from a snap of the game (pnc-scene-clip), drawn just under `front`.
 - **Exits**: `exit: { to, at, walkIn?, leaveTo? }`. A conditional exit: a `use` with a `goTo` step.
 
 ## Geometry (`<id>.geo.json`): edit in game with `?debug`, key E
@@ -51,7 +53,8 @@ Every room needs a `start` spot.
 ## Steps (the scripting language: full list in types.ts `Step`)
 `say` (+`who`, `at`, `anim`), `narrate`, `set`/`clear`, `giveItem`/`removeItem`, `goTo`, `walkTo`, `face`,
 `anim` (+`once`), `place`, `show`/`hide`, `sound`, `music`, `wait`, `talk` (dialogue), `run` (room script),
-`oneOf` (first matching branch), `anyOf` (random), `shake`, `fade`, `startAct`, `theEnd`, `module`.
+`oneOf` (first matching branch), `anyOf` (random), `shake`, `fade`, `startAct`, `theEnd`, `module`,
+`clip` (a room scene clip: plays over the painting with the player hidden; `hiding` hides others too).
 Any step takes conditions (`if`, `unless`, `has`, `lacks`, `inRoom`, `act`, `fromAct`) and `together: true`
 (don't wait for it).
 
@@ -66,6 +69,12 @@ data names. Missing sheets: a placeholder person.
 
 ## Voices
 Found by `who|text` in `public/assets/voice/manifest.json`. Changing a line's words drops its recording.
+
+## Options
+Volumes, text size, game speed (a slider: 50-200%) and language, kept apart from saves (`save.ts`). Game
+speed (`speed.ts`) scales every sprite animation (Phaser's global animation time scale, scene clips too) and
+walking together, so feet still match the ground; speech, sounds and `wait` steps keep their timing.
+`slider()` in `ui/widgets.ts` is the touch-sized slider.
 
 ## Optional modules
 `src/engine/modules/README.md`. Planned: docs/plan.md.

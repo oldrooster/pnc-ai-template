@@ -45,6 +45,7 @@ export type Step = Cond & { together?: boolean } & (
   | { fade: 'out' | 'in'; duration?: number }
   | { startAct: number }
   | { theEnd: string }
+  | { clip: string; hiding?: string[] } // play one of the room's scene clips and wait (pnc-scene-clip)
   | { module: string; with?: Record<string, unknown> } // an optional module's step (doors, close-ups...): its settings in `with`
 );
 
@@ -116,6 +117,20 @@ export interface Room {
   // Colours for the placeholder painting while there's no background art yet.
   placeholder?: { sky?: string; ground?: string; horizonY?: number };
   modules?: Record<string, unknown>; // settings for optional modules (effects, night...)
+  clips?: Record<string, SceneClip>; // animated squares of the room, played by `clip` steps
+}
+
+// A scene clip (the pnc-scene-clip skill): a box of the game snapped with the player on a spot, animated by
+// a video model, and cut to a soft-edged mask of what moves. It plays once over the room at (x, y), hiding the
+// player (and `hide`) while it runs, so the player must be standing where the snap was taken.
+export interface SceneClip {
+  atlas: string; // a multi-page atlas JSON under public/assets/ (img scene-clip): each frame trimmed to what moves in it
+  frames: number; // frames f000, f001, ...
+  frameRate: number;
+  x: number; // room position of the clip's top-left corner
+  y: number;
+  scale?: number; // the frames were made smaller (to save memory): drawn this much bigger
+  hide?: string[]; // people and props hidden while it plays, besides the player
 }
 
 // The room's geometry, edited in-game (E with ?debug) and saved to <room>.geo.json.

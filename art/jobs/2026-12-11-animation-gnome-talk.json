@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-11-animation-gnome-talk",
+  "kind": "animation",
+  "created": "2026-12-11T08:31:19.282Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a2643a-6b05-73c0-ae6d-f6820ca6f23b\",\"response_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a2643a-6b05-73c0-ae6d-f6820ca6f23b\",\"status_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a2643a-6b05-73c0-ae6d-f6820ca6f23b/status\",\"cancel_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a2643a-6b05-73c0-ae6d-f6820ca6f23b/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__gnome-talk"
+    ],
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
+  "ids": {
+    "gnome-talk": "gnome-talk"
+  },
+  "state": "done"
+}

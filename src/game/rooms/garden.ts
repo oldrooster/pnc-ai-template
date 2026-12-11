@@ -52,6 +52,7 @@ export const garden: Room = {
           steps: [
             { say: 'Easy... easy...' },
             { sound: 'water/splash.mp3' },
+            { clip: 'fish-key' }, // Pip fishes the key out (a scene clip: pnc-scene-clip)
             { giveItem: 'key' },
             { set: 'gotKey' },
             { say: 'Got it! The shed key.' },
@@ -71,5 +72,9 @@ export const garden: Room = {
     { id: 'oak', image: 'props/garden/oak.png', x: 969, y: 0, layer: 'front' },
     { id: 'rake', image: 'props/garden/rake.png', x: 821, y: 561, layer: 722, hotspot: 'rake' },
   ],
+  clips: {
+    // Snapped 16:9 centred on Pip at by-pond (npm run snap --aspect 16:9: the long rake reaches out), animated by MiniMax at 768P, masked to what moves (img scene-clip)
+    'fish-key': { atlas: 'clips/garden/fish-key.json', frames: 78, frameRate: 12, x: 978, y: 419 },
+  },
   firstVisit: [{ say: "Right. Grandad's lantern is in the shed. How hard can it be?" }],
 };
