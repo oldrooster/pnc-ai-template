@@ -16,3 +16,8 @@
 {"at":"2026-12-10T19:16:26.052Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["edit__pip-side"],"units":2,"estUsd":0.0336}
 {"at":"2026-12-10T19:19:21.663Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-walkside-minimax"],"units":2,"estUsd":0.05}
 {"at":"2026-12-10T19:19:24.238Z","kind":"video","provider":"fal","model":"fal-ai/wan/v2.2-a14b/image-to-video/turbo","keys":["pip-walkside-wan"],"units":1,"estUsd":0.05}
+{"at":"2026-12-11T01:16:28.079Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["edit__pip-back","edit__pip-front","edit__pip-3q"],"units":6,"estUsd":0.1008}
+{"at":"2026-12-11T01:20:15.457Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-walkUp"],"units":2,"estUsd":0.05}
+{"at":"2026-12-11T01:20:18.105Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-walkDown"],"units":2,"estUsd":0.05}
+{"at":"2026-12-11T01:20:20.750Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-idle"],"units":2,"estUsd":0.05}
+{"at":"2026-12-11T01:20:24.841Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["pip-talk"],"units":2,"estUsd":0.05}

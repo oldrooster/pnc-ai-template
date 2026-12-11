@@ -22,7 +22,7 @@ description: Start a new point-and-click game from this template. Interviews the
      `dialogue/index.ts`, `characters.ts` (just the player), `items.ts` (no items, no combinations),
      `walkthrough.ts`, `src/game/index.ts` (player, startRoom).
    - Art (the template ships none of its own: everything here is the sample's):
-     `rm -rf public/assets/* art/masters art/takes art/prompts art/jobs art/ledger.jsonl && echo '{}' > art/manifest.json`
+     `rm -rf public/assets/* art/masters art/takes art/prompts art/jobs art/jobs-in art/ledger.jsonl && echo '{}' > art/manifest.json`
    - Design: remove `design/characters/pip.md`, the sample puzzle in `puzzles.md`, the sample room in
      `rooms/map.md`, the sample rows and details in `continuity.md` (keep the headings).
    Then add the first room with the **pnc-room** skill (it can be placeholder-only).

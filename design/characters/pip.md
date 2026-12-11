@@ -23,12 +23,13 @@ shadow on the ground. Painted in exactly the style, palette and lighting of the 
 ```
 Base picture: art/masters/character/pip.jpg (take 2 of 3, chosen for being centred; style ref: the garden
 painting, 2026-12-10). Video start frame: art/masters/character/pip-video-start.png (padded to ~74% height).
-Side pose: art/masters/edit/pip-side.jpg (take 1 of 2, 2026-12-11), padded for video to
-art/masters/character/pip-side-video-start.png (9:16, figure 75% of the height).
-Animations: walk (2026-12-11, approved by the user): MiniMax H3 turbo clip
-art/masters/animation/pip-walk.mp4, frames 7-19, walkSpeed 190 at 15 fps,
-public/assets/characters/pip/walk.png. idle: one frame of the master (public/assets/characters/pip/idle.png).
-Prompts: art/prompts/animation/pip-walk-side.txt (side walk), pip-walk.txt (three-quarter bake-off).
+Poses (NB3 edits of the master, 9:16, take 1 of 2 each; 2026-12-11): art/masters/edit/pip-{side,back,front,3q}.jpg,
+padded to 75% height as art/masters/character/pip-<pose>-video-start.png (`img pad`).
+Animations (MiniMax H3 turbo, approved clips in art/masters/animation/, sheets at `--scale 0.6`):
+- walk: pip-walk.mp4 frames 7-19, 15 fps, walkSpeed 190 (approved by the user 2026-12-11)
+- walkUp: pip-walkUp.mp4 frames 4-15; walkDown: pip-walkDown.mp4 frames 8-19 (14 fps)
+- idle: pip-idle.mp4 frames 0-25; talk: pip-talk.mp4 frames 0-25 (12 fps; lively gestures)
+Prompts: art/prompts/animation/pip-{walk-side,walkUp,walkDown,idle,talk}.txt.
 
 ## Voice
 Provider voice id, why it was chosen, speed. Delivery notes.

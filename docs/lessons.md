@@ -50,7 +50,13 @@ Read the section you need; each is a mistake we've already paid for.
 - Character clips in portrait 9:16 (2026-12-11): video models price by seconds per resolution tier, so the
   shape decides the pixels on the character (480p: ~355 px tall at 16:9, ~640 px at 9:16). Models keep the
   input's shape (MiniMax H3 turbo; Wan turbo with aspect_ratio auto).
-- NB3 ignores "fill three quarters of the height": takes come out ~87%. Pad the pose before the video.
+- NB3 ignores "fill three quarters of the height": takes come out 84-88%. `img pad` every pose to 75%:
+  room for bob and zoom, and every sheet of the character comes out the same size.
+- Sheets were 1.7x taller than the screen ever shows them (~650 px frames, ~380 px on screen): ~3x the
+  memory. `img sheet --scale 0.6` took Pip's five sheets from ~70 MB to 25 MB (2026-12-11).
+- Same start and end frame makes MiniMax loop idles and talks almost perfectly (end vs start under 1.1):
+  use the whole clip. Walks: one cycle with `img loop --max 16`.
+- MiniMax overacts talk ("one small hand gesture" became two hands and a wink): say what stays still.
 - Measure the planted foot before setting walkSpeed: Wan's in-place walk shuffled (~10 px/frame), MiniMax
   strode (~22 px/frame at 12 fps, Pip's walkSpeed 190 at 15 fps).
 

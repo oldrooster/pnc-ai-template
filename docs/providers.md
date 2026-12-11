@@ -71,3 +71,17 @@ Both models kept the portrait shape (480x832: the figure ~640 px tall, 1.75x the
 | `minimax/h3-max-turbo/image-to-video` | ~$0.05 | 10 s | size 3.4%, loop 8.3, legs 20.6 | **Chosen (user: "looks perfect")**: crisp, real strides (~22 px/frame); `img loop --max 16` found a clean 13-frame cycle |
 
 MiniMax H3 turbo stays the default animation model (`providers.animation`), for walks too.
+
+### A full character set with MiniMax H3 turbo (2026-12-11)
+Poses: one NB3 batch of edits of the master (back, front, three-quarter; 9:16, 2 takes each, ~$0.10), all
+on-model first time, all overfilled (84-87%) and padded to 75% with `img pad`. Clips: 2 s, 480P portrait,
+~$0.05 and 17-29 s each.
+
+| Clip | check-frames | Result |
+|---|---|---|
+| walkUp (back pose) | size 3.4%, end vs start 1.1, legs 13.2 | Real walk away; 12-frame cycle |
+| walkDown (front pose) | size 2.4%, end vs start 0.9, legs 12.6 | Real walk towards us; 12-frame cycle |
+| idle (three-quarter) | size 0.5%, end vs start 0.6, legs 1.3 | Breathing and a blink; head turns slightly mid-clip |
+| talk (three-quarter) | size 1.0%, end vs start 0.7, legs 3.0 | Mouth moves; bigger gestures than asked (both hands, a wink) |
+
+Pip's whole set (poses + 5 clips) cost ~$0.35.

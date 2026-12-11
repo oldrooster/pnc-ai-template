@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-11-animation-pip-walkDown",
+  "kind": "animation",
+  "created": "2026-12-11T01:20:18.114Z",
+  "job": {
+    "provider": "fal",
+    "ref": "{\"status\":\"IN_QUEUE\",\"request_id\":\"01a262af-d15a-70d3-8aac-504060d414d6\",\"response_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a262af-d15a-70d3-8aac-504060d414d6\",\"status_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a262af-d15a-70d3-8aac-504060d414d6/status\",\"cancel_url\":\"https://queue.fal.run/minimax/h3-max-turbo/requests/01a262af-d15a-70d3-8aac-504060d414d6/cancel\",\"logs\":null,\"metrics\":{},\"queue_position\":0,\"user_queue_position\":0,\"user_queued_count\":1}",
+    "keys": [
+      "animation__pip-walkDown"
+    ],
+    "model": "minimax/h3-max-turbo/image-to-video"
+  },
+  "ids": {
+    "pip-walkDown": "pip-walkDown"
+  },
+  "state": "done"
+}

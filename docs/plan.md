@@ -25,8 +25,9 @@
 - Pip: base (three-quarter) and side-on poses, walk bake-offs (5 models at 16:9, 2 at 9:16 portrait),
   walk sheet (MiniMax H3 turbo, portrait) + one-frame idle in the game. `gen video --model` with per-model profiles;
   `img frames` falls back to the browser without ffmpeg; `img check-frames`; `img loop --max`.
-- Next for Pip: walkUp/walkDown (back/front poses),
-  a breathing idle and a talk clip from a 9:16 three-quarter pose.
+- Pip's full set: idle, talk, walk, walkUp, walkDown (MiniMax H3 turbo, all poses padded to 75%), sheets at
+  --scale 0.6 (25 MB). `img pad`, `img sheet --scale`. Skill rewritten from the run (~$0.35 a character).
+- Next: the gnome with the same recipe; a calmer talk variant if the lively one is too much under speech.
 
 ## Phase 2: optional modules (from Bumbles), each one file in src/engine/modules/
 - [ ] **effects**: wind sway (foliage mask), dapple, motes, fog, rain, candles, fireflies, sunbeams.

@@ -1,0 +1,29 @@
+[
+ {
+  "kind": "edit",
+  "id": "pip-back",
+  "prompt": "art/prompts/edit/pip-back.txt",
+  "refs": [
+   "art/masters/character/pip.jpg"
+  ],
+  "aspect": "9:16"
+ },
+ {
+  "kind": "edit",
+  "id": "pip-front",
+  "prompt": "art/prompts/edit/pip-front.txt",
+  "refs": [
+   "art/masters/character/pip.jpg"
+  ],
+  "aspect": "9:16"
+ },
+ {
+  "kind": "edit",
+  "id": "pip-3q",
+  "prompt": "art/prompts/edit/pip-3q.txt",
+  "refs": [
+   "art/masters/character/pip.jpg"
+  ],
+  "aspect": "9:16"
+ }
+]

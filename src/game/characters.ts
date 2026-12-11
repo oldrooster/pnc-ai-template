@@ -13,16 +13,21 @@ export const characters: Record<string, Character> = {
     id: 'pip',
     name: 'Pip',
     color: '#ffe9a8',
-    scale: 0.56, // sheets are ~640 px tall; 0.56 keeps Pip the placeholder's 360 px on screen
-    // Walk measured 2026-12-11: the planted foot moves ~22 px a frame; at 15 fps x 0.56 that's ~185 px/s.
+    // Sheets are built at --scale 0.6 (frames ~392 px tall, the most the screen shows): 0.933 keeps Pip
+    // the placeholder's 360 px on screen.
+    scale: 0.933,
+    // Walk measured 2026-12-11: the planted foot moves ~22 px a frame (full-size frames); at 15 fps x 0.56
+    // that's ~185 px/s.
     walkSpeed: 190,
     artFacing: 'right',
     placeholder: { body: '#c0563b', head: '#f0c9a0', height: 360 },
+    // All from MiniMax H3 turbo portrait clips, every pose padded to 75% of the frame (so all the same size).
     animations: {
-      // idle: the three-quarter master, one frame (scale matches the walk's figure height)
-      idle: { sheet: 'characters/pip/idle.png', frameWidth: 247, frameHeight: 670, frames: 1, frameRate: 12, feetY: 665, scale: 0.962 },
-      // walk: side-on, MiniMax H3 turbo 480P portrait clip, frames 7-19 (one cycle; docs/providers.md)
-      walk: { sheet: 'characters/pip/walk.png', frameWidth: 337, frameHeight: 648, frames: 13, frameRate: 15, feetY: 643 },
+      idle: { sheet: 'characters/pip/idle.png', frameWidth: 163, frameHeight: 393, frames: 26, frameRate: 12, feetY: 388 },
+      talk: { sheet: 'characters/pip/talk.png', frameWidth: 196, frameHeight: 394, frames: 26, frameRate: 12, feetY: 389 },
+      walk: { sheet: 'characters/pip/walk.png', frameWidth: 206, frameHeight: 392, frames: 13, frameRate: 15, feetY: 387 },
+      walkUp: { sheet: 'characters/pip/walkUp.png', frameWidth: 175, frameHeight: 415, frames: 12, frameRate: 14, feetY: 410 },
+      walkDown: { sheet: 'characters/pip/walkDown.png', frameWidth: 171, frameHeight: 407, frames: 12, frameRate: 14, feetY: 402 },
     },
   },
   gnome: {

@@ -17,49 +17,66 @@ Read `design/characters/<id>.md` (create from `_template.md` if missing: persona
   choose (centred, whole figure, flat background, mouth closed); `gen master --kind character --id <id>`.
 
 ## 2. One pose per animation (edits of the base, same character)
-Each animation starts and ends on its own pose. Make them as edits of the master, never from scratch:
-`npm run gen -- image --kind edit --id <id>-<pose> --ref art/masters/character/<id>.jpg --aspect 9:16 --n 2 --prompt "The same child as in the reference picture: exactly the same face, hair, clothes, colours, proportions and painting style. Show ... Full figure ..., centred, about three quarters of the height, clear space all round, flat magenta background, no shadow."`
+Each animation starts and ends on its own pose. Make them all as edits of the master, never from scratch,
+in ONE batch (`gen batch --jobs art/jobs-in/<id>-poses.json --n 2`: entries
+`{ "kind": "edit", "id": "<id>-<pose>", "prompt": "art/prompts/edit/<id>-<pose>.txt", "refs": ["art/masters/character/<id>.jpg"], "aspect": "9:16" }`).
+Prompt: "The same [child] as in the reference picture: exactly the same face, hair, clothes, colours,
+proportions and painting style. Show [the pose]. Full figure from head to [feet], centred, about three
+quarters of the height, clear space all round. On a completely flat, even magenta (#ff00ff) background,
+even soft lighting, no shadow on the ground." Pip's four poses all came out on-model first time (2026-12-11).
 
-| Animation | Pose (start = end frame) | Notes |
+| Animation | Pose (start = end frame) | Prompt's pose |
 |---|---|---|
-| idle, talk | the base (three-quarter, facing right) | idle needs the mouth closed |
-| walk | full side view, profile facing right | left = mirrored by the engine |
-| walkUp | back view, walking away | |
-| walkDown | front view, facing the camera | |
-| reach / custom | the base, or a pose for it | |
+| idle, talk | `<id>-3q` | relaxed three-quarter view facing right, arms relaxed, mouth closed |
+| walk | `<id>-side` | full side view, in profile, facing right (left = mirrored by the engine) |
+| walkUp | `<id>-back` | from directly behind, the back of the head towards us |
+| walkDown | `<id>-front` | from the front, facing us directly, mouth closed |
+| reach / custom | `<id>-3q` or its own pose | |
 
-Master each chosen pose: `gen master --kind edit --id <id>-<pose>` keeps it with the others.
+Then for each chosen take: `gen master --kind edit --id <id>-<pose> --take <file>` and
+`npm run img -- pad art/masters/edit/<id>-<pose>.jpg art/masters/character/<id>-<pose>-video-start.png`.
+**Always pad**: the image model ignores "three quarters" (takes fill 84-88%), video models bob and zoom a
+little, and padding every pose to the same 75% makes every sheet the same size (no per-sheet `scale`).
 
 **Frame shape: portrait 9:16.** Video models price by seconds at a resolution tier, not by pixels, so the
-shape decides how many pixels land on the character: at 480p a 16:9 frame gives a figure ~355 px tall,
-9:16 ~620 px (style.md asks for 512 px frames). 9:16 still leaves room for a stride (the frame is ~0.75 of
-the figure's height wide). Keep the figure ~75% of the height: video models bob and zoom a little, and a
-cut-off head or boot ruins the frame. If a take fills more, pad it with its own background colour.
+shape decides how many pixels land on the character: at 480p, 16:9 gives a figure ~355 px tall, 9:16
+~640 px. 9:16 still leaves room for a stride (the frame is ~0.75 of the figure's height wide).
 
 ## 3. Each animation (image-to-video, then frames)
-1. `npm run gen -- video --id <id>-<anim> --image <pose> --end <pose> --prompt art/prompts/animation/<id>-<anim>.txt --seconds 2`
-   (default model in `providers.animation`; `--model <id>` for any in `videoModels`; ~$0.05 a clip).
-   Prompt: static locked-off camera; the character [walks in place, as if on a treadmill, facing right /
-   talks, only the head and mouth move / ...]; stays in the same spot and size, full figure always in frame;
-   the flat magenta background stays flat and unchanged; smooth seamless loop. Describe only what's there.
+1. `npm run gen -- video --id <id>-<anim> --image <pose-video-start> --end <pose-video-start> --prompt art/prompts/animation/<id>-<anim>.txt --seconds 2`
+   (default model in `providers.animation`; `--model <id>` for any in `videoModels`; ~$0.05, ~20 s a
+   clip). Same start and end frame = it loops. Prompt: static locked-off camera; the character [...]; stays
+   in exactly the same spot and size, full figure always in frame; the flat magenta background stays
+   perfectly flat, even and unchanged; smooth, seamless loop. Describe only what's there.
+   - walks: "walks in place, as if on a treadmill, [facing right / seen from directly behind, away from
+     us / facing us, towards us]: a steady, natural walking cycle with long purposeful strides, arms
+     swinging gently".
+   - idle: "stands still, breathing gently: the chest rises and falls slowly, one slow blink, a tiny shift
+     of weight. Mouth closed, feet planted. Only these small movements".
+   - talk: "talks: the mouth opens and closes as if speaking, small nods". MiniMax plays it up (Pip got
+     two-handed gestures and a wink from "one small hand gesture"): for a calmer loop under long speech,
+     say "hands stay still at the sides".
    Collect: `npm run gen -- fetch` (job in `art/jobs/`).
 2. `npm run img -- frames <video> art/takes/frames/<id>-<anim> --fps 12` (ffmpeg; falls back to the browser)
-3. `npm run img -- check-frames art/takes/frames/<id>-<anim>`: background at worst under ~99% or size
-   varying over ~5% means a redo (or another model); leg motion under ~6 means it didn't walk.
+3. `npm run img -- check-frames art/takes/frames/<id>-<anim>`. Redo (or another model) when the
+   background at worst is under ~99% or the size varies over ~5%. Pip's good clips: walks size 2-3.4%,
+   end vs start 0.9-8; idle/talk size 0.5-1%, end vs start under 1.1. Leg motion under ~6 means a walk
+   didn't walk (idle/talk are meant to be low: 1-3). walkUp/walkDown's feet line moves ~4-5%: normal.
 4. `npm run img -- key-frames art/takes/frames/<id>-<anim>` (magenta out)
-5. Walks and loops: `npm run img -- loop <dir> --min 8 --max 16` -> the cleanest short range (a walk
-   cycle is two steps, ~10-14 frames at 12 fps; without --max it may pick the whole clip).
-6. `npm run img -- sheet <dir> public/assets/characters/<id>/<anim>.png --from A --to B`
-   (crops to the character, quantises when invisible, prints the AnimDef with `feetY`).
-7. Paste the AnimDef into `characters.ts` under `animations`. Walk `frameRate` so feet don't slide:
-   foot pixels per frame x frameRate x scale = walkSpeed. Measure the planted foot (its x along the bottom
-   rows, frame to frame): AI in-place walks shuffle (~10 px/frame), so either accept some slide or ask for
-   "long, purposeful strides" and compare with check-frames' leg motion.
-8. Size: set the character's `scale` so it stands the right height on screen, and a sheet's own `scale`
-   when its figure is taller/shorter than the walk's (compare head-to-feet heights).
+5. Loop: walks `npm run img -- loop <dir> --min 8 --max 16` (one cycle = two steps, ~12 frames at 12 fps;
+   without --max it picks the whole clip). Idle/talk: the whole clip (`--min 18` finds frames 0..n-2).
+6. `npm run img -- sheet <dir> public/assets/characters/<id>/<anim>.png --from A --to B --scale S`
+   (crops to the character, prints the AnimDef with `feetY`). **--scale**: frames are ~650 px tall but the
+   screen shows at most `character scale x nearScale x height` (Pip: ~380 px): oversized frames cost ~3x the
+   memory. Use the same S for all of a character's sheets (Pip: 0.6, five sheets 25 MB instead of ~70).
+7. Paste the AnimDefs into `characters.ts` under `animations`; set the character's `scale` for its height
+   on screen (divide by S). Walk `frameRate` so feet don't slide: foot pixels per frame x frameRate x
+   scale = walkSpeed. Measure the planted foot (its x along the bottom rows, frame to frame): Wan's
+   in-place walk shuffled (~10 px/frame), MiniMax strode (~22 px/frame, full-size frames).
 
-Which model: see the bake-off in `docs/providers.md` (MiniMax H3 turbo, the default, made Pip's approved
-walk; the cheapest ones only fidgeted; Wan turbo shuffled). Trying a new model: add a `videoModels` profile and a cost, then compare with check-frames.
+A full set (4 poses x 2 takes + 5 clips) cost ~$0.35 for Pip. Which model: `docs/providers.md` (MiniMax H3
+turbo, the default, made all of Pip's sheets; the cheapest ones only fidgeted; Wan turbo shuffled).
+Trying a new model: add a `videoModels` profile and a cost, then compare with check-frames.
 
 ## Rules (from earlier games)
 - Idles and talks three-quarter, never straight on; an idle's pose has the mouth closed.

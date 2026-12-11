@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-11-edit__pip-back-and-2",
+  "kind": "image",
+  "created": "2026-12-11T01:16:37.542Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/k6sl5ccs3hl1a6h1w0pzromlqn0k09529lsn",
+    "keys": [
+      "edit__pip-back",
+      "edit__pip-back~2",
+      "edit__pip-front",
+      "edit__pip-front~2",
+      "edit__pip-3q",
+      "edit__pip-3q~2"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "edit__pip-back": "edit__pip-back",
+    "edit__pip-front": "edit__pip-front",
+    "edit__pip-3q": "edit__pip-3q"
+  },
+  "state": "done"
+}

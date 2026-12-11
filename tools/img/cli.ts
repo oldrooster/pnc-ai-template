@@ -20,12 +20,15 @@
 //   npm run img -- quantize <in> [--colors 256]                  keep a palette version only if it's near-identical
 //   npm run img -- frames <video> <dir> [--fps 12]               video -> numbered PNG frames (ffmpeg; without it
 //        the test browser decodes it)
+//   npm run img -- pad <pose> <out.png> [--height 0.75]          a pose on magenta -> figure at that share of the
+//        height, centred, same canvas (video start frames: models bob and zoom, keep room)
 //   npm run img -- check-frames <dir>                            judge an animation clip: background, size, drift,
 //        feet line, loop, leg motion (one line of numbers)
 //   npm run img -- key-frames <dir> [--key #ff00ff] [--tol 90]   cutout every frame in a folder, in place
 //   npm run img -- loop <dir> [--min 8] [--max 16]               the best pair of frames to loop between
 //        (a walk cycle is two steps: ~10-14 frames at 12 fps; --max keeps the sheet small)
-//   npm run img -- sheet <dir> <out.png> [--from 3 --to 18]      frames -> one cropped sheet + its AnimDef
+//   npm run img -- sheet <dir> <out.png> [--from 3 --to 18] [--scale 0.6]   frames -> one cropped sheet + its
+//        AnimDef; --scale shrinks frames to their largest on-screen size (same --scale for all of a character's sheets)
 //   npm run img -- pixelate <in> <out> --width 320 --height 180 [--colors 32]
 //   npm run img -- info <file>
 import fs from 'node:fs';
@@ -182,7 +185,14 @@ async function sheet(dir: string, out: string) {
   const from = Number(opt('from', '0')), to = Number(opt('to', String(files.length - 1)));
   files = files.slice(from, to + 1);
   if (!files.length) throw new Error(`No frames in ${dir}`);
-  const frames = await Promise.all(files.map((f) => rgba(f)));
+  // --scale: shrink frames to what the screen shows (the character's scale x the room's nearest scale x the
+  // frame height). Bigger frames only cost memory: 1.7x too tall = ~3x the texture memory.
+  const k = Number(opt('scale', '1'));
+  const frames = await Promise.all(files.map(async (f) => {
+    if (k === 1) return rgba(f);
+    const m = await sharp(f).metadata();
+    return rgba(await sharp(f).resize(Math.round(m.width! * k), Math.round(m.height! * k)).png().toBuffer());
+  }));
   // One crop box for all frames (so the character doesn't jump), a few px padding.
   let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
   for (const f of frames) { const b = bbox(f, 16); if (b) { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w - 1); y1 = Math.max(y1, b.y + b.h - 1); } }
@@ -340,6 +350,29 @@ async function main() {
         await browserFrames(a, b, Number(opt('fps', '12')));
       }
       return console.log(`${frameFiles(b).length} frames in ${b}`);
+    }
+    case 'pad': {
+      // A pose on a flat key colour -> the same canvas size with the figure at --height of it (default 0.75),
+      // centred, feet at --feet (default 0.88). Fills with the picture's own background colour, so there's no seam.
+      if (!a || !b) throw new Error('pad <pose> <out.png> [--height 0.75] [--feet 0.88]');
+      const { data, info } = await sharp(a).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      const W = info.width, H = info.height, key = hex(opt('key', art.cutoutKey)!);
+      let x0 = W, y0 = H, x1 = -1, y1 = -1; const bg = [0, 0, 0]; let n = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 3;
+        if (Math.hypot(data[i] - key[0], data[i + 1] - key[1], data[i + 2] - key[2]) < 110) { if (x < 8 || x >= W - 8) { bg[0] += data[i]; bg[1] += data[i + 1]; bg[2] += data[i + 2]; n++; } }
+        else { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 < 0) throw new Error('No figure found');
+      const [r, g, bl] = bg.map((v) => Math.round(v / Math.max(1, n)));
+      const k = (Number(opt('height', '0.75')) * H) / (y1 - y0 + 1);
+      const fw = Math.round((x1 - x0 + 1) * k), fh = Math.round((y1 - y0 + 1) * k);
+      if (fw > W) throw new Error(`Figure too wide for the canvas at that height (${fw} > ${W})`);
+      const fig = await sharp(a).extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 }).resize(fw, fh).toBuffer();
+      const top = Math.max(0, Math.round(Number(opt('feet', '0.88')) * H) - fh);
+      await sharp({ create: { width: W, height: H, channels: 3, background: { r, g, b: bl } } })
+        .composite([{ input: fig, left: Math.round((W - fw) / 2), top }]).png().toFile(b);
+      return console.log(`Saved ${b}: figure was ${(((y1 - y0 + 1) / H) * 100).toFixed(0)}% of the height, now ${((fh / H) * 100).toFixed(0)}%`);
     }
     case 'check-frames': {
       if (!a) throw new Error('check-frames <dir> [--key #ff00ff]');
