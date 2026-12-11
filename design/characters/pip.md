@@ -31,6 +31,8 @@ Animations (MiniMax H3 turbo, approved clips in art/masters/animation/, sheets a
   scale 0.984 / 0.982 to match idle's height: fixed 2026-12-11 after Pip seemed to grow walking up/down)
 - idle: pip-idle.mp4 frames 0-25; talk: pip-talk.mp4 frames 0-25 (12 fps; lively gestures)
 Prompts: art/prompts/animation/pip-{walk-side,walkUp,walkDown,idle,talk}.txt.
+Idle rests a random 3-7 s on its first frame between plays (2026-12-11): looping non-stop, Pip looked
+like he was hyperventilating. The engine default for every character.
 
 ## Voice
 Provider voice id, why it was chosen, speed. Delivery notes.

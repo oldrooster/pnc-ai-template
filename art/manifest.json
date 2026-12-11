@@ -417,6 +417,84 @@
       "public/assets/props/shed/trowel.png"
     ]
   },
+  "music/garden": {
+    "kind": "music",
+    "id": "garden",
+    "takes": [],
+    "updated": "2026-12-11T09:29:16.715Z",
+    "output": [
+      "public/assets/music/garden.mp3"
+    ]
+  },
+  "music/garden-ace": {
+    "kind": "music",
+    "id": "garden-ace",
+    "takes": [
+      "art/takes/music/garden-ace/2026-12-11T09-02-25-1.wav"
+    ],
+    "updated": "2026-12-11T09:02:25.836Z",
+    "prompt": "art/prompts/music/garden.txt",
+    "provider": "fal",
+    "model": "fal-ai/ace-step"
+  },
+  "music/garden-cassette": {
+    "kind": "music",
+    "id": "garden-cassette",
+    "takes": [
+      "art/takes/music/garden-cassette/2026-12-11T09-02-10-1.wav"
+    ],
+    "updated": "2026-12-11T09:02:10.263Z",
+    "prompt": "art/prompts/music/garden.txt",
+    "provider": "fal",
+    "model": "cassetteai/music-generator"
+  },
+  "music/garden-lyria": {
+    "kind": "music",
+    "id": "garden-lyria",
+    "takes": [
+      "art/takes/music/garden-lyria/2026-12-11T09-02-35-1.mp3"
+    ],
+    "updated": "2026-12-11T09:02:35.320Z",
+    "prompt": "art/prompts/music/garden.txt",
+    "provider": "fal",
+    "model": "fal-ai/lyria3/pro"
+  },
+  "music/garden-minimax": {
+    "kind": "music",
+    "id": "garden-minimax",
+    "takes": [
+      "art/takes/music/garden-minimax/2026-12-11T09-04-53-1.mp3"
+    ],
+    "updated": "2026-12-11T09:04:53.695Z",
+    "prompt": "art/prompts/music/garden.txt",
+    "provider": "fal",
+    "model": "fal-ai/minimax-music/v2.6"
+  },
+  "music/garden-stable": {
+    "kind": "music",
+    "id": "garden-stable",
+    "takes": [
+      "art/takes/music/garden-stable/2026-12-11T09-04-14-1.wav"
+    ],
+    "updated": "2026-12-11T09:04:14.329Z",
+    "prompt": "art/prompts/music/garden.txt",
+    "provider": "fal",
+    "model": "fal-ai/stable-audio-25/text-to-audio"
+  },
+  "music/shed": {
+    "kind": "music",
+    "id": "shed",
+    "takes": [
+      "art/takes/music/shed/2026-12-11T09-32-25-1.mp3"
+    ],
+    "updated": "2026-12-11T09:32:34.473Z",
+    "prompt": "art/prompts/music/shed.txt",
+    "provider": "fal",
+    "model": "fal-ai/lyria3/pro",
+    "output": [
+      "public/assets/music/shed.mp3"
+    ]
+  },
   "prop/bench": {
     "kind": "prop",
     "id": "bench",

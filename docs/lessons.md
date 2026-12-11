@@ -87,6 +87,13 @@ Read the section you need; each is a mistake we've already paid for.
   `resize` runs before `composite` in one pipeline (composite first, resize in a second sharp call).
 
 ## Sound
+- Generated music fades out, and cutting at the fade leaves a seam that jumps (user, 2026-12-11). Matching
+  the sound alone still jarred: the loops must be whole bars on the beat grid (51.18 beats = a stumble).
+  Tempo from 16-beat lags, not one (one beat: 1.5% out). Then score harmony (chroma) + tone around both
+  points, align the waveforms, blend half a beat, and set the level with one fixed gain.
+  Ask for two minutes of repeating 4-bar phrases at an exact BPM: the shed's take came back at exactly
+  80.0 BPM with a 32-bar loop matching 8x better than the garden's 60 s take.
+  MP3s decode in Chromium with no padding (gapless loop); Safari/iPad not yet checked.
 - SFX: always set the length; without it they're 0.5-2 s. One take; redo only if asked.
 - Music: generated tracks fade out at the end and come out loud: `npm run audio -- music` trims the fade
   and evens the loudness so it loops.

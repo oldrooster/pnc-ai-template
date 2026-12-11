@@ -15,7 +15,8 @@
 //        --set key=value (repeatable) overrides one of the model's input fields, e.g. --set resolution=768P
 //   npm run gen -- removebg --in x.png --out y.png
 //   npm run gen -- sfx --id door-creak --prompt "..." --seconds 1.5 [--loop]
-//   npm run gen -- music --id garden --prompt "..." [--seconds 60]
+//   npm run gen -- music --id garden --prompt "..." [--seconds 60] [--provider fal --model <id>] [--set k=v]
+//        any fal model with an `audioModels` profile and a cost in game.config.json (music bake-off: docs/providers.md)
 //   npm run gen -- voices                         the ElevenLabs voices on the account
 //   npm run gen -- jobs | fetch [job-id]          list / collect work in flight (batches, videos)
 //   npm run gen -- master --kind background --id garden [--take <file>]   approve a take (default: newest)
@@ -29,7 +30,7 @@ import { estimate, guard, ledger, p, promptFor, sniffExt, readJobs, readManifest
 import { provider } from './providers';
 import { parseArgs } from '../lib/args';
 import { listVoices } from './providers/elevenlabs';
-import type { ImageRequest, VideoProfile } from './providers/types';
+import type { AudioProfile, ImageRequest, VideoProfile } from './providers/types';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const parsed = parseArgs(rest);
@@ -45,6 +46,16 @@ const entry = (kind: string): Entry => {
   return { ...e, provider: args.provider ?? e.provider, model: args.model ?? e.model };
 };
 const need = (name: string) => { if (!args[name]) { console.error(`--${name} is required`); process.exit(1); } return args[name]; };
+
+/** --set key=value (repeatable): override one of the model's input fields (numbers and true/false converted). */
+function setArgs() {
+  const set: Record<string, unknown> = {};
+  for (const kv of parsed.all('set')) {
+    const [k, ...v] = kv.split('='); const val = v.join('=');
+    set[k] = val === 'true' ? true : val === 'false' ? false : val !== '' && !isNaN(Number(val)) ? Number(val) : val;
+  }
+  return set;
+}
 
 const IMAGE_KINDS = ['background', 'edit', 'prop', 'item', 'character', 'draft'];
 
@@ -188,11 +199,7 @@ async function main() {
       const seconds = Number(args.seconds ?? e.seconds ?? 5);
       const id = need('id');
       // --set key=value overrides the model's input (numbers and true/false are converted)
-      const set: Record<string, unknown> = {};
-      for (const kv of parsed.all('set')) {
-        const [k, ...v] = kv.split('='); const val = v.join('=');
-        set[k] = val === 'true' ? true : val === 'false' ? false : val !== '' && !isNaN(Number(val)) ? Number(val) : val;
-      }
+      const set = setArgs();
       const input = { ...profile?.input, ...e.input, ...set };
       const res = typeof input.resolution === 'string' ? input.resolution : undefined; // priced by costs[model].bySize
       const unit = (loadConfig().costs as Record<string, { unit?: string }>)[e.model]?.unit;
@@ -224,15 +231,23 @@ async function main() {
       const id = need('id');
       const seconds = Number(args.seconds ?? (cmd === 'music' ? cfg.audio.musicSeconds : NaN));
       if (!Number.isFinite(seconds)) throw new Error('--seconds is required for sfx (without it clips come out 0.5-2 s)');
-      guard({ what: `${e.provider} ${e.model} ${cmd}`, count: 1, usd: estimate(e.model, seconds) }, yes);
+      // --model tries another model on the provider (fal: it needs an `audioModels` profile and a cost)
+      const profile = (cfg as unknown as { audioModels?: Record<string, AudioProfile> }).audioModels?.[e.model];
+      if (args.model && e.provider === 'fal' && !profile) throw new Error(`No audioModels profile for ${e.model} in game.config.json`);
+      const set = setArgs();
+      const unit = (cfg.costs as Record<string, { unit?: string }>)[e.model]?.unit;
+      const units = unit === 'second' || unit === undefined ? seconds : 1;
+      const usd = estimate(e.model, units);
+      guard({ what: `${e.provider} ${e.model} ${cmd}`, count: 1, usd }, yes);
       const pr = promptFor(cmd, id, need('prompt'));
       const prov = provider(e.provider);
       const fn = cmd === 'sfx' ? prov.sfx : prov.music;
       if (!fn) throw new Error(`${e.provider} can't make ${cmd}`);
-      const buf = await fn({ key: id, model: e.model, prompt: pr.text, seconds, loop: flags.has('loop'), input: e.input });
-      ledger({ kind: cmd, provider: e.provider, model: e.model, keys: [id], units: seconds, estUsd: estimate(e.model, seconds) });
+      const buf = await fn({ key: id, model: e.model, prompt: pr.text, seconds, loop: flags.has('loop'), input: { ...e.input, ...set }, profile });
+      ledger({ kind: cmd, provider: e.provider, model: e.model, keys: [id], units, estUsd: usd });
       updateManifest(cmd, id, (m) => { m.prompt = pr.file; m.provider = e.provider; m.model = e.model; });
-      return console.log(`Saved ${rel(saveTake(cmd, id, buf, '.mp3'))}`);
+      const ext = buf.subarray(0, 4).toString('latin1') === 'RIFF' ? '.wav' : buf.subarray(4, 8).toString('latin1') === 'ftyp' ? '.m4a' : '.mp3';
+      return console.log(`Saved ${rel(saveTake(cmd, id, buf, ext))}`);
     }
     case 'voices': {
       for (const v of await listVoices()) console.log(`${v.voice_id}  ${v.name}  ${Object.values(v.labels ?? {}).join(', ')}`);

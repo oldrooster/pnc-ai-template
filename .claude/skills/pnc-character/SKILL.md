@@ -107,6 +107,9 @@ shape decides how many pixels land on the character: at 480p, 16:9 gives a figur
    `npm run img -- centre-feet <sheet> --frame WxH --frames N --feet feetY`, then its new frameWidth.
    Changing a character's sheets moves them a little: re-check any scene clip snapped with them
    (pnc-scene-clip) and nudge its spot so they stand where the clip has them.
+11. Idle rests 3-7 s on its first frame between plays (engine default, 2026-12-11), so the idle clip should
+   start and end on a calm, neutral pose. A fidgety character: `pause: [1, 3]`; a statue-still one:
+   `pause: [6, 12]`; `pause: false` loops without rests.
 
 A full set (4 poses x 2 takes + 5 clips) cost ~$0.35 for Pip. Which model: `docs/providers.md` (MiniMax H3
 turbo, the default, made all of Pip's sheets; the cheapest ones only fidgeted; Wan turbo shuffled).

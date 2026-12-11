@@ -118,8 +118,20 @@ export const fal: Provider = {
     return (await download(urls(result)[0])).data;
   },
   async music(req) {
-    const result = await run(req.model, { prompt: req.prompt, duration: req.seconds, seconds_total: req.seconds, ...req.input }, 900000);
-    return (await download(urls(result)[0])).data;
+    // Each model names its fields its own way (game.config.json audioModels); without a profile: prompt + both lengths.
+    const pf = req.profile;
+    const s = req.seconds ?? 60;
+    const input: Record<string, unknown> = pf
+      ? {
+        [pf.prompt ?? 'prompt']: pf.length === 'in-prompt' ? `${req.prompt}\n\nAbout ${s} seconds long.` : req.prompt,
+        ...(pf.length === 'duration' ? { duration: s } : pf.length === 'seconds_total' ? { seconds_total: s } : {}),
+        ...pf.input,
+      }
+      : { prompt: req.prompt, duration: s, seconds_total: s };
+    const result = await run(req.model, { ...input, ...req.input }, 900000);
+    const found = urls(result);
+    if (!found.length) throw new Error(`fal ${req.model}: no audio in ${JSON.stringify(result).slice(0, 300)}`);
+    return (await download(found[0])).data;
   },
   async fetch(job: PendingJob): Promise<Fetched> {
     const p = await poll(job.ref);

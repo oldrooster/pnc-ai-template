@@ -39,7 +39,11 @@
 - `img defringe` (in `img sheet` too): Pip's sheets had a magenta rim on 70-84% of edge pixels; now none.
 - Key colour per character: magenta default, green or blue chosen from the prompt (pnc-character section 0);
   `tools/img/key.ts` detects it everywhere. The gnome: idle + talk on green (~$0.15), artFacing right.
-- Next: a calmer talk variant if the lively one is too much under speech.
+- Music: fal bake-off (5 models), Lyria 3 Pro chosen and made the default ($0.08 a track); `audio music`
+  finds the best loop inside the track (tools/audio/loop.ts). garden.mp3: 15 bars, 40 s, on the beat.
+  shed.mp3: two-minute prompt of repeating 4-bar phrases -> a 96 s loop of 32 bars (match 0.37, 8x the
+  garden's); music now defaults to 120 s takes and loops of 60 s or more.
+- Next: check the music loop on an iPad (Safari's MP3 decoding); a calmer talk variant if the lively one is too much under speech.
 
 ## Phase 2: optional modules (from Bumbles), each one file in src/engine/modules/
 - [ ] **effects**: wind sway (foliage mask), dapple, motes, fog, rain, candles, fireflies, sunbeams.

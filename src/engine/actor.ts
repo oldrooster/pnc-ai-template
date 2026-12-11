@@ -12,11 +12,15 @@ import { scaleAt } from './nav';
 import type { RoomGeo } from './types';
 import { gameSpeed } from './speed';
 
+const IDLE_PAUSE: [number, number] = [3, 7]; // seconds between idle plays (AnimDef.pause)
+
 export class Actor {
   sprite: Phaser.GameObjects.Sprite;
   facing: Facing = 'right';
   talking = false;
-  private anims = new Map<string, { key: string; scale: number; feet: number }>();
+  private anims = new Map<string, { key: string; scale: number; feet: number; pause: [number, number] | null }>();
+  private resting = false; // an idle resting on its first frame between plays (AnimDef.pause)
+  private playToken = 0; // bumped by every play(), so a rest's timer knows it's been replaced
   private walkTween: Phaser.Tweens.Tween | null = null;
   private current = '';
   private hold: string | null = null; // an animation held by an `anim` step
@@ -49,7 +53,8 @@ export class Actor {
           repeatDelay: a.repeatDelay ?? 0,
         });
       }
-      this.anims.set(name, { key, scale: a.scale ?? 1, feet: (a.feetY ?? a.frameHeight) / a.frameHeight });
+      const pause = a.pause === false ? null : a.pause ?? (name === 'idle' || name === 'idleBack' ? IDLE_PAUSE : null);
+      this.anims.set(name, { key, scale: a.scale ?? 1, feet: (a.feetY ?? a.frameHeight) / a.frameHeight, pause });
     }
     if (!this.anims.has('idle')) {
       // No art yet: the placeholder person.
@@ -59,7 +64,7 @@ export class Actor {
         if (!scene.anims.exists(key)) {
           scene.anims.create({ key, frames: frames.map((f) => ({ key: tex, frame: f })), frameRate: name === 'talk' ? 8 : 6, repeat: -1 });
         }
-        if (!this.anims.has(name)) this.anims.set(name, { key, scale: 1, feet: 0.98 });
+        if (!this.anims.has(name)) this.anims.set(name, { key, scale: 1, feet: 0.98, pause: null });
       }
     }
   }
@@ -68,9 +73,27 @@ export class Actor {
 
   play(name: string, once = false): Promise<void> {
     const a = this.anims.get(name) ?? this.anims.get('idle')!;
+    if (!once && name === this.current && this.resting) return Promise.resolve(); // mid-rest: let it rest
     this.current = name;
+    this.resting = false;
+    const token = ++this.playToken;
     this.sprite.setOrigin(0.5, a.feet);
-    this.sprite.play({ key: a.key, repeat: once ? 0 : undefined }, true);
+    if (a.pause && !once) {
+      // Play once, rest on the first frame for a random [min, max] s (shorter at a faster game speed), again.
+      const cycle = () => {
+        if (token !== this.playToken) return;
+        this.resting = false;
+        this.sprite.play({ key: a.key, repeat: 0 });
+        this.sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => {
+          if (token !== this.playToken) return;
+          this.resting = true;
+          this.sprite.setFrame(this.sprite.anims.currentAnim!.frames[0].frame.name);
+          const [lo, hi] = a.pause!;
+          this.scene.time.delayedCall(((lo + Math.random() * (hi - lo)) * 1000) / gameSpeed(), cycle);
+        });
+      };
+      cycle();
+    } else this.sprite.play({ key: a.key, repeat: once ? 0 : undefined }, true);
     this.applyFlip();
     this.refreshScale();
     if (!once) return Promise.resolve();
@@ -171,5 +194,5 @@ export class Actor {
     return { x: this.x, y: b.top };
   }
 
-  destroy() { this.stop(); this.sprite.destroy(); }
+  destroy() { this.playToken++; this.stop(); this.sprite.destroy(); } // the token cancels a pending idle rest
 }

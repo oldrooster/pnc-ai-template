@@ -27,3 +27,9 @@
 {"at":"2026-12-11T08:31:16.792Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["gnome-idle"],"units":2,"estUsd":0.05}
 {"at":"2026-12-11T08:31:19.272Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["gnome-talk"],"units":2,"estUsd":0.05}
 {"at":"2026-12-11T08:35:12.689Z","kind":"video","provider":"fal","model":"minimax/h3-max-turbo/image-to-video","keys":["garden-fish-key"],"units":6,"estUsd":0.24}
+{"at":"2026-12-11T09:02:10.245Z","kind":"music","provider":"fal","model":"cassetteai/music-generator","keys":["garden-cassette"],"units":60,"estUsd":0.0204}
+{"at":"2026-12-11T09:02:25.820Z","kind":"music","provider":"fal","model":"fal-ai/ace-step","keys":["garden-ace"],"units":60,"estUsd":0.012}
+{"at":"2026-12-11T09:02:35.303Z","kind":"music","provider":"fal","model":"fal-ai/lyria3/pro","keys":["garden-lyria"],"units":1,"estUsd":0.08}
+{"at":"2026-12-11T09:04:14.312Z","kind":"music","provider":"fal","model":"fal-ai/stable-audio-25/text-to-audio","keys":["garden-stable"],"units":1,"estUsd":0.2}
+{"at":"2026-12-11T09:04:53.677Z","kind":"music","provider":"fal","model":"fal-ai/minimax-music/v2.6","keys":["garden-minimax"],"units":1,"estUsd":0.15}
+{"at":"2026-12-11T09:32:25.375Z","kind":"music","provider":"fal","model":"fal-ai/lyria3/pro","keys":["shed"],"units":1,"estUsd":0.08}

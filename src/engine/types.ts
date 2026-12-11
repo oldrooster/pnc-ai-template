@@ -155,6 +155,9 @@ export interface AnimDef {
   repeatDelay?: number;
   feetY?: number; // pixel row of the feet in the frame (default: frame bottom)
   scale?: number; // extra scale for a sheet drawn larger/smaller than the others
+  // Seconds to rest on the first frame between plays, picked at random in [min, max]. Default for idle and
+  // idleBack: [3, 7] (a constant breathing loop looked like hyperventilating); false = loop without rests.
+  pause?: [number, number] | false;
 }
 
 export interface Character {

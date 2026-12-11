@@ -66,6 +66,10 @@ Nodes with `steps`, then `choices` (or `next`). Choices take conditions, `once`,
 Sheets: `idle`, `walk` (side-on, facing `artFacing`, mirrored), `walkUp`, `walkDown`, `talk`, optionally
 `idleBack`/`talkBack`, plus any custom clip played with `anim`. A room loads only base clips and clips its
 data names. Missing sheets: a placeholder person.
+Idle (and idleBack) play once, then rest on their first frame for a random 3-7 s (shorter at a faster game
+speed) before playing again: a non-stop breathing loop looked like hyperventilating. An AnimDef's
+`pause: [min, max]` changes the rest (any sheet can have one); `pause: false` loops without rests. Talk
+loops without rests.
 
 ## Voices
 Found by `who|text` in `public/assets/voice/manifest.json`. Changing a line's words drops its recording.

@@ -28,6 +28,16 @@ first to every generation). Approved: (date).
 ## Palette and light
 
 ## Sound style
-- Music: instruments, mood, tempo. Steady energy with no intro or ending (it loops).
+- Music: cosy storybook (2026-12-11): a whimsical late-summer afternoon in an English garden.
+  Fingerpicked acoustic guitar, pizzicato strings, glockenspiel, a soft clarinet melody, light brushed
+  percussion, around 90 BPM, gently playful and curious. Steady energy, no intro or ending (it loops).
+  - `garden.mp3` (the garden): Lyria 3 Pro, prompt art/prompts/music/garden.txt, take
+    art/takes/music/garden-lyria/2026-12-11T09-02-35-1.mp3, looped 9.38-49.41 s (40.0 s = 15 bars at 90 BPM; the fade-out
+    cut and a sound-only match both jarred, so the loop is whole bars on the beat: `npm run audio -- music`).
+  - `shed.mp3` (the shed, 2026-12-11): the same world, hushed and a little mysterious: celesta and a
+    music-box melody, pizzicato double bass, muted guitar, bass clarinet, shaker, 80 BPM. Lyria 3 Pro,
+    prompt art/prompts/music/shed.txt (two minutes of repeating 4-bar phrases), take
+    art/takes/music/shed/2026-12-11T09-32-25-1.mp3, looped 6.78-102.83 s (96 s = 32 bars, match 0.37).
+  - From now on: ask for two minutes of repeating 4-bar phrases at an exact BPM; loops of 60 s or more.
 - SFX: grounded / cartoony?
 - Voices: accent, era, delivery.

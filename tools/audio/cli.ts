@@ -2,7 +2,9 @@
 // `audio`), convert, and find a music track's fade so it loops cleanly.
 //
 //   npm run audio -- sfx <in> <name>          -> public/assets/sfx/<name>.mp3 (name may have folders: door/creak)
-//   npm run audio -- music <in> <name>        -> public/assets/music/<name>.mp3, fade-out trimmed so it loops
+//   npm run audio -- music <in> <name> [--min 60] [--bars N] [--xfade 0.5] -> public/assets/music/<name>.mp3: the best loop of whole bars
+//        (--bars: exactly N bars)
+//        inside the track (tools/audio/loop.ts), cut to the sample, blended at the seam; --fade: cut at the fade-out
 //   npm run audio -- voice <in> <out> [--speed 1.1]
 //   npm run audio -- info <file>              length and loudness
 import fs from 'node:fs';
@@ -11,9 +13,10 @@ import { spawnSync } from 'node:child_process';
 import { loadConfig, ROOT } from '../lib/config';
 import { parseArgs } from '../lib/args';
 import { rel, updateManifest } from '../lib/art';
+import { decode, findLoop, encodeLoop } from './loop';
 
 const [cmd, ...rest] = process.argv.slice(2);
-const { pos, opt } = parseArgs(rest);
+const { pos, opt, has } = parseArgs(rest);
 const cfg = loadConfig();
 
 /** Run ffmpeg; returns its stderr (where it prints analysis). */
@@ -61,14 +64,26 @@ function main() {
       return console.log(`Saved ${rel(out)} (${i.seconds.toFixed(2)} s, mean ${i.mean} dB). Step: { sound: '${b}.mp3' }`);
     }
     case 'music': {
-      if (!a || !b) throw new Error('music <in> <name>');
+      if (!a || !b) throw new Error('music <in> <name> [--min 60] [--bars N] [--xfade 0.5 (beats)] [--fade]');
       const out = path.join(ROOT, 'public/assets/music', `${b}.mp3`);
       fs.mkdirSync(path.dirname(out), { recursive: true });
-      const end = fadeStart(a);
-      ff(['-y', '-i', a, '-t', end.toFixed(2), '-af', `${lufs(cfg.audio.musicLoudnessDb)},afade=t=in:d=0.05`, '-ar', '44100', '-b:a', '160k', out]);
+      if (has('fade')) { // the old way: cut where the fade-out starts (the seam may jump)
+        const end = fadeStart(a);
+        ff(['-y', '-i', a, '-t', end.toFixed(2), '-af', `${lufs(cfg.audio.musicLoudnessDb)},afade=t=in:d=0.05`, '-ar', '44100', '-b:a', '160k', out]);
+      } else {
+        // The best loop inside the track (tools/audio/loop.ts), cut to the sample and blended at the seam.
+        const L = findLoop(decode(a), { min: Number(opt('min', '60')), xfade: Number(opt('xfade', '0.5')), bars: opt('bars') ? Number(opt('bars')) : undefined });
+        const { gain } = encodeLoop(L.out, out, cfg.audio.musicLoudnessDb);
+        console.log(`Tempo ${L.bpm.toFixed(1)} BPM. Loop: ${L.start.toFixed(2)} s to ${L.end.toFixed(2)} s of the take (${L.seconds.toFixed(1)} s = ${L.bars} bars, ${L.beats.toFixed(2)} beats), match ${L.match.toFixed(3)} (lower is better), waveform correlation ${L.correlation.toFixed(2)}, gain ${gain.toFixed(1)} dB`);
+        // The seam to listen to: the last 6 s into the first 6 s.
+        const seam = path.join(ROOT, 'art/takes/music', b, 'seam.mp3');
+        fs.mkdirSync(path.dirname(seam), { recursive: true });
+        ff(['-y', '-sseof', '-6', '-i', out, '-t', '6', '-i', out, '-filter_complex', '[0:a][1:a]concat=n=2:v=0:a=1', seam]);
+        console.log(`Seam to listen to: ${rel(seam)}`);
+      }
       updateManifest('music', b, (m) => (m.output = [rel(out)]));
       const i = info(out);
-      return console.log(`Saved ${rel(out)} (${i.seconds.toFixed(1)} s, fade trimmed at ${end.toFixed(1)} s, mean ${i.mean} dB). Room: music: '${b}.mp3'`);
+      return console.log(`Saved ${rel(out)} (${i.seconds.toFixed(1)} s, mean ${i.mean} dB). Room: music: '${b}.mp3'`);
     }
     case 'voice': {
       if (!a || !b) throw new Error('voice <in> <out> [--speed 1.1]');

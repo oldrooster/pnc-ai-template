@@ -91,3 +91,17 @@ A 768x768 snap of the game as start and end frame, 6 s, `--set resolution=768P`:
 ~6.5 s at 24 fps, camera locked (lined up 0,0). It acted the whole prompt in order (lift the rake, fish,
 pocket the key, step back) and ended on the start pose. Exposure drifted ~5 levels darker (fixed per frame by
 `img scene-clip`). 16:9 (1366x768 snap): 1344x768 back, centre-cropped 11 px a side; also good.
+
+## Music bake-off on fal (2026-12-11)
+One prompt (art/prompts/music/garden.txt: cosy storybook, guitar/pizzicato/glockenspiel/clarinet, ~90 BPM,
+no intro or ending), 60 s, each model with an `audioModels` profile in game.config.json:
+| Model | Cost | Came back | Verdict |
+|---|---|---|---|
+| `cassetteai/music-generator` | ~$0.02 | 60 s WAV, fades out, quiet | |
+| `fal-ai/ace-step` (tags + lyrics `[inst]`) | ~$0.01 | 60 s WAV, fades to near-silence | |
+| `fal-ai/lyria3/pro` (length asked for in the prompt) | $0.08 | 59 s MP3, fades out | **Chosen by the user: best** |
+| `fal-ai/stable-audio-25/text-to-audio` | $0.20 | 60 s WAV, ends in silence | |
+| `fal-ai/minimax-music/v2.6` (`is_instrumental`) | $0.15 | 158 s: ignored the length, quiet intro | |
+ElevenLabs music_v1 (the old default) is ~$0.60 a minute. Lyria 3 Pro is now `providers.music`.
+Every take fades out: `npm run audio -- music` finds the best loop inside the track instead of cutting at
+the fade (on the beat, whole bars: Lyria's garden take loops 15 bars, 40.0 s).

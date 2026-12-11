@@ -43,6 +43,13 @@ export interface VideoProfile {
   input?: Record<string, unknown>;
 }
 
+/** How a music/sound model on a multi-model provider (fal) takes its input (game.config.json `audioModels`). */
+export interface AudioProfile {
+  prompt?: 'prompt' | 'tags'; // the field the description goes in (ACE-Step: comma-separated tags)
+  length?: 'duration' | 'seconds_total' | 'in-prompt' | 'none'; // in-prompt: "About N seconds long." is added
+  input?: Record<string, unknown>; // fixed extras (e.g. is_instrumental: true)
+}
+
 export interface AudioRequest {
   key: string;
   model: string;
@@ -52,6 +59,7 @@ export interface AudioRequest {
   seconds?: number;
   loop?: boolean;
   input?: Record<string, unknown>;
+  profile?: AudioProfile;
 }
 
 /** Work that finishes later (a batch, a queued video). Saved to art/jobs/ so any session can collect it. */

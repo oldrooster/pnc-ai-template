@@ -27,7 +27,7 @@
     "sfxLoudnessDb": -20,
     "musicLoudnessDb": -18,
     "voiceLoudnessDb": -16,
-    "musicSeconds": 60,
+    "musicSeconds": 120,
     "narratorVoice": ""
   },
 
@@ -44,7 +44,7 @@
     "removeBg": { "provider": "fal", "model": "fal-ai/birefnet/v2" },
     "voice": { "provider": "elevenlabs", "model": "eleven_v3" },
     "sfx": { "provider": "elevenlabs", "model": "eleven_text_to_sound_v2" },
-    "music": { "provider": "elevenlabs", "model": "music_v1" }
+    "music": { "provider": "fal", "model": "fal-ai/lyria3/pro", "$note": "won the 2026-12-11 music bake-off (docs/providers.md), $0.08 a track; ElevenLabs music_v1 was ~$0.60 a minute" }
   },
 
   "videoModels": {
@@ -55,6 +55,14 @@
     "fal-ai/wan/v2.2-a14b/image-to-video/turbo": { "length": "fixed", "$note": "always ~5 s (81 frames at 16 fps), flat price", "input": { "resolution": "480p", "aspect_ratio": "auto", "enable_prompt_expansion": false } },
     "minimax/h3-max-turbo/image-to-video": { "length": "seconds", "$note": "returns ~0.33 s more than asked, with an audio track (ignored)", "input": { "resolution": "480P", "prompt_expansion_mode": "disabled" } },
     "fal-ai/vidu/q3/image-to-video/turbo": { "length": "seconds-int", "input": { "resolution": "540p", "audio": false } }
+  },
+  "audioModels": {
+    "$comment": "How each fal music model takes its input (tools/gen/providers/types.ts AudioProfile). Music bake-off 2026-12-11: docs/providers.md.",
+    "cassetteai/music-generator": { "prompt": "prompt", "length": "duration" },
+    "fal-ai/ace-step": { "prompt": "tags", "length": "duration", "input": { "lyrics": "[inst]" } },
+    "fal-ai/lyria3/pro": { "prompt": "prompt", "length": "in-prompt" },
+    "fal-ai/stable-audio-25/text-to-audio": { "prompt": "prompt", "length": "seconds_total" },
+    "fal-ai/minimax-music/v2.6": { "prompt": "prompt", "length": "in-prompt", "input": { "is_instrumental": true } }
   },
   "costs": {
     "$comment": "Rough USD estimates for the budget guard and ledger. Check the providers' price pages and update. unit: image | second | char | call.",
@@ -71,7 +79,12 @@
     "fal-ai/birefnet/v2": { "unit": "call", "usd": 0.0 },
     "eleven_v3": { "unit": "char", "usd": 0.0002 },
     "eleven_text_to_sound_v2": { "unit": "second", "usd": 0.012 },
-    "music_v1": { "unit": "second", "usd": 0.01 }
+    "music_v1": { "unit": "second", "usd": 0.01 },
+    "cassetteai/music-generator": { "unit": "second", "usd": 0.00034, "$note": "$0.02 a minute (fal page, 2026-12-11)" },
+    "fal-ai/ace-step": { "unit": "second", "usd": 0.0002 },
+    "fal-ai/lyria3/pro": { "unit": "call", "usd": 0.08 },
+    "fal-ai/stable-audio-25/text-to-audio": { "unit": "call", "usd": 0.2 },
+    "fal-ai/minimax-music/v2.6": { "unit": "call", "usd": 0.15 }
   },
 
   "budget": {

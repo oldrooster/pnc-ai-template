@@ -5,7 +5,7 @@ export const shed: Room = {
   id: 'shed',
   name: 'The Shed',
   background: 'backgrounds/shed.jpg',
-  music: 'garden.mp3',
+  music: 'shed.mp3', // its own track (2026-12-11); the garden's fades over when Pip goes in
   hotspots: [
     { id: 'door', name: 'door', exit: { to: 'garden', at: 'by-shed-door', face: 'down' } },
     { id: 'cobweb', name: 'cobweb', look: 'Something lives there. Something with opinions.' },
