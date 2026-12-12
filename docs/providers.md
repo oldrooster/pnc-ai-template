@@ -8,6 +8,7 @@ Which service makes what is set in `game.config.json` `providers`; prices (for t
 | Gemini (Google) | images: generate, edit, batch (half price) | `GEMINI_API_KEY` |
 | fal.ai | images, image-to-video, background removal, audio (any model, by id) | `FAL_KEY` |
 | ElevenLabs | speech, sound effects, music | `ELEVENLABS_API_KEY` |
+| local | sound effects, music from a self-hosted Stable Audio 3 server (`local.url`; models sfx, music, medium) | none |
 
 MCP connectors (Autosprite, ElevenLabs) can also be used from a session; save their outputs into
 `art/takes/` and record them with `npm run gen -- master` so provenance stays in one place.
@@ -105,3 +106,21 @@ no intro or ending), 60 s, each model with an `audioModels` profile in game.conf
 ElevenLabs music_v1 (the old default) is ~$0.60 a minute. Lyria 3 Pro is now `providers.music`.
 Every take fades out: `npm run audio -- music` finds the best loop inside the track instead of cutting at
 the fade (on the beat, whole bars: Lyria's garden take loops 15 bars, 40.0 s).
+
+## Sound-effect bake-off on fal (2026-12-11)
+Four sounds (art/prompts/sfx/: birdsong 15 s with `--loop`, door-creak 2.5 s, unlock 1.5 s, splash 2 s),
+eight models with `audioModels` profiles, 32 takes, $0.63. Takes, evened in loudness, in
+art/takes/sfx/bakeoff/<sound>/<model>.mp3 (birdsong also `-x2`: played twice to hear the seam).
+| Model | Price | Came back |
+|---|---|---|
+| `elevenlabs/sound-effects/v3` | $0.002/s (ElevenLabs direct ~$0.012/s) | stereo MP3, exact length; own `loop` switch |
+| `fal-ai/elevenlabs/sound-effects/v2` | $0.002/s | the same, up to 22 s |
+| `fal-ai/stable-audio-3/small/sfx/text-to-audio` | $0.02 a clip | stereo, exact length |
+| `fal-ai/stable-audio-3/medium/text-to-audio` | $0.04 a clip | stereo, exact length |
+| `sonilo/v1.1/text-to-sound-effects` | $0.0018/s | stereo MP3; slowest (30-60 s a clip) |
+| `mirelo-ai/sfx2.0/text-to-audio` | $0.01/s a variation | mono WAV 48 kHz |
+| `fal-ai/mmaudio-v2/text-to-audio` | $0.001/s | mono |
+| `cassetteai/sound-effects-generator` | $0.01 a clip | stereo WAV, whole seconds only |
+Outcome (2026-12-12): the user chose Stable Audio 3 Medium, run on their own server (the `local` provider),
+for sound effects: `providers.sfx` is `local` / `medium`. Free, but minutes a clip on its CPU.
+

@@ -39,5 +39,10 @@ first to every generation). Approved: (date).
     prompt art/prompts/music/shed.txt (two minutes of repeating 4-bar phrases), take
     art/takes/music/shed/2026-12-11T09-32-25-1.mp3, looped 6.78-102.83 s (96 s = 32 bars, match 0.37).
   - From now on: ask for two minutes of repeating 4-bar phrases at an exact BPM; loops of 60 s or more.
-- SFX: grounded / cartoony?
+- SFX: cartoony (2026-12-12). Made on the user's own Stable Audio 3 server, Medium model (`providers.sfx`).
+  - `pickup.mp3` (every item into the bag, `sounds.pickup` in src/game/index.ts): the user's own swipe,
+    made on their server (art/takes/sfx/pickup-swipe/swipe.wav); five generated swipes were turned down.
+  - `door/creak.mp3` and `door/unlock.mp3` (the shed door): Stable Audio 3 Medium takes from the fal bake-off
+    (art/takes/sfx/bakeoff/door-creak|unlock/sa3m.orig.mp3; prompts art/prompts/sfx/), chosen by the user.
+  - Birdsong ambience and the pond splash: left for now (2026-12-12).
 - Voices: accent, era, delivery.

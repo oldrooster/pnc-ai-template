@@ -98,6 +98,10 @@ Read the section you need; each is a mistake we've already paid for.
 - Music: generated tracks fade out at the end and come out loud: `npm run audio -- music` trims the fade
   and evens the loudness so it loops.
 - Voices: one take per line. Delivery tags in `spoken` add ~15-20% characters (and cost).
+- Loudness of short sounds (2026-12-12): ffmpeg loudnorm needs ~3 s to measure; on a 0.34 s swipe it left
+  the peak at -18 dB. `audio sfx` now measures one-shots under 3 s by their loudest 400 ms moment, then
+  applies one fixed gain and a limiter. (`audio voice` still uses loudnorm: watch very short lines.)
+- The local Stable Audio 3 server (Medium) took ~28 s per 0.8 s clip on its CPU, plus any queue ahead.
 
 ## Working
 - Leave work in flight findable from files; a new session won't have this one's memory.

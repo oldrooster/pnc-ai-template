@@ -587,6 +587,7 @@ export class RoomScene extends Phaser.Scene implements Stage {
   }
 
   itemGained(id: string) {
+    if (game().sounds?.pickup) this.sfx(game().sounds!.pickup!); // every pickup and giveItem comes through here
     const icon = this.add.image(this.player.x, this.player.headTop().y, this.itemIcon(id)).setDepth(DEPTH.ui);
     const cam = this.cameras.main;
     this.tweens.add({

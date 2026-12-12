@@ -45,9 +45,13 @@ export interface VideoProfile {
 
 /** How a music/sound model on a multi-model provider (fal) takes its input (game.config.json `audioModels`). */
 export interface AudioProfile {
-  prompt?: 'prompt' | 'tags'; // the field the description goes in (ACE-Step: comma-separated tags)
-  length?: 'duration' | 'seconds_total' | 'in-prompt' | 'none'; // in-prompt: "About N seconds long." is added
-  input?: Record<string, unknown>; // fixed extras (e.g. is_instrumental: true)
+  prompt?: string; // the field the description goes in: prompt (default), tags (ACE-Step), text (ElevenLabs)
+  // the field the seconds go in (duration, seconds_total, duration_seconds), or in-prompt ("About N seconds
+  // long." is added) or none
+  length?: string;
+  wholeSeconds?: boolean; // the length must be a whole number (rounded up)
+  loop?: string; // the field of the model's own seamless-loop switch, set by --loop (ElevenLabs: loop)
+  input?: Record<string, unknown>; // fixed extras (e.g. is_instrumental: true, negative_prompt)
 }
 
 export interface AudioRequest {

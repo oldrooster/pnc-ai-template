@@ -220,6 +220,8 @@ export interface GameData {
   startRoom: string;
   startItems?: string[];
   acts?: Record<number, { title: string }>;
+  // Game-wide sounds (paths under public/assets/sfx). pickup: whenever an item goes into the bag.
+  sounds?: { pickup?: string };
   // Default lines when nothing is set up (picked at random).
   fallback: { look: string[]; use: string[]; talk: string[]; useItem: string[] };
 }

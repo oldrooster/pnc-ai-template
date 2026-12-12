@@ -71,6 +71,12 @@ speed) before playing again: a non-stop breathing loop looked like hyperventilat
 `pause: [min, max]` changes the rest (any sheet can have one); `pause: false` loops without rests. Talk
 loops without rests.
 
+## Sounds
+`sound` steps play a file under `public/assets/sfx`; rooms have `ambience` (looped). Game-wide, in the game
+data: `sounds.pickup` plays whenever an item goes into the bag (a pickup hotspot or a `giveItem` step).
+Music: rooms sharing a track carry it on. A new track waits for the old one to fade out (`MUSIC_OUT_MS`
+700) and then fades in (`MUSIC_FADE_MS` 1200): crossfading two tracks muddied both (2026-12-12).
+
 ## Voices
 Found by `who|text` in `public/assets/voice/manifest.json`. Changing a line's words drops its recording.
 

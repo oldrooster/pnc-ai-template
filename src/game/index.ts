@@ -16,6 +16,7 @@ export const gameData: GameData = {
   startRoom: 'garden',
   startItems: [],
   acts: { 1: { title: 'The Lantern' } },
+  sounds: { pickup: 'pickup.mp3' }, // the user's own swipe (2026-12-12)
   fallback: {
     look: ["Nothing special.", "I've seen better.", "Hm."],
     use: ["I can't do anything with that.", "That won't work.", "Nope."],

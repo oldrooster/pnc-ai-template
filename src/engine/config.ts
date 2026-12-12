@@ -25,4 +25,5 @@ export const DEPTH = {
 
 export const HOLD_MS = 380; // press-and-hold time that opens the verb coin
 export const DRAG_PX = 18 * UI; // movement that turns a press into a drag
-export const MUSIC_FADE_MS = 1200;
+export const MUSIC_FADE_MS = 1200; // the new track fading in
+export const MUSIC_OUT_MS = 700; // the old track fading out first: no overlap, which muddied both (2026-12-12)

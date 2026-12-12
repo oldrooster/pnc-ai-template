@@ -31,6 +31,8 @@
     "narratorVoice": ""
   },
 
+  "local": { "url": "https://sound.cbf.nz", "$note": "a self-hosted Stable Audio 3 server (tools/gen/providers/local.ts; API at <url>/llms.txt). Models: sfx, music, medium. LOCAL_AUDIO_URL in .env overrides." },
+
   "providers": {
     "$comment": "Which provider and model each kind of asset uses. `tools/gen` reads this; any entry can be overridden with --provider/--model.",
     "background": { "provider": "gemini", "model": "gemini-nano-banana-3", "batch": true, "size": "2K", "$note": "2K master (repairs crop from it); the game copy is resized" },
@@ -43,7 +45,7 @@
     "animation": { "provider": "fal", "model": "minimax/h3-max-turbo/image-to-video", "seconds": 2, "$note": "won the 2026-12-10 walk bake-off (docs/providers.md); any model in videoModels works with --model" },
     "removeBg": { "provider": "fal", "model": "fal-ai/birefnet/v2" },
     "voice": { "provider": "elevenlabs", "model": "eleven_v3" },
-    "sfx": { "provider": "elevenlabs", "model": "eleven_text_to_sound_v2" },
+    "sfx": { "provider": "local", "model": "medium", "$note": "the user's own Stable Audio 3 server (local.url), Medium model: free, slow on its CPU (2026-12-12). Was elevenlabs eleven_text_to_sound_v2; fal models in audioModels (bake-off: docs/providers.md)" },
     "music": { "provider": "fal", "model": "fal-ai/lyria3/pro", "$note": "won the 2026-12-11 music bake-off (docs/providers.md), $0.08 a track; ElevenLabs music_v1 was ~$0.60 a minute" }
   },
 
@@ -57,12 +59,20 @@
     "fal-ai/vidu/q3/image-to-video/turbo": { "length": "seconds-int", "input": { "resolution": "540p", "audio": false } }
   },
   "audioModels": {
-    "$comment": "How each fal music model takes its input (tools/gen/providers/types.ts AudioProfile). Music bake-off 2026-12-11: docs/providers.md.",
+    "$comment": "How each fal music or sound model takes its input (tools/gen/providers/types.ts AudioProfile). Bake-offs (music, sound effects) 2026-12-11: docs/providers.md.",
     "cassetteai/music-generator": { "prompt": "prompt", "length": "duration" },
     "fal-ai/ace-step": { "prompt": "tags", "length": "duration", "input": { "lyrics": "[inst]" } },
     "fal-ai/lyria3/pro": { "prompt": "prompt", "length": "in-prompt" },
     "fal-ai/stable-audio-25/text-to-audio": { "prompt": "prompt", "length": "seconds_total" },
-    "fal-ai/minimax-music/v2.6": { "prompt": "prompt", "length": "in-prompt", "input": { "is_instrumental": true } }
+    "fal-ai/minimax-music/v2.6": { "prompt": "prompt", "length": "in-prompt", "input": { "is_instrumental": true } },
+    "elevenlabs/sound-effects/v3": { "prompt": "text", "length": "duration_seconds", "loop": "loop" },
+    "fal-ai/elevenlabs/sound-effects/v2": { "prompt": "text", "length": "duration_seconds", "loop": "loop" },
+    "fal-ai/stable-audio-3/small/sfx/text-to-audio": { "prompt": "prompt", "length": "duration", "input": { "negative_prompt": "music, speech, voices" } },
+    "fal-ai/stable-audio-3/medium/text-to-audio": { "prompt": "prompt", "length": "duration", "input": { "negative_prompt": "music, speech, voices" } },
+    "sonilo/v1.1/text-to-sound-effects": { "prompt": "prompt", "length": "duration", "input": { "audio_format": "mp3" } },
+    "mirelo-ai/sfx2.0/text-to-audio": { "prompt": "prompt", "length": "duration", "input": { "num_samples": 1, "negative_prompt": "music, speech, voices" } },
+    "fal-ai/mmaudio-v2/text-to-audio": { "prompt": "prompt", "length": "duration", "input": { "negative_prompt": "music, speech, voices" } },
+    "cassetteai/sound-effects-generator": { "prompt": "prompt", "length": "duration", "wholeSeconds": true }
   },
   "costs": {
     "$comment": "Rough USD estimates for the budget guard and ledger. Check the providers' price pages and update. unit: image | second | char | call.",
@@ -84,7 +94,15 @@
     "fal-ai/ace-step": { "unit": "second", "usd": 0.0002 },
     "fal-ai/lyria3/pro": { "unit": "call", "usd": 0.08 },
     "fal-ai/stable-audio-25/text-to-audio": { "unit": "call", "usd": 0.2 },
-    "fal-ai/minimax-music/v2.6": { "unit": "call", "usd": 0.15 }
+    "fal-ai/minimax-music/v2.6": { "unit": "call", "usd": 0.15 },
+    "elevenlabs/sound-effects/v3": { "unit": "second", "usd": 0.002, "$note": "fal pricing API 2026-12-11 (ElevenLabs direct ~$0.012/s)" },
+    "fal-ai/elevenlabs/sound-effects/v2": { "unit": "second", "usd": 0.002 },
+    "fal-ai/stable-audio-3/small/sfx/text-to-audio": { "unit": "call", "usd": 0.0206 },
+    "fal-ai/stable-audio-3/medium/text-to-audio": { "unit": "call", "usd": 0.0376 },
+    "sonilo/v1.1/text-to-sound-effects": { "unit": "second", "usd": 0.0018 },
+    "mirelo-ai/sfx2.0/text-to-audio": { "unit": "second", "usd": 0.01, "$note": "per variation: the profile asks for one" },
+    "fal-ai/mmaudio-v2/text-to-audio": { "unit": "second", "usd": 0.001 },
+    "cassetteai/sound-effects-generator": { "unit": "call", "usd": 0.01 }
   },
 
   "budget": {

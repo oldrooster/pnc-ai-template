@@ -516,5 +516,47 @@
     "refs": [],
     "provider": "gemini",
     "model": "gemini-nano-banana-3"
+  },
+  "sfx/door/creak": {
+    "kind": "sfx",
+    "id": "door/creak",
+    "takes": [],
+    "updated": "2026-12-12T09:31:02.503Z",
+    "output": [
+      "public/assets/sfx/door/creak.mp3"
+    ]
+  },
+  "sfx/door/unlock": {
+    "kind": "sfx",
+    "id": "door/unlock",
+    "takes": [],
+    "updated": "2026-12-12T09:31:03.139Z",
+    "output": [
+      "public/assets/sfx/door/unlock.mp3"
+    ]
+  },
+  "sfx/pickup": {
+    "kind": "sfx",
+    "id": "pickup",
+    "takes": [],
+    "updated": "2026-12-12T09:18:23.087Z",
+    "output": [
+      "public/assets/sfx/pickup.mp3"
+    ]
+  },
+  "sfx/pickup-swipe": {
+    "kind": "sfx",
+    "id": "pickup-swipe",
+    "takes": [
+      "art/takes/sfx/pickup-swipe/2026-12-12T09-10-45-1.wav",
+      "art/takes/sfx/pickup-swipe/2026-12-12T09-11-13-1.wav",
+      "art/takes/sfx/pickup-swipe/2026-12-12T09-11-41-1.wav",
+      "art/takes/sfx/pickup-swipe/2026-12-12T09-12-09-1.wav",
+      "art/takes/sfx/pickup-swipe/2026-12-12T09-12-37-1.wav"
+    ],
+    "updated": "2026-12-12T09:12:37.948Z",
+    "prompt": "art/prompts/sfx/pickup-swipe.txt",
+    "provider": "local",
+    "model": "medium"
   }
 }

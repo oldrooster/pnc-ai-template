@@ -14,7 +14,7 @@
 //        --model tries another image-to-video model (it needs a `videoModels` profile and a cost in game.config.json)
 //        --set key=value (repeatable) overrides one of the model's input fields, e.g. --set resolution=768P
 //   npm run gen -- removebg --in x.png --out y.png
-//   npm run gen -- sfx --id door-creak --prompt "..." --seconds 1.5 [--loop]
+//   npm run gen -- sfx --id door-creak --prompt "..." --seconds 1.5 [--loop] [--n 5 variations, when asked]
 //   npm run gen -- music --id garden --prompt "..." [--seconds 60] [--provider fal --model <id>] [--set k=v]
 //        any fal model with an `audioModels` profile and a cost in game.config.json (music bake-off: docs/providers.md)
 //   npm run gen -- voices                         the ElevenLabs voices on the account
@@ -231,23 +231,29 @@ async function main() {
       const id = need('id');
       const seconds = Number(args.seconds ?? (cmd === 'music' ? cfg.audio.musicSeconds : NaN));
       if (!Number.isFinite(seconds)) throw new Error('--seconds is required for sfx (without it clips come out 0.5-2 s)');
-      // --model tries another model on the provider (fal: it needs an `audioModels` profile and a cost)
+      // --model tries another model on the provider (fal: it needs an `audioModels` profile and a cost; --loop
+      // uses the model's own seamless-loop switch if its profile names one)
       const profile = (cfg as unknown as { audioModels?: Record<string, AudioProfile> }).audioModels?.[e.model];
       if (args.model && e.provider === 'fal' && !profile) throw new Error(`No audioModels profile for ${e.model} in game.config.json`);
       const set = setArgs();
       const unit = (cfg.costs as Record<string, { unit?: string }>)[e.model]?.unit;
       const units = unit === 'second' || unit === undefined ? seconds : 1;
-      const usd = estimate(e.model, units);
-      guard({ what: `${e.provider} ${e.model} ${cmd}`, count: 1, usd }, yes);
+      const n = Math.max(1, Number(args.n ?? 1)); // variations to choose from (one take is the rule unless asked)
+      const usd = e.provider === 'local' ? 0 : n * estimate(e.model, units); // a self-hosted server costs nothing
+      guard({ what: `${e.provider} ${e.model} ${cmd}`, count: n, usd }, yes);
       const pr = promptFor(cmd, id, need('prompt'));
       const prov = provider(e.provider);
       const fn = cmd === 'sfx' ? prov.sfx : prov.music;
       if (!fn) throw new Error(`${e.provider} can't make ${cmd}`);
-      const buf = await fn({ key: id, model: e.model, prompt: pr.text, seconds, loop: flags.has('loop'), input: { ...e.input, ...set }, profile });
-      ledger({ kind: cmd, provider: e.provider, model: e.model, keys: [id], units, estUsd: usd });
-      updateManifest(cmd, id, (m) => { m.prompt = pr.file; m.provider = e.provider; m.model = e.model; });
-      const ext = buf.subarray(0, 4).toString('latin1') === 'RIFF' ? '.wav' : buf.subarray(4, 8).toString('latin1') === 'ftyp' ? '.m4a' : '.mp3';
-      return console.log(`Saved ${rel(saveTake(cmd, id, buf, ext))}`);
+      for (let i = 0; i < n; i++) {
+        const buf = await fn({ key: id, model: e.model, prompt: pr.text, seconds, loop: flags.has('loop'), input: { ...e.input, ...set }, profile });
+        ledger({ kind: cmd, provider: e.provider, model: e.model, keys: [id], units, estUsd: usd / n });
+        updateManifest(cmd, id, (m) => { m.prompt = pr.file; m.provider = e.provider; m.model = e.model; });
+        const head = buf.subarray(0, 8).toString('latin1');
+        const ext = head.startsWith('RIFF') ? '.wav' : head.slice(4) === 'ftyp' ? '.m4a' : head.startsWith('OggS') ? '.ogg' : head.startsWith('fLaC') ? '.flac' : '.mp3';
+        console.log(`Saved ${rel(saveTake(cmd, id, buf, ext))}`);
+      }
+      return;
     }
     case 'voices': {
       for (const v of await listVoices()) console.log(`${v.voice_id}  ${v.name}  ${Object.values(v.labels ?? {}).join(', ')}`);

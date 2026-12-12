@@ -5,7 +5,7 @@
 // line's words and it simply loses its recording until it's re-recorded. Voices load when said and are
 // freed straight after: decoded audio is big, and a room's worth made iPad Safari reload.
 import Phaser from 'phaser';
-import { MUSIC_FADE_MS, TEST } from './config';
+import { MUSIC_FADE_MS, MUSIC_OUT_MS, TEST } from './config';
 import { ASSET_ROOT, missing } from './assets';
 import type { Options } from './save';
 
@@ -45,17 +45,31 @@ function loadAudio(scene: Phaser.Scene, path: string): Promise<boolean> {
   });
 }
 
+const fading: Phaser.Sound.BaseSound[] = []; // old tracks still fading out
+
 export async function playMusic(scene: Phaser.Scene, path: string | null | undefined) {
   if (path === 'none') path = null;
+  // a fade whose scene went away (a room change mid-fade) has no tween left: stop that track now
+  for (const f of fading.filter((t) => !scene.tweens.isTweening(t))) { fading.splice(fading.indexOf(f), 1); f.stop(); f.destroy(); }
   if ((path ?? null) === musicPath) return;
   musicPath = path ?? null;
+  // Fade the old track out completely, then fade the new one in: overlapping them muddied both for a second.
+  // The new one loads meanwhile. A fade cut short (another room change mid-fade) just stops.
+  for (const f of fading.splice(0)) { f.stop(); f.destroy(); }
   const old = music;
   music = null;
-  if (old) {
-    scene.tweens.add({ targets: old, volume: 0, duration: MUSIC_FADE_MS, onComplete: () => { old.stop(); old.destroy(); } });
-  }
+  const quiet = new Promise<void>((resolve) => {
+    if (!old || TEST) { old?.stop(); old?.destroy(); return resolve(); }
+    fading.push(old);
+    scene.tweens.add({
+      targets: old, volume: 0, duration: MUSIC_OUT_MS,
+      onComplete: () => { fading.splice(fading.indexOf(old), 1); old.stop(); old.destroy(); resolve(); },
+      onStop: () => resolve(), // the scene went away: the next playMusic stops it
+    });
+  });
   if (!path || TEST) return;
-  if (!(await loadAudio(scene, `music/${path}`)) || musicPath !== path) return;
+  const [ok] = await Promise.all([loadAudio(scene, `music/${path}`), quiet]);
+  if (!ok || musicPath !== path) return;
   const next = scene.sound.add(`music/${path}`, { loop: true, volume: 0 });
   next.play();
   music = next;

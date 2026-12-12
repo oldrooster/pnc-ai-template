@@ -18,6 +18,11 @@ ok(fs.existsSync(pw) && fs.readdirSync(pw).some((d) => d.startsWith('chromium'))
 const cfg = loadConfig();
 const used = new Set(Object.values(cfg.providers as Record<string, { provider?: string }>).map((p) => p.provider).filter(Boolean));
 const keyFor: Record<string, string> = { gemini: 'GEMINI_API_KEY', fal: 'FAL_KEY', elevenlabs: 'ELEVENLABS_API_KEY' };
-for (const prov of used) ok(Boolean(process.env[keyFor[prov!]]), `${keyFor[prov!]} (providers using ${prov})`, 'add it to .env (never paste keys in chat)');
+for (const prov of [...used].filter((p) => p !== 'local')) ok(Boolean(process.env[keyFor[prov!]]), `${keyFor[prov!]} (providers using ${prov})`, 'add it to .env (never paste keys in chat)');
+if (used.has('local')) { // a self-hosted audio server: no key, but it must answer
+  const url = process.env.LOCAL_AUDIO_URL ?? (cfg as unknown as { local?: { url?: string } }).local?.url ?? '';
+  const up = spawnSync('curl', ['-sf', '-m', '10', `${url.replace(/\/$/, '')}/health`]).status === 0;
+  ok(up, `local audio server ${url} (providers using local)`, 'start the server, or point local.url / LOCAL_AUDIO_URL at it');
+}
 ok(fs.existsSync(path.join(ROOT, cfg.art.styleReference)), `style reference ${cfg.art.styleReference}`, 'make one with the pnc-style skill');
 console.log(bad ? `${bad} thing(s) to fix.` : 'All good.');

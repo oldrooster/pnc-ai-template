@@ -7,6 +7,7 @@
 //        inside the track (tools/audio/loop.ts), cut to the sample, blended at the seam; --fade: cut at the fade-out
 //   npm run audio -- voice <in> <out> [--speed 1.1]
 //   npm run audio -- info <file>              length and loudness
+import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -51,6 +52,16 @@ function fadeStart(file: string): number {
 const lufs = (target: number) => `loudnorm=I=${target}:TP=-1.5:LRA=11`;
 const trimSilence = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse';
 
+/** How loud a sound is, in LUFS. Under 3 s (one-shots) the loudest 400 ms moment: whole-clip loudness needs
+ *  ~3 s, and loudnorm on a 0.3 s swipe left it 18 dB too quiet (2026-12-12). Longer: integrated loudness. */
+function loudness(file: string): number {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'apad=pad_dur=0.5,ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
+  const log = r.stderr;
+  if (info(file).seconds >= 3) return Number([...log.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop()?.[1]);
+  const moments = [...log.matchAll(/ M:\s*(-?[\d.]+)/g)].map((m) => Number(m[1])).filter(Number.isFinite);
+  return Math.max(...moments);
+}
+
 function main() {
   const [a, b] = pos;
   switch (cmd) {
@@ -58,10 +69,16 @@ function main() {
       if (!a || !b) throw new Error('sfx <in> <name>');
       const out = path.join(ROOT, 'public/assets/sfx', `${b}.mp3`);
       fs.mkdirSync(path.dirname(out), { recursive: true });
-      ff(['-y', '-i', a, '-af', `${trimSilence},${lufs(cfg.audio.sfxLoudnessDb)}`, '-ar', '44100', '-b:a', '128k', out]);
+      // Trim, measure, then one fixed gain and a limiter (true peak about -1.5 dB): the sound keeps its shape.
+      const tmp = path.join(os.tmpdir(), `sfx-${process.pid}.wav`);
+      ff(['-y', '-i', a, '-af', trimSilence, '-ar', '44100', tmp]);
+      const L = loudness(tmp);
+      const gain = Number.isFinite(L) ? cfg.audio.sfxLoudnessDb - L : 0;
+      ff(['-y', '-i', tmp, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.84:level=false`, '-b:a', '128k', out]);
+      fs.rmSync(tmp, { force: true });
       updateManifest('sfx', b, (m) => (m.output = [rel(out)]));
       const i = info(out);
-      return console.log(`Saved ${rel(out)} (${i.seconds.toFixed(2)} s, mean ${i.mean} dB). Step: { sound: '${b}.mp3' }`);
+      return console.log(`Saved ${rel(out)} (${i.seconds.toFixed(2)} s, ${L.toFixed(1)} LUFS ${i.seconds < 3 ? 'at its loudest' : 'overall'}, gain ${gain.toFixed(1)} dB). Step: { sound: '${b}.mp3' }`);
     }
     case 'music': {
       if (!a || !b) throw new Error('music <in> <name> [--min 60] [--bars N] [--xfade 0.5 (beats)] [--fade]');

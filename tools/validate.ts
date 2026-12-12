@@ -34,6 +34,9 @@ const spotIn = (room: string, spot: unknown, where: string) => {
   if (typeof spot === 'string' && game.rooms[room] && !game.rooms[room].geo.spots[spot]) err(`${where}: room ${room} has no spot "${spot}"`);
 };
 
+// ---- game-wide sounds
+for (const [k, f] of Object.entries(game.sounds ?? {})) if (f) assets.set(`sfx/${f}`, `sounds.${k}`);
+
 // ---- rooms
 for (const [id, { room, geo }] of Object.entries(game.rooms)) {
   const w = `room ${id}`;

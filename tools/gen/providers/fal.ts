@@ -5,7 +5,7 @@
 // record what worked in docs/providers.md. Results are found by looking for any URL in the response.
 import fs from 'node:fs';
 import path from 'node:path';
-import { MIME, type Fetched, type PendingJob, type Provider } from './types';
+import { MIME, type AudioRequest, type Fetched, type PendingJob, type Provider } from './types';
 import { requireKey } from '../../lib/config';
 
 const QUEUE = 'https://queue.fal.run';
@@ -67,6 +67,25 @@ async function run(model: string, input: Record<string, unknown>, timeoutMs = 30
 
 const ASPECT_SIZE: Record<string, string> = { '16:9': 'landscape_16_9', '9:16': 'portrait_16_9', '4:3': 'landscape_4_3', '3:4': 'portrait_4_3', '1:1': 'square_hd' };
 
+/** Sound effects and music: each model names its fields its own way (game.config.json audioModels, AudioProfile);
+ *  without a profile, the prompt and the usual length fields. */
+async function audio(req: AudioRequest, defaultSeconds: number): Promise<Buffer> {
+  const pf = req.profile;
+  const s = pf?.wholeSeconds ? Math.ceil(req.seconds ?? defaultSeconds) : req.seconds ?? defaultSeconds;
+  const input: Record<string, unknown> = pf
+    ? {
+      [pf.prompt ?? 'prompt']: pf.length === 'in-prompt' ? `${req.prompt}\n\nAbout ${s} seconds long.` : req.prompt,
+      ...(pf.length && pf.length !== 'in-prompt' && pf.length !== 'none' ? { [pf.length]: s } : {}),
+      ...(pf.loop && req.loop ? { [pf.loop]: true } : {}),
+      ...pf.input,
+    }
+    : { prompt: req.prompt, text: req.prompt, duration: s, seconds_total: s };
+  const result = await run(req.model, { ...input, ...req.input }, 900000);
+  const found = urls(result);
+  if (!found.length) throw new Error(`fal ${req.model}: no audio in ${JSON.stringify(result).slice(0, 300)}`);
+  return (await download(found[0])).data;
+}
+
 export const fal: Provider = {
   name: 'fal',
   keyEnv: 'FAL_KEY',
@@ -113,26 +132,8 @@ export const fal: Provider = {
     if (!found.length) throw new Error(`fal ${model}: no image back`);
     return (await download(found[0])).data;
   },
-  async sfx(req) {
-    const result = await run(req.model, { prompt: req.prompt, text: req.prompt, duration: req.seconds, seconds_total: req.seconds, ...req.input });
-    return (await download(urls(result)[0])).data;
-  },
-  async music(req) {
-    // Each model names its fields its own way (game.config.json audioModels); without a profile: prompt + both lengths.
-    const pf = req.profile;
-    const s = req.seconds ?? 60;
-    const input: Record<string, unknown> = pf
-      ? {
-        [pf.prompt ?? 'prompt']: pf.length === 'in-prompt' ? `${req.prompt}\n\nAbout ${s} seconds long.` : req.prompt,
-        ...(pf.length === 'duration' ? { duration: s } : pf.length === 'seconds_total' ? { seconds_total: s } : {}),
-        ...pf.input,
-      }
-      : { prompt: req.prompt, duration: s, seconds_total: s };
-    const result = await run(req.model, { ...input, ...req.input }, 900000);
-    const found = urls(result);
-    if (!found.length) throw new Error(`fal ${req.model}: no audio in ${JSON.stringify(result).slice(0, 300)}`);
-    return (await download(found[0])).data;
-  },
+  sfx: (req) => audio(req, 2),
+  music: (req) => audio(req, 60),
   async fetch(job: PendingJob): Promise<Fetched> {
     const p = await poll(job.ref);
     if (!p.done) return { state: 'pending' };
