@@ -39,3 +39,11 @@ Crop a **square** around the area from the master (sharp), send it as an `edit`
 (`--kind edit --ref crop.png`), paste the result back into the master at the same place, remake the
 game file with `img bg`. Every fix goes into the master first. If the cheap edit model gets it wrong,
 redo on the better one (`--model gemini-3-pro-image`) instead of retrying.
+
+## The title painting
+The same pipeline, `--kind background --id title`, refs: a room master (same world) and the player's
+master. Ask for the game's name lettered in ("exactly those words, spelled correctly, nothing else
+written") across the top third, and a calm middle/lower middle for the menu; 2 takes, check the spelling.
+`img bg ... --id title`, then move `public/assets/backgrounds/title.jpg` to `public/assets/ui/title.jpg`.
+Screenshot the title screen once: if a button covers the focal point, set `titleMenuY` in
+game.config.json (the sample: 0.72, below the shed; 2026-12-12).

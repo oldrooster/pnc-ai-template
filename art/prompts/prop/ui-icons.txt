@@ -1,0 +1,10 @@
+A set of six user-interface icons for a storybook point-and-click adventure game, drawn as one matching set, arranged in a neat grid of three across and two down, each well apart from the others with plenty of empty space between them. Every icon is hand-painted with a clean dark outline, warm gold and cream highlights, simple bold shapes that read clearly when small.
+Top row, each one a complete round button: a dark plum-purple disc with a polished gold rim, and on it:
+1. a small brown leather satchel bag with a buckled flap (the inventory),
+2. a brass cog wheel (the settings),
+3. a bold cream question mark (hints).
+Bottom row, bare symbols with NO disc and no background shape, in cream and gold with a dark outline:
+4. a wide-open eye (look),
+5. an open hand, palm forward (use),
+6. a speech bubble with three dots in it (talk).
+No text, no letters except the question mark, no other objects.

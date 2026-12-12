@@ -30,6 +30,7 @@ export interface VideoRequest {
   prompt: string;
   image: string; // first frame
   endImage?: string; // last frame (for loops: the same picture)
+  refs?: string[]; // subject references (the prompt calls them Image 1, Image 2...): models whose profile has `refs`
   seconds: number;
   profile?: VideoProfile; // how this model takes its length (game.config.json videoModels)
   model: string;
@@ -40,6 +41,7 @@ export interface VideoProfile {
   length?: 'seconds' | 'seconds-int' | 'seconds-string' | 'frames' | 'fixed';
   fps?: number;
   frameStep?: number; // frames must be frameStep*n+1 (LTX: 8)
+  refs?: string; // the field for subject reference images (MiniMax reference-to-video: reference_image_urls)
   input?: Record<string, unknown>;
 }
 

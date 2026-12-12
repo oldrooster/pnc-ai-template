@@ -45,6 +45,19 @@
   garden's); music now defaults to 120 s takes and loops of 60 s or more.
 - Next: check the music loop on an iPad (Safari's MP3 decoding); a calmer talk variant if the lively one is too much under speech.
 
+## Done 2026-12-12
+- Sound effects: fal bake-off (8 models), the `local` provider (a self-hosted Stable Audio 3 server, now the
+  sfx default), `--n` variations, the pickup sound (the user's own), door creak and unlock; short-sound
+  loudness fixed; music hands over without overlapping.
+- Dialogue pass: the gnome as the worked example (hints, gating, seeding); validate counts visible choices
+  exactly and lists fallback lines; `voice script` / `import-dir` for any TTS (voices on hold: cost).
+- Art: icons for the key, broom handle, long rake (NB3) and rake, lantern (cut from props); the title
+  painting (`titleMenuY`); the six UI icons in one call cut with `img split` (the way for small things now).
+- Pond clip re-made with MiniMax H3 reference-to-video (`gen video --ref`): the long-rake and key icons as
+  references, cut at 10 fps (137 MB). Item icons given mid-room now load (they showed placeholders);
+  `npm test` checks every bag icon loaded.
+- Still placeholder: birdsong ambience, pond splash (parked). No style reference image yet.
+
 ## Phase 2: optional modules (from Bumbles), each one file in src/engine/modules/
 - [ ] **effects**: wind sway (foliage mask), dapple, motes, fog, rain, candles, fireflies, sunbeams.
 - [ ] **night**: day/night grading, `indoors`, `nightBackground`, painted night skies.

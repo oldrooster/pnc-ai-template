@@ -1,5 +1,6 @@
 // TITLE: Continue (the newest save), New game, Load. The painting is public/assets/ui/title.jpg
-// (the game's name painted in); without it, the title is written over a plain background.
+// (the game's name painted in); without it, the title is written over a plain background. The buttons start at
+// game.config.json `titleMenuY` (a fraction of the height; default 0.58), set to keep the painting's focal point clear.
 import Phaser from 'phaser';
 import { WIDTH, HEIGHT, UI, config } from '../config';
 import { hasTexture } from '../assets';
@@ -25,7 +26,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private menu() {
-    let y = HEIGHT * 0.58;
+    let y = HEIGHT * ((config as { titleMenuY?: number }).titleMenuY ?? 0.58);
     const gap = 105 * UI;
     const newest = newestSlot();
     if (newest) { textButton(this, WIDTH / 2, y, t('Continue'), () => this.start(newest)); y += gap; }

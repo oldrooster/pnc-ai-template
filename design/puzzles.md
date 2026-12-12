@@ -24,4 +24,4 @@ graph TD
 - **The handle** comes only after the rake was tried on the pond: "My rake won't reach." appears then
   (2026-12-12). Before, the gnome named the answer ("Unless it's a very long rake"), against the hint rule.
 - **Flags:** triedRake, gotHandle, gotKey, shedUnlocked (and metGnome, gnomeWho for the conversation).
-- **Fishing the key** plays the scene clip `fish-key` (Pip rakes the pond, pockets the key; 2026-12-11).
+- **Fishing the key** plays the scene clip `fish-key` (Pip rakes the pond, pockets the key; 2026-12-11; re-made 2026-12-12 so the rake and key match their icons).

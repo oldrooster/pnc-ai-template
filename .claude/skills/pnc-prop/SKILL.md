@@ -52,6 +52,10 @@ in one `gen batch` file to save waiting). Prompt: "..., an isolated subject. Pai
 exactly the style, palette and lighting of the reference picture...". Then `npm run img -- trim <take> <out>`,
 scale it to the room (compare with a door's height) and place it by hand.
 
+## Several small props or icons at once
+Draw them in one picture (a spaced grid on transparency) and `npm run img -- split <take> <dir> --names a,b,c`:
+one call instead of one each, and a matching set (pnc-item has the recipe; 2026-12-12).
+
 ## C. Fallback (models without alpha): magenta
 Ask for the thing on flat magenta #ff00ff (green #00ff00 if it has pink/purple in it, blue #0000ff if it's
 mostly green: pnc-character section 0; `img cutout` finds which), or edit the room with everything else flooded in it, then

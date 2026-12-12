@@ -5,16 +5,19 @@
     "takes": [
       "art/takes/animation/garden-fish-key/2026-12-11T03-20-32-1.mp4",
       "art/takes/animation/garden-fish-key/2026-12-11T03-54-42-1.mp4",
-      "art/takes/animation/garden-fish-key/2026-12-11T08-35-25-1.mp4"
+      "art/takes/animation/garden-fish-key/2026-12-11T08-35-25-1.mp4",
+      "art/takes/animation/garden-fish-key/2026-12-12T10-03-33-1.mp4"
     ],
-    "updated": "2026-12-11T08:35:25.883Z",
-    "prompt": "art/prompts/animation/garden-fish-key.txt",
+    "updated": "2026-12-12T10:03:33.430Z",
+    "prompt": "art/prompts/animation/garden-fish-key-ref.txt",
     "refs": [
-      "art/takes/clips/fish-key/start.png",
-      "art/takes/clips/fish-key/start.png"
+      "art/masters/clips/fish-key/start.png",
+      "art/masters/clips/fish-key/start.png",
+      "art/masters/item/long-rake.png",
+      "art/masters/item/key.png"
     ],
     "provider": "fal",
-    "model": "minimax/h3-max-turbo/image-to-video"
+    "model": "minimax/h3-max/reference-to-video"
   },
   "animation/gnome-idle": {
     "kind": "animation",
@@ -246,6 +249,26 @@
     "model": "gemini-nano-banana-3",
     "master": "art/masters/background/shed.jpg"
   },
+  "background/title": {
+    "kind": "background",
+    "id": "title",
+    "takes": [
+      "art/takes/background/title/2026-12-12T09-56-09-1.jpg",
+      "art/takes/background/title/2026-12-12T09-56-09-2.jpg"
+    ],
+    "updated": "2026-12-12T09:57:19.108Z",
+    "prompt": "art/prompts/background/title.txt",
+    "refs": [
+      "art/masters/background/garden.jpg",
+      "art/masters/character/pip.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/background/title.jpg",
+    "output": [
+      "public/assets/backgrounds/title.jpg"
+    ]
+  },
   "character/gnome": {
     "kind": "character",
     "id": "gnome",
@@ -343,6 +366,56 @@
     "provider": "gemini",
     "model": "gemini-nano-banana-3",
     "master": "art/masters/edit/pip-side.jpg"
+  },
+  "item/broom-handle": {
+    "kind": "item",
+    "id": "broom-handle",
+    "takes": [
+      "art/takes/item/broom-handle/2026-12-12T09-56-09-1.png",
+      "art/takes/item/broom-handle/2026-12-12T09-56-09-2.png"
+    ],
+    "updated": "2026-12-12T09:57:09.591Z",
+    "prompt": "art/prompts/item/broom-handle.txt",
+    "refs": [
+      "public/assets/props/garden/rake.png",
+      "art/masters/background/garden.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/item/broom-handle.png"
+  },
+  "item/key": {
+    "kind": "item",
+    "id": "key",
+    "takes": [
+      "art/takes/item/key/2026-12-12T09-56-09-1.png",
+      "art/takes/item/key/2026-12-12T09-56-09-2.png"
+    ],
+    "updated": "2026-12-12T09:57:08.948Z",
+    "prompt": "art/prompts/item/key.txt",
+    "refs": [
+      "art/masters/background/garden.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/item/key.png"
+  },
+  "item/long-rake": {
+    "kind": "item",
+    "id": "long-rake",
+    "takes": [
+      "art/takes/item/long-rake/2026-12-12T09-56-09-1.png",
+      "art/takes/item/long-rake/2026-12-12T09-56-09-2.png"
+    ],
+    "updated": "2026-12-12T09:57:10.228Z",
+    "prompt": "art/prompts/item/long-rake.txt",
+    "refs": [
+      "public/assets/props/garden/rake.png",
+      "art/masters/background/garden.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/item/long-rake.png"
   },
   "layers/garden": {
     "kind": "layers",
@@ -516,6 +589,21 @@
     "refs": [],
     "provider": "gemini",
     "model": "gemini-nano-banana-3"
+  },
+  "prop/ui-icons": {
+    "kind": "prop",
+    "id": "ui-icons",
+    "takes": [
+      "art/takes/prop/ui-icons/2026-12-12T09-59-58-1.png"
+    ],
+    "updated": "2026-12-12T10:00:14.132Z",
+    "prompt": "art/prompts/prop/ui-icons.txt",
+    "refs": [
+      "art/masters/background/title.jpg"
+    ],
+    "provider": "gemini",
+    "model": "gemini-nano-banana-3",
+    "master": "art/masters/prop/ui-icons.png"
   },
   "sfx/door/creak": {
     "kind": "sfx",

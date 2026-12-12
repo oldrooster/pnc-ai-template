@@ -70,3 +70,6 @@
 {"at":"2026-12-12T09:11:41.627Z","kind":"sfx","provider":"local","model":"medium","keys":["pickup-swipe"],"units":0.8,"estUsd":0}
 {"at":"2026-12-12T09:12:09.785Z","kind":"sfx","provider":"local","model":"medium","keys":["pickup-swipe"],"units":0.8,"estUsd":0}
 {"at":"2026-12-12T09:12:37.947Z","kind":"sfx","provider":"local","model":"medium","keys":["pickup-swipe"],"units":0.8,"estUsd":0}
+{"at":"2026-12-12T09:53:37.603Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":true,"keys":["item__key","item__broom-handle","item__long-rake","background__title"],"units":8,"estUsd":0.1512}
+{"at":"2026-12-12T09:59:40.453Z","kind":"image","provider":"gemini","model":"gemini-nano-banana-3","batch":false,"keys":["prop__ui-icons"],"units":1,"estUsd":0.0504}
+{"at":"2026-12-12T10:02:54.962Z","kind":"video","provider":"fal","model":"minimax/h3-max/reference-to-video","keys":["garden-fish-key"],"units":6,"estUsd":0.48}

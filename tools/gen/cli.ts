@@ -13,6 +13,8 @@
 //   npm run gen -- video --id pip-walk --image start.png [--end start.png] --prompt "..." [--seconds 2] [--model <id>]
 //        --model tries another image-to-video model (it needs a `videoModels` profile and a cost in game.config.json)
 //        --set key=value (repeatable) overrides one of the model's input fields, e.g. --set resolution=768P
+//        --ref <picture> (repeatable): subject references, "Image 1", "Image 2"... in the prompt (models with a
+//        `refs` profile: minimax/h3-max/reference-to-video keeps the start and end frames too)
 //   npm run gen -- removebg --in x.png --out y.png
 //   npm run gen -- sfx --id door-creak --prompt "..." --seconds 1.5 [--loop] [--n 5 variations, when asked]
 //   npm run gen -- music --id garden --prompt "..." [--seconds 60] [--provider fal --model <id>] [--set k=v]
@@ -209,9 +211,12 @@ async function main() {
       const prov = provider(e.provider);
       if (!prov.video) throw new Error(`${e.provider} can't make video`);
       const pr = promptFor('animation', id, need('prompt'));
-      const job = await prov.video({ key: `animation__${id}`, prompt: pr.text, image: need('image'), endImage: args.end, seconds, model: e.model, input: { ...e.input, ...set }, profile });
+      // refs: --ref (repeatable), subject pictures the prompt calls Image 1, Image 2...
+      if (refs.length && !profile?.refs) throw new Error(`${e.model} takes no reference pictures (its videoModels profile has no "refs")`);
+      for (const r of refs) if (!fs.existsSync(r)) throw new Error(`Missing reference ${r}`);
+      const job = await prov.video({ refs, key: `animation__${id}`, prompt: pr.text, image: need('image'), endImage: args.end, seconds, model: e.model, input: { ...e.input, ...set }, profile });
       ledger({ kind: 'video', provider: e.provider, model: e.model, keys: [id], units, estUsd: usd });
-      updateManifest('animation', id, (m) => { m.prompt = pr.file; m.refs = [args.image, args.end].filter(Boolean).map((f) => rel(path.resolve(f))); m.provider = e.provider; m.model = e.model; });
+      updateManifest('animation', id, (m) => { m.prompt = pr.file; m.refs = [args.image, args.end, ...refs].filter(Boolean).map((f) => rel(path.resolve(f))); m.provider = e.provider; m.model = e.model; });
       const jobId = `${new Date().toISOString().slice(0, 10)}-animation-${id}`;
       writeJob({ id: jobId, kind: 'animation', created: new Date().toISOString(), job, ids: { [id]: id }, state: 'pending' });
       return console.log(`Video queued: art/jobs/${jobId}.json. Collect with: npm run gen -- fetch ${jobId}`);

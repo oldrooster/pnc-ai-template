@@ -15,7 +15,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 type Snap = { room: string; x: number; y: number; size: number; width?: number; height?: number };
-type Opts = { scale: number; threshold: number; grow: number; feather: number; from: number; to?: number; preview?: string;
+type Opts = { fps?: number; scale: number; threshold: number; grow: number; feather: number; from: number; to?: number; preview?: string;
   mask?: boolean; edge: number; webp: 'lossless' | 'near' | number; colour?: boolean };
 type RGB = { data: Buffer; w: number; h: number };
 
@@ -269,5 +269,5 @@ export async function sceneClip(frameFiles: string[], snapDir: string, out: stri
   if (o.preview) console.log(`Preview: ${o.preview}`);
   const atlas = `${base}.json`.replace(/\\/g, '/').replace(/^.*public\/assets\//, '');
   const scale = k === 1 ? '' : `, scale: ${+(1 / k).toFixed(3)}`;
-  console.log(`Room clips entry: { atlas: '${atlas}', frames: ${pieces.length}, frameRate: 12, x: ${snap.x + x0}, y: ${snap.y + y0}${scale} }`);
+  console.log(`Room clips entry: { atlas: '${atlas}', frames: ${pieces.length}, frameRate: ${o.fps ?? 12}, x: ${snap.x + x0}, y: ${snap.y + y0}${scale} }`);
 }

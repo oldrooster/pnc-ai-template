@@ -2,6 +2,8 @@
 // is stripped by sharp). Sizes and thresholds come from game.config.json `art`.
 //
 //   npm run img -- bg <master> --id garden [--width 2560]       room painting -> public/assets/backgrounds/<id>.jpg
+//   npm run img -- split <in> <out-dir> --names bag,settings,hint [--size 256]   one picture of several things
+//       (an icon set drawn in one call) -> one trimmed square PNG each, named in reading order
 //   npm run img -- cutout <in> <out> [--key magenta|green|blue|#hex] [--tol 90] [--room-width 1920] [--strict]
 //        Key out a flat key-colour background (found from the border unless --key; see tools/img/key.ts) (a foreground prop painted on magenta, or a room-painting edit with
 //        everything but the prop flooded magenta), trim, and print where it goes. With --room-width the input
@@ -47,7 +49,7 @@ import sharp from 'sharp';
 import { loadConfig, ROOT } from '../lib/config';
 import { rel, updateManifest } from '../lib/art';
 import { parseArgs } from '../lib/args';
-import { islands, bestHotspot, roomHotspots, detach } from './islands';
+import { islands, bestHotspot, roomHotspots, detach, type Island } from './islands';
 import { browserFrames, checkFrames } from './clip';
 import { sceneClip } from './sceneclip';
 import { parseKey, keyName, leanOf, despill, detectKey, edgeKey } from './key';
@@ -163,6 +165,31 @@ function clearBackgroundFromEdges(r: Raw, tol = 40, everywhere = false) {
 function hasTransparency(r: Raw) {
   for (let i = 3; i < r.data.length; i += 4) if (r.data[i] < 250) return true;
   return false;
+}
+
+/** One picture of several things (an icon set drawn in one call) -> one square PNG per thing, named in
+ *  reading order (rows top to bottom, then left to right). Keeps the biggest pieces, one per name. */
+async function split(input: string, dir: string, names: string[], size: number) {
+  const r = await rgba(input);
+  if (!hasTransparency(r)) clearBackgroundFromEdges(r, 40, has('clear-white'));
+  const found = islands(r).sort((p, q) => q.area - p.area).slice(0, names.length);
+  if (found.length < names.length) throw new Error(`Found ${found.length} things for ${names.length} names: check the picture`);
+  // Reading order: a new row starts when a piece's centre is below the current row's lowest bottom.
+  const byY = [...found].sort((p, q) => p.y + p.h / 2 - (q.y + q.h / 2));
+  const rows: Island[][] = [];
+  for (const p of byY) {
+    const row = rows.at(-1);
+    if (row && p.y + p.h / 2 < Math.max(...row.map((q) => q.y + q.h))) row.push(p); else rows.push([p]);
+  }
+  const ordered = rows.flatMap((row) => row.sort((p, q) => p.x - q.x));
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [i, p] of ordered.entries()) {
+    const out = path.join(dir, `${names[i]}.png`);
+    await toPng(p.raw).extract({ left: p.x, top: p.y, width: p.w, height: p.h })
+      .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, kernel: art.pixel ? 'nearest' : 'lanczos3' })
+      .png().toFile(out);
+    console.log(`Saved ${path.relative(ROOT, out)} (${size}x${size}, from ${p.w}x${p.h} at ${p.x},${p.y})`);
+  }
 }
 
 async function item(input: string, out: string) {
@@ -421,6 +448,9 @@ async function main() {
     case 'item':
       if (!a || !b) throw new Error('item <in> <out>');
       return item(a, b);
+    case 'split':
+      if (!a || !b || !opt('names')) throw new Error('split <in> <out-dir> --names a,b,c [--size 256]');
+      return split(a, b, opt('names')!.split(','), Number(opt('size', '256')));
     case 'quantize':
       if (!a) throw new Error('quantize <in> [--colors N]');
       return void (await quantize(a, b ?? a, Number(opt('colors', String(art.quantize.colors)))));
@@ -464,6 +494,7 @@ async function main() {
         else await browserFrames(a, dir, Number(opt('fps', '12')));
       }
       return sceneClip(frameFiles(dir), snap, out, {
+        fps: Number(opt('fps', '12')), // the room entry's frameRate must match the decoded rate
         scale: Number(opt('scale', '1')), threshold: Number(opt('threshold', '40')), grow: Number(opt('grow', '3')),
         feather: Number(opt('feather', '16')), from: Number(opt('from', '0')), to: opt('to') ? Number(opt('to')) : undefined,
         preview: path.join(snap, 'preview.jpg'), mask: has('mask'), edge: Number(opt('edge', '12')),

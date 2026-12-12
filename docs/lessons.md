@@ -86,6 +86,11 @@ Read the section you need; each is a mistake we've already paid for.
   sharp: `.blur()` on a 1-channel raw buffer comes back as 3 channels unless `.extractChannel(0)`; and
   `resize` runs before `composite` in one pipeline (composite first, resize in a second sharp call).
 
+## Items
+- Item icons load with a room only for the bag and the room's pickups; an item given mid-room (dialogue,
+  combination, `giveItem`) showed a placeholder though its icon existed (2026-12-12: broom handle, long
+  rake, key). `itemGained` now loads the icon first, and `npm test` fails if a bag item's icon never loaded.
+
 ## Sound
 - Generated music fades out, and cutting at the fade leaves a seam that jumps (user, 2026-12-11). Matching
   the sound alone still jarred: the loops must be whole bars on the beat grid (51.18 beats = a stumble).

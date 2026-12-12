@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-12-item__key-and-3",
+  "kind": "image",
+  "created": "2026-12-12T09:53:48.389Z",
+  "job": {
+    "provider": "gemini",
+    "ref": "batches/jh8jhl059c8iyb2nk3bpzr6j4o74t9ch9p0l",
+    "keys": [
+      "item__key",
+      "item__key~2",
+      "item__broom-handle",
+      "item__broom-handle~2",
+      "item__long-rake",
+      "item__long-rake~2",
+      "background__title",
+      "background__title~2"
+    ],
+    "model": "gemini-nano-banana-3"
+  },
+  "ids": {
+    "item__key": "item__key",
+    "item__broom-handle": "item__broom-handle",
+    "item__long-rake": "item__long-rake",
+    "background__title": "background__title"
+  },
+  "state": "done"
+}

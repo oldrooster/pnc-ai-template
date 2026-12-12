@@ -25,6 +25,23 @@ first to every generation). Approved: (date).
 - Rooms: resolution (1920x1080), wider for scrolling rooms. Backgrounds generated at 2K whatever the game
   resolution (2026-12-10: 1K saves ~$0.008 an image, not worth softer masters). Items: 144x144. Character frames: 512.
 
+## Title painting (2026-12-12)
+art/masters/background/title.jpg (NB3 2K batch, take 1 of 2; refs: the garden master, Pip's master): the
+garden at golden evening, the shed glowing at the end of the path, Pip from behind in the lower left, the
+title lettered across the top. Game copy public/assets/ui/title.jpg; menu at `titleMenuY` 0.72 (take 2 put
+Pip in the middle, under the buttons; at the default 0.58 the button covered the shed door).
+
+## Item icons
+144x144 with a dark outline (`img item`). Painted pickups are cut from the room (rake, lantern, the shed's
+bench things); the rest by NB3 on transparency (2026-12-12: key take 1, broom-handle 1, long-rake 2 of 2
+each; key take 2 had white trapped in its loop: `--clear-white` would fix that).
+
+## UI icons (2026-12-12)
+art/masters/prop/ui-icons.png: one NB3 call (2K, transparent, ref the title painting) drew all six in a 3x2
+grid, cut with `img split` into public/assets/ui/ (256 px): bag, settings, hint as complete plum-and-gold
+round buttons; verb-look (eye), verb-use (hand), verb-talk (speech bubble) as bare symbols, since the verb
+coin draws its own dark disc behind them. Prompt: art/prompts/prop/ui-icons.txt. ~$0.05 for the set.
+
 ## Palette and light
 
 ## Sound style

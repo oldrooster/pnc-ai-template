@@ -11,7 +11,7 @@ import { state, met, giveItem } from '../state';
 import { NavMesh, pointInPolygon, polygonBottom, polygonCenter } from '../nav';
 import { Actor } from '../actor';
 import { Director, stepsOf, type Stage } from '../actions';
-import { queueRoom, trackMissing, releaseUnused, hasTexture, charactersIn, textureMB } from '../assets';
+import { queueRoom, loadItemIcon, missing, trackMissing, releaseUnused, hasTexture, charactersIn, textureMB } from '../assets';
 import { placeholderBackground, placeholderItem, placeholderProp } from '../placeholders';
 import { playMusic, playAmbience, playSfx, playVoice, stopVoice } from '../audio';
 import { save, loadOptions, type Options } from '../save';
@@ -586,8 +586,10 @@ export class RoomScene extends Phaser.Scene implements Stage {
     }
   }
 
-  itemGained(id: string) {
+  async itemGained(id: string) {
     if (game().sounds?.pickup) this.sfx(game().sounds!.pickup!); // every pickup and giveItem comes through here
+    await loadItemIcon(this, id); // given mid-room (dialogue, combination, giveItem): its icon may not be loaded yet
+    if (!this.scene.isActive()) return;
     const icon = this.add.image(this.player.x, this.player.headTop().y, this.itemIcon(id)).setDepth(DEPTH.ui);
     const cam = this.cameras.main;
     this.tweens.add({
@@ -645,6 +647,8 @@ export class RoomScene extends Phaser.Scene implements Stage {
         scene.pendingChoice(i);
       },
       met: (c: Parameters<typeof met>[0]) => met(c),
+      // Items in the bag whose icon was never even tried (it would show a placeholder though the file may exist).
+      unloadedIcons: () => state.inventory.filter((id) => { const i = game().items[id]?.icon; return i && !scene.textures.exists(i) && !missing.has(i); }),
       skip: () => scene.skipLine?.(),
       interact: (id: string, verb: Verb | 'exit' = 'use') => {
         const h = scene.room.hotspots?.find((x) => x.id === id);

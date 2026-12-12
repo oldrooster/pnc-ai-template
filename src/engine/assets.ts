@@ -72,6 +72,18 @@ export function queueRoom(scene: Phaser.Scene, roomId: string): string[] {
   return keys;
 }
 
+/** An item's icon, loaded now if the room didn't (rooms load the bag's and their pickups' icons; an item given by
+ *  dialogue, a combination or a `giveItem` step arrives mid-room). Resolves when it's there or known missing. */
+export function loadItemIcon(scene: Phaser.Scene, id: string): Promise<void> {
+  const icon = game().items[id]?.icon;
+  if (!icon || scene.textures.exists(icon) || missing.has(icon)) return Promise.resolve();
+  return new Promise((resolve) => {
+    scene.load.image(icon, ASSET_ROOT + icon);
+    scene.load.once(Phaser.Loader.Events.COMPLETE, () => resolve());
+    scene.load.start();
+  });
+}
+
 /** Remember loader failures (the key is the path we asked for). Call once per scene. */
 export function trackMissing(scene: Phaser.Scene) {
   scene.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, (file: Phaser.Loader.File) => {

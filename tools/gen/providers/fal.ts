@@ -120,6 +120,7 @@ export const fal: Provider = {
       image_url: dataUri(req.image),
       // Kling calls the last frame tail_image_url; most others end_image_url.
       ...(end ? (req.model.includes('kling') ? { tail_image_url: end } : { end_image_url: end }) : {}),
+      ...(req.refs?.length ? { [pf.refs ?? 'reference_image_urls']: req.refs.map(dataUri) } : {}),
       ...len,
       ...pf.input,
       ...req.input,

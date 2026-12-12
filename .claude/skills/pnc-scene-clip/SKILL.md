@@ -41,7 +41,11 @@ npm run gen -- video --id <room>-<clip-id> --image art/takes/clips/<id>/start.pn
   --prompt art/prompts/animation/<room>-<clip-id>.txt --seconds 6 --set resolution=768P
 npm run gen -- fetch <job-id>
 ```
-6 s at 768P = ~$0.24 (`--dry-run` first), square or 16:9. An action needs 5-6 s; 2 s is for loops.
+6 s at 768P = ~$0.24 (`--dry-run` first), square or 16:9.
+**When the action uses an item the game already has a picture of** (the long rake, the key): add it as a
+subject reference so the video draws it right. `--model minimax/h3-max/reference-to-video --ref <item
+master> [--ref ...]` keeps the start and end frames and adds the pictures; the prompt calls them "Image 1",
+"Image 2" in --ref order. About twice the turbo price (~$0.48 for 6 s at 768P; 2026-12-12). An action needs 5-6 s; 2 s is for loops.
 MiniMax crops to its own aspect (a 1366x768 snap came back 1344x768, 11 px off each side): `img scene-clip`
 puts it back, so don't resize the snap to match.
 
@@ -64,8 +68,11 @@ trimmed per frame, for a sweep too wide for a rectangle). Pond clip: 646x562 x 7
 memory (garden ~142 MB, limit 500), 14.5 MB download as near-lossless WebP (the default: invisible,
 mean error 0.8). Lossy WebP (`--webp 90`, 4.8 MB) looked soft and colour-bled next to the video: it keeps
 colour at half resolution and smooths painted texture. Lossless: ~21 MB. Over 150 MB the
-validator warns: `--fps 10` or `--from/--to` before `--scale`.
+validator warns: `--fps 10` or `--from/--to` before `--scale` (the room entry it prints carries the matching
+`frameRate`). The reference-made pond clip swept wider (830x634): 161 MB at 12 fps, 137 MB at 10.
 
+`--snap` is where the video's frames get decoded: point it at `art/takes/clips/<id>` (copy the master snap there
+to remake a clip), never at the masters folder.
 Keep the snap and the chosen video: `art/masters/clips/<id>/` (start.png, empty.png, snap.json, video.mp4),
 and add a row to design/continuity.md.
 

@@ -124,3 +124,10 @@ art/takes/sfx/bakeoff/<sound>/<model>.mp3 (birdsong also `-x2`: played twice to 
 Outcome (2026-12-12): the user chose Stable Audio 3 Medium, run on their own server (the `local` provider),
 for sound effects: `providers.sfx` is `local` / `medium`. Free, but minutes a clip on its CPU.
 
+## Video with subject references (2026-12-12)
+`minimax/h3-max/reference-to-video` (fal): a start frame, an end frame and up to 12 reference pictures
+(`reference_image_urls`, "Image 1", "Image 2"... in the prompt). `gen video --ref <picture>` (repeatable)
+sends them to any model whose `videoModels` profile names its `refs` field. $0.05/s at 480P (fal pricing
+API); 768P assumed $0.08/s. The turbo reference-to-video takes no start or end frame, so it can't make clips.
+First use: the pond clip remade with the long-rake and key icons as references.
+

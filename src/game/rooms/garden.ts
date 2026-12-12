@@ -86,8 +86,10 @@ export const garden: Room = {
     { id: 'rake', image: 'props/garden/rake.png', x: 821, y: 561, layer: 722, hotspot: 'rake' },
   ],
   clips: {
-    // Snapped 16:9 centred on Pip at by-pond (npm run snap --aspect 16:9: the long rake reaches out), animated by MiniMax at 768P, masked to what moves (img scene-clip)
-    'fish-key': { atlas: 'clips/garden/fish-key.json', frames: 78, frameRate: 12, x: 978, y: 419 },
+    // Snapped 16:9 centred on Pip at by-pond (npm run snap --aspect 16:9: the long rake reaches out), animated by MiniMax
+    // H3 reference-to-video at 768P with the long-rake and key icons as references (2026-12-12), cut with img scene-clip
+    // at 10 fps (the bigger rake sweep made 12 fps 161 MB)
+    'fish-key': { atlas: 'clips/garden/fish-key.json', frames: 66, frameRate: 10, x: 819, y: 331 },
   },
   firstVisit: [{ say: "Right. Grandad's lantern is in the shed. How hard can it be?" }],
 };

@@ -84,6 +84,9 @@ async function playWalkthrough(page: Page) {
         }, step);
         await page.waitForTimeout(100);
         await settle(page);
+        // Every item in the bag must have had its icon loaded (or found missing): not a placeholder by mistake.
+        const loaded = await page.waitForFunction(() => (window as any).__pnc.unloadedIcons().length === 0, null, { timeout: 3000 }).then(() => true, () => false);
+        if (!loaded) throw new Error(`icons never loaded for: ${await page.evaluate(() => (window as any).__pnc.unloadedIcons().join(', '))}`);
       }
       console.log(`ok ${label}`);
     } catch (e) {
