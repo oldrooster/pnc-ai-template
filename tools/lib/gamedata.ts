@@ -58,7 +58,7 @@ function branchCond(where: string, b: Branch): { where: string; step: Step } {
   return { where, step: { ...c, wait: 0 } };
 }
 
-export interface Line { who: string; text: string; where: string }
+export interface Line { who: string; text: string; where: string; places: string[] } // where: the first place; places: all
 
 /** Every spoken line (say and narrate), once each. */
 export function spokenLines(): Line[] {
@@ -70,7 +70,8 @@ export function spokenLines(): Line[] {
     else continue;
     if (!text.trim() || /^\.+$/.test(text.trim())) continue;
     const key = `${who}|${text}`;
-    if (!seen.has(key)) seen.set(key, { who, text, where });
+    const had = seen.get(key);
+    if (had) { if (!had.places.includes(where)) had.places.push(where); } else seen.set(key, { who, text, where, places: [where] });
   }
   return [...seen.values()];
 }

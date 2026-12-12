@@ -9,7 +9,7 @@ export const garden: Room = {
   music: 'garden.mp3',
   ambience: 'ambience/birdsong.mp3',
   hotspots: [
-    { id: 'shed', name: 'shed', look: "My grandad's shed. The lantern's in there somewhere." },
+    { id: 'shed', name: 'shed', look: "My grandad's shed. The lantern's in there somewhere.", use: "I'll try the door." },
     {
       id: 'shed-door',
       name: 'shed door',
@@ -45,7 +45,8 @@ export const garden: Room = {
       ],
       use: "I'm not putting my arm in there. It's mostly frog.",
       uses: [
-        { item: 'rake', steps: [{ say: "The rake's too short. So close." }] },
+        // Trying and failing sets triedRake: the gnome's help only appears after this (dialogue/gnome.ts).
+        { item: 'rake', steps: [{ say: "The rake's too short. So close." }, { set: 'triedRake' }] },
         {
           item: 'long-rake',
           unless: 'gotKey',
@@ -61,10 +62,22 @@ export const garden: Room = {
       ],
     },
     { id: 'rake', name: 'rake', pickup: 'rake', look: 'A garden rake, leaning on the fence.' },
-    { id: 'gate', name: 'gate', look: "Home's that way. Not without the lantern." },
+    { id: 'gate', name: 'gate', look: "Home's that way. Not without the lantern.", use: 'Lantern first. Then home. Grandad was very clear.' },
     { id: 'oak', name: 'oak tree', walkTo: 'none', look: 'Grandad planted that oak. It has outlived three sheds.', use: "I'm not climbing it. I've met the squirrels." },
   ],
-  characters: [{ id: 'gnome', at: 'gnome', face: 'left', talk: 'gnome', look: 'A garden gnome. He looks like he knows things.' }],
+  characters: [{
+    id: 'gnome', at: 'gnome', face: 'left', talk: 'gnome',
+    look: [
+      { unless: 'metGnome', steps: [{ say: 'A garden gnome. He looks like he knows things.' }] },
+      { steps: [{ anyOf: [[{ say: 'He is pretending not to watch me.' }], [{ say: "That hat must be a metre tall. Aerodynamic, he'd say." }]] }] },
+    ],
+    uses: [ // items on a person: a line each, in character (anything else gets the fallback)
+      { item: 'rake', steps: [{ say: 'Point that somewhere else.', who: 'gnome' }] },
+      { item: 'long-rake', steps: [{ say: 'That is not a rake now. That is a weapon.', who: 'gnome' }] },
+      { item: 'key', steps: [{ say: 'Yes, yes. Well done. Shed. That way.', who: 'gnome' }] },
+      { item: 'broom-handle', steps: [{ say: 'No take-backs.', who: 'gnome' }] },
+    ],
+  }],
   props: [
     // Split from the painting with Nano Banana 3 layers (npm run gen -- layers; img layers), so each sits exactly
     // where it was painted. Foreground: over everyone. The rake: people lower on screen than its foot pass in front.

@@ -17,7 +17,8 @@ export const walkthrough: WalkStep[] = [
   { expect: { has: 'rake' } },
   { use: 'rake', on: 'pond' },
   { interact: 'gnome', verb: 'talk' },
-  { choose: 'Seen anything' },
+  { choose: 'Seen anything' }, // the hint (repeatable)
+  { choose: "My rake won't" }, // appears only after the rake was tried on the pond
   { choose: 'Bye' },
   { expect: { has: 'broom-handle', if: 'gotHandle' } },
   { combine: ['rake', 'broom-handle'] },

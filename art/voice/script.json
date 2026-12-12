@@ -1,0 +1,1025 @@
+[
+ {
+  "id": "pip-e9db8980",
+  "who": "pip",
+  "voice": "",
+  "text": "My grandad's shed. The lantern's in there somewhere.",
+  "file": "pip/e9db8980.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / shed / look"
+  ]
+ },
+ {
+  "id": "pip-4ad0840a",
+  "who": "pip",
+  "voice": "",
+  "text": "I'll try the door.",
+  "file": "pip/4ad0840a.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / shed / use"
+  ]
+ },
+ {
+  "id": "pip-ebfa9b67",
+  "who": "pip",
+  "voice": "",
+  "text": "It's open now.",
+  "file": "pip/ebfa9b67.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / shed-door / look"
+  ]
+ },
+ {
+  "id": "pip-a1ed095d",
+  "who": "pip",
+  "voice": "",
+  "text": "Locked. The key went missing last spring.",
+  "file": "pip/a1ed095d.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / shed-door / look"
+  ]
+ },
+ {
+  "id": "pip-83e1d8dd",
+  "who": "pip",
+  "voice": "",
+  "text": "It's locked.",
+  "file": "pip/83e1d8dd.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / shed-door / use"
+  ]
+ },
+ {
+  "id": "pip-72588a20",
+  "who": "pip",
+  "voice": "",
+  "text": "It fits!",
+  "file": "pip/72588a20.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / shed-door / uses key"
+  ]
+ },
+ {
+  "id": "pip-5c0b5059",
+  "who": "pip",
+  "voice": "",
+  "text": "Something glints at the bottom. A key?",
+  "file": "pip/5c0b5059.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / pond / look"
+  ]
+ },
+ {
+  "id": "pip-357ec871",
+  "who": "pip",
+  "voice": "",
+  "text": "Just frogspawn now.",
+  "file": "pip/357ec871.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / pond / look"
+  ]
+ },
+ {
+  "id": "pip-1e861d9b",
+  "who": "pip",
+  "voice": "",
+  "text": "I'm not putting my arm in there. It's mostly frog.",
+  "file": "pip/1e861d9b.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / pond / use"
+  ]
+ },
+ {
+  "id": "pip-57bb16a2",
+  "who": "pip",
+  "voice": "",
+  "text": "The rake's too short. So close.",
+  "file": "pip/57bb16a2.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / pond / uses rake"
+  ]
+ },
+ {
+  "id": "pip-56113ce2",
+  "who": "pip",
+  "voice": "",
+  "text": "Easy... easy...",
+  "file": "pip/56113ce2.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / pond / uses long-rake"
+  ]
+ },
+ {
+  "id": "pip-4054fc5e",
+  "who": "pip",
+  "voice": "",
+  "text": "Got it! The shed key.",
+  "file": "pip/4054fc5e.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / pond / uses long-rake"
+  ]
+ },
+ {
+  "id": "pip-f5700e62",
+  "who": "pip",
+  "voice": "",
+  "text": "A garden rake, leaning on the fence.",
+  "file": "pip/f5700e62.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / rake / look"
+  ]
+ },
+ {
+  "id": "pip-95f2276d",
+  "who": "pip",
+  "voice": "",
+  "text": "Home's that way. Not without the lantern.",
+  "file": "pip/95f2276d.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gate / look"
+  ]
+ },
+ {
+  "id": "pip-187c2a39",
+  "who": "pip",
+  "voice": "",
+  "text": "Lantern first. Then home. Grandad was very clear.",
+  "file": "pip/187c2a39.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gate / use"
+  ]
+ },
+ {
+  "id": "pip-24268aed",
+  "who": "pip",
+  "voice": "",
+  "text": "Grandad planted that oak. It has outlived three sheds.",
+  "file": "pip/24268aed.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / oak / look"
+  ]
+ },
+ {
+  "id": "pip-c77277cc",
+  "who": "pip",
+  "voice": "",
+  "text": "I'm not climbing it. I've met the squirrels.",
+  "file": "pip/c77277cc.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / oak / use"
+  ]
+ },
+ {
+  "id": "pip-f9682690",
+  "who": "pip",
+  "voice": "",
+  "text": "A garden gnome. He looks like he knows things.",
+  "file": "pip/f9682690.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gnome / look"
+  ]
+ },
+ {
+  "id": "pip-5668fc02",
+  "who": "pip",
+  "voice": "",
+  "text": "He is pretending not to watch me.",
+  "file": "pip/5668fc02.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gnome / look"
+  ]
+ },
+ {
+  "id": "pip-1e5705a0",
+  "who": "pip",
+  "voice": "",
+  "text": "That hat must be a metre tall. Aerodynamic, he'd say.",
+  "file": "pip/1e5705a0.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gnome / look"
+  ]
+ },
+ {
+  "id": "gnome-106cc56c",
+  "who": "gnome",
+  "voice": "",
+  "text": "Point that somewhere else.",
+  "file": "gnome/106cc56c.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gnome / uses rake"
+  ]
+ },
+ {
+  "id": "gnome-f9615831",
+  "who": "gnome",
+  "voice": "",
+  "text": "That is not a rake now. That is a weapon.",
+  "file": "gnome/f9615831.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gnome / uses long-rake"
+  ]
+ },
+ {
+  "id": "gnome-1c046147",
+  "who": "gnome",
+  "voice": "",
+  "text": "Yes, yes. Well done. Shed. That way.",
+  "file": "gnome/1c046147.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gnome / uses key"
+  ]
+ },
+ {
+  "id": "gnome-f96f91a6",
+  "who": "gnome",
+  "voice": "",
+  "text": "No take-backs.",
+  "file": "gnome/f96f91a6.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / gnome / uses broom-handle"
+  ]
+ },
+ {
+  "id": "pip-f63eaa73",
+  "who": "pip",
+  "voice": "",
+  "text": "Right. Grandad's lantern is in the shed. How hard can it be?",
+  "file": "pip/f63eaa73.mp3",
+  "recorded": false,
+  "places": [
+   "room garden / firstVisit"
+  ]
+ },
+ {
+  "id": "pip-d66a2d08",
+  "who": "pip",
+  "voice": "",
+  "text": "Back out to the garden. The gnome will be guarding it.",
+  "file": "pip/d66a2d08.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / door / look"
+  ]
+ },
+ {
+  "id": "pip-c3cb7012",
+  "who": "pip",
+  "voice": "",
+  "text": "Something lives there. Something with opinions.",
+  "file": "pip/c3cb7012.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / cobweb / look"
+  ]
+ },
+ {
+  "id": "pip-ab79b5e5",
+  "who": "pip",
+  "voice": "",
+  "text": "I'm not touching that. It's occupied.",
+  "file": "pip/ab79b5e5.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / cobweb / use"
+  ]
+ },
+ {
+  "id": "pip-9de04605",
+  "who": "pip",
+  "voice": "",
+  "text": "The garden, through about a year of dust.",
+  "file": "pip/9de04605.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / window / look"
+  ]
+ },
+ {
+  "id": "pip-c6cadec5",
+  "who": "pip",
+  "voice": "",
+  "text": "I could write my name in the dust. I won't. Probably.",
+  "file": "pip/c6cadec5.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / window / use"
+  ]
+ },
+ {
+  "id": "pip-3ed7c7b2",
+  "who": "pip",
+  "voice": "",
+  "text": "Shears, a fork, a trowel... Grandad hangs everything up. Except himself, after lunch.",
+  "file": "pip/3ed7c7b2.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / tools / look"
+  ]
+ },
+ {
+  "id": "pip-f38900f6",
+  "who": "pip",
+  "voice": "",
+  "text": "Grandad would know if I moved one. He always knows.",
+  "file": "pip/f38900f6.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / tools / use"
+  ]
+ },
+ {
+  "id": "pip-e352ed25",
+  "who": "pip",
+  "voice": "",
+  "text": "A wheelbarrow with a flat tyre. It's been retired.",
+  "file": "pip/e352ed25.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / wheelbarrow / look"
+  ]
+ },
+ {
+  "id": "pip-b6085830",
+  "who": "pip",
+  "voice": "",
+  "text": "Flat tyre. It is going nowhere.",
+  "file": "pip/b6085830.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / wheelbarrow / use"
+  ]
+ },
+ {
+  "id": "pip-bc08097e",
+  "who": "pip",
+  "voice": "",
+  "text": "Grandad's lantern!",
+  "file": "pip/bc08097e.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / lantern / look"
+  ]
+ },
+ {
+  "id": "pip-729421c7",
+  "who": "pip",
+  "voice": "",
+  "text": "Got you.",
+  "file": "pip/729421c7.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / lantern / use"
+  ]
+ },
+ {
+  "id": "pip-18c2f597",
+  "who": "pip",
+  "voice": "",
+  "text": "Grandad grows tomatoes in these. Grows is a strong word.",
+  "file": "pip/18c2f597.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / pots / look"
+  ]
+ },
+ {
+  "id": "pip-2219783d",
+  "who": "pip",
+  "voice": "",
+  "text": "A ball of garden twine.",
+  "file": "pip/2219783d.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / twine / look"
+  ]
+ },
+ {
+  "id": "pip-1896bdd2",
+  "who": "pip",
+  "voice": "",
+  "text": "A hand trowel, crusted with soil.",
+  "file": "pip/1896bdd2.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / trowel / look"
+  ]
+ },
+ {
+  "id": "pip-6c811269",
+  "who": "pip",
+  "voice": "",
+  "text": "A watering can, on the shelf under the bench.",
+  "file": "pip/6c811269.mp3",
+  "recorded": false,
+  "places": [
+   "room shed / watering-can / look"
+  ]
+ },
+ {
+  "id": "pip-63d33c66",
+  "who": "pip",
+  "voice": "",
+  "text": "A rake. Short, but honest.",
+  "file": "pip/63d33c66.mp3",
+  "recorded": false,
+  "places": [
+   "item rake / look"
+  ]
+ },
+ {
+  "id": "pip-e89f9f1e",
+  "who": "pip",
+  "voice": "",
+  "text": "A broom handle, no broom.",
+  "file": "pip/e89f9f1e.mp3",
+  "recorded": false,
+  "places": [
+   "item broom-handle / look"
+  ]
+ },
+ {
+  "id": "pip-b6f4b2a6",
+  "who": "pip",
+  "voice": "",
+  "text": "A rake with ambitions.",
+  "file": "pip/b6f4b2a6.mp3",
+  "recorded": false,
+  "places": [
+   "item long-rake / look"
+  ]
+ },
+ {
+  "id": "pip-a514f9e4",
+  "who": "pip",
+  "voice": "",
+  "text": "The shed key. Slightly froggy.",
+  "file": "pip/a514f9e4.mp3",
+  "recorded": false,
+  "places": [
+   "item key / look"
+  ]
+ },
+ {
+  "id": "pip-b708019f",
+  "who": "pip",
+  "voice": "",
+  "text": "Grandad's lantern.",
+  "file": "pip/b708019f.mp3",
+  "recorded": false,
+  "places": [
+   "item lantern / look"
+  ]
+ },
+ {
+  "id": "pip-860dccde",
+  "who": "pip",
+  "voice": "",
+  "text": "Three flower pots, nested like a family.",
+  "file": "pip/860dccde.mp3",
+  "recorded": false,
+  "places": [
+   "item pots / look"
+  ]
+ },
+ {
+  "id": "pip-a8867afc",
+  "who": "pip",
+  "voice": "",
+  "text": "A ball of twine. Grandad ties everything with it.",
+  "file": "pip/a8867afc.mp3",
+  "recorded": false,
+  "places": [
+   "item twine / look"
+  ]
+ },
+ {
+  "id": "pip-07c3bcca",
+  "who": "pip",
+  "voice": "",
+  "text": "A little trowel. For little holes.",
+  "file": "pip/07c3bcca.mp3",
+  "recorded": false,
+  "places": [
+   "item trowel / look"
+  ]
+ },
+ {
+  "id": "pip-84d2b49a",
+  "who": "pip",
+  "voice": "",
+  "text": "A watering can. Empty, and a bit dented.",
+  "file": "pip/84d2b49a.mp3",
+  "recorded": false,
+  "places": [
+   "item watering-can / look"
+  ]
+ },
+ {
+  "id": "pip-58c753dd",
+  "who": "pip",
+  "voice": "",
+  "text": "Jam it on tight... a long rake!",
+  "file": "pip/58c753dd.mp3",
+  "recorded": false,
+  "places": [
+   "combine rake+broom-handle"
+  ]
+ },
+ {
+  "id": "pip-4d8c1f98",
+  "who": "pip",
+  "voice": "",
+  "text": "Hello, little man.",
+  "file": "pip/4d8c1f98.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hello"
+  ]
+ },
+ {
+  "id": "gnome-6eedcf03",
+  "who": "gnome",
+  "voice": "",
+  "text": "Little? I am exactly gnome-sized.",
+  "file": "gnome/6eedcf03.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hello"
+  ]
+ },
+ {
+  "id": "gnome-a27bfb5d",
+  "who": "gnome",
+  "voice": "",
+  "text": "Off you go, then. Mind the spiders.",
+  "file": "gnome/a27bfb5d.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hello"
+  ]
+ },
+ {
+  "id": "gnome-18db2aa7",
+  "who": "gnome",
+  "voice": "",
+  "text": "You found it. I would have, but I was guarding.",
+  "file": "gnome/18db2aa7.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hello"
+  ]
+ },
+ {
+  "id": "gnome-9d3adccf",
+  "who": "gnome",
+  "voice": "",
+  "text": "Back again?",
+  "file": "gnome/9d3adccf.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hello"
+  ]
+ },
+ {
+  "id": "gnome-4e1b9f71",
+  "who": "gnome",
+  "voice": "",
+  "text": "State your business.",
+  "file": "gnome/4e1b9f71.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hello"
+  ]
+ },
+ {
+  "id": "gnome-02c60857",
+  "who": "gnome",
+  "voice": "",
+  "text": "Yes? I am very busy standing here.",
+  "file": "gnome/02c60857.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hello"
+  ]
+ },
+ {
+  "id": "pip-28375f4f",
+  "who": "pip",
+  "voice": "",
+  "text": "Seen anything in the pond?",
+  "file": "pip/28375f4f.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / ask / choice"
+  ]
+ },
+ {
+  "id": "pip-b0ea39a1",
+  "who": "pip",
+  "voice": "",
+  "text": "My rake won't reach.",
+  "file": "pip/b0ea39a1.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / ask / choice"
+  ]
+ },
+ {
+  "id": "pip-0c8cfbf8",
+  "who": "pip",
+  "voice": "",
+  "text": "Bye.",
+  "file": "pip/0c8cfbf8.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / ask / choice"
+  ]
+ },
+ {
+  "id": "pip-7e44735c",
+  "who": "pip",
+  "voice": "",
+  "text": "Who are you?",
+  "file": "pip/7e44735c.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / more / choice"
+  ]
+ },
+ {
+  "id": "pip-abb86302",
+  "who": "pip",
+  "voice": "",
+  "text": "The slugs?",
+  "file": "pip/abb86302.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / more / choice"
+  ]
+ },
+ {
+  "id": "pip-3e98182e",
+  "who": "pip",
+  "voice": "",
+  "text": "The shed?",
+  "file": "pip/3e98182e.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / more / choice"
+  ]
+ },
+ {
+  "id": "pip-d97363d1",
+  "who": "pip",
+  "voice": "",
+  "text": "Your hat?",
+  "file": "pip/d97363d1.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / more / choice"
+  ]
+ },
+ {
+  "id": "gnome-e9aa3b33",
+  "who": "gnome",
+  "voice": "",
+  "text": "Still down there. Glinting at me. Smugly.",
+  "file": "gnome/e9aa3b33.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / pond"
+  ]
+ },
+ {
+  "id": "gnome-994409f6",
+  "who": "gnome",
+  "voice": "",
+  "text": "Something went plop last spring. Something shiny.",
+  "file": "gnome/994409f6.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / pond"
+  ]
+ },
+ {
+  "id": "gnome-df590da7",
+  "who": "gnome",
+  "voice": "",
+  "text": "Right in the middle. Deeper than your arm.",
+  "file": "gnome/df590da7.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / pond"
+  ]
+ },
+ {
+  "id": "gnome-6817bdf0",
+  "who": "gnome",
+  "voice": "",
+  "text": "Rakes are short. It is a well-known flaw in rakes.",
+  "file": "gnome/6817bdf0.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / reach"
+  ]
+ },
+ {
+  "id": "gnome-44ecdab7",
+  "who": "gnome",
+  "voice": "",
+  "text": "Here. A spare handle. Don't ask about the broom.",
+  "file": "gnome/44ecdab7.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / reach"
+  ]
+ },
+ {
+  "id": "pip-3999126e",
+  "who": "pip",
+  "voice": "",
+  "text": "Thanks!",
+  "file": "pip/3999126e.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / reach"
+  ]
+ },
+ {
+  "id": "gnome-6cba1b6e",
+  "who": "gnome",
+  "voice": "",
+  "text": "It is a loan. A very long loan.",
+  "file": "gnome/6cba1b6e.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / reach"
+  ]
+ },
+ {
+  "id": "gnome-b293bfa9",
+  "who": "gnome",
+  "voice": "",
+  "text": "Head of garden security.",
+  "file": "gnome/b293bfa9.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / who"
+  ]
+ },
+ {
+  "id": "pip-e5f51807",
+  "who": "pip",
+  "voice": "",
+  "text": "Security from what?",
+  "file": "pip/e5f51807.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / who"
+  ]
+ },
+ {
+  "id": "gnome-585e3b11",
+  "who": "gnome",
+  "voice": "",
+  "text": "Slugs. Mostly slugs.",
+  "file": "gnome/585e3b11.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / who"
+  ]
+ },
+ {
+  "id": "gnome-c6e23ff9",
+  "who": "gnome",
+  "voice": "",
+  "text": "They come at night. Hundreds. They took my broom.",
+  "file": "gnome/c6e23ff9.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / slugs"
+  ]
+ },
+ {
+  "id": "gnome-7d073648",
+  "who": "gnome",
+  "voice": "",
+  "text": "I kept the handle. Out of respect.",
+  "file": "gnome/7d073648.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / slugs"
+  ]
+ },
+ {
+  "id": "gnome-6e364b87",
+  "who": "gnome",
+  "voice": "",
+  "text": "Spiders, a lantern, and your grandad's jam. Avoid the jam.",
+  "file": "gnome/6e364b87.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / shed"
+  ]
+ },
+ {
+  "id": "gnome-b391fff3",
+  "who": "gnome",
+  "voice": "",
+  "text": "Locked since last spring. Your grandad blames me. I was guarding.",
+  "file": "gnome/b391fff3.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / shed"
+  ]
+ },
+ {
+  "id": "gnome-8ac9e499",
+  "who": "gnome",
+  "voice": "",
+  "text": "It is not pointy. It is aerodynamic.",
+  "file": "gnome/8ac9e499.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / hat"
+  ]
+ },
+ {
+  "id": "gnome-48ef3a79",
+  "who": "gnome",
+  "voice": "",
+  "text": "Go on. The lantern will not fetch itself.",
+  "file": "gnome/48ef3a79.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / bye"
+  ]
+ },
+ {
+  "id": "gnome-ed1bd290",
+  "who": "gnome",
+  "voice": "",
+  "text": "Mind the slugs.",
+  "file": "gnome/ed1bd290.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / bye"
+  ]
+ },
+ {
+  "id": "gnome-016d40dc",
+  "who": "gnome",
+  "voice": "",
+  "text": "I shall be here. Guarding.",
+  "file": "gnome/016d40dc.mp3",
+  "recorded": false,
+  "places": [
+   "dialogue gnome / bye"
+  ]
+ },
+ {
+  "id": "pip-523cbfda",
+  "who": "pip",
+  "voice": "",
+  "text": "Nothing special.",
+  "file": "pip/523cbfda.mp3",
+  "recorded": false,
+  "places": [
+   "fallback look"
+  ]
+ },
+ {
+  "id": "pip-cff432b2",
+  "who": "pip",
+  "voice": "",
+  "text": "I've seen better.",
+  "file": "pip/cff432b2.mp3",
+  "recorded": false,
+  "places": [
+   "fallback look"
+  ]
+ },
+ {
+  "id": "pip-a8e47679",
+  "who": "pip",
+  "voice": "",
+  "text": "Hm.",
+  "file": "pip/a8e47679.mp3",
+  "recorded": false,
+  "places": [
+   "fallback look"
+  ]
+ },
+ {
+  "id": "pip-b9d78fb2",
+  "who": "pip",
+  "voice": "",
+  "text": "I can't do anything with that.",
+  "file": "pip/b9d78fb2.mp3",
+  "recorded": false,
+  "places": [
+   "fallback use"
+  ]
+ },
+ {
+  "id": "pip-12d9cff5",
+  "who": "pip",
+  "voice": "",
+  "text": "That won't work.",
+  "file": "pip/12d9cff5.mp3",
+  "recorded": false,
+  "places": [
+   "fallback use"
+  ]
+ },
+ {
+  "id": "pip-e0b538c8",
+  "who": "pip",
+  "voice": "",
+  "text": "Nope.",
+  "file": "pip/e0b538c8.mp3",
+  "recorded": false,
+  "places": [
+   "fallback use"
+  ]
+ },
+ {
+  "id": "pip-6b40baf8",
+  "who": "pip",
+  "voice": "",
+  "text": "It's not much of a talker.",
+  "file": "pip/6b40baf8.mp3",
+  "recorded": false,
+  "places": [
+   "fallback talk"
+  ]
+ },
+ {
+  "id": "pip-849e1b75",
+  "who": "pip",
+  "voice": "",
+  "text": "Hello? No? Fine.",
+  "file": "pip/849e1b75.mp3",
+  "recorded": false,
+  "places": [
+   "fallback talk"
+  ]
+ },
+ {
+  "id": "pip-07f21c4f",
+  "who": "pip",
+  "voice": "",
+  "text": "That doesn't go there.",
+  "file": "pip/07f21c4f.mp3",
+  "recorded": false,
+  "places": [
+   "fallback useItem"
+  ]
+ },
+ {
+  "id": "pip-8c9808a7",
+  "who": "pip",
+  "voice": "",
+  "text": "I don't think so.",
+  "file": "pip/8c9808a7.mp3",
+  "recorded": false,
+  "places": [
+   "fallback useItem"
+  ]
+ },
+ {
+  "id": "pip-267e0449",
+  "who": "pip",
+  "voice": "",
+  "text": "Why would I do that?",
+  "file": "pip/267e0449.mp3",
+  "recorded": false,
+  "places": [
+   "fallback useItem"
+  ]
+ }
+]

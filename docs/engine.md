@@ -61,6 +61,8 @@ Any step takes conditions (`if`, `unless`, `has`, `lacks`, `inRoom`, `act`, `fro
 ## Dialogue
 Nodes with `steps`, then `choices` (or `next`). Choices take conditions, `once`, `silent` (not said aloud).
 **Never more than four choices visible**: put extras under a silent "Ask about..." with a silent "Back".
+`npm run validate` counts the most that can show at once (choices on `if: X` / `unless: X` never together).
+The gnome (`src/game/dialogue/gnome.ts`) is the worked example of the patterns (pnc-dialogue skill).
 
 ## Characters
 Sheets: `idle`, `walk` (side-on, facing `artFacing`, mirrored), `walkUp`, `walkDown`, `talk`, optionally
@@ -79,6 +81,8 @@ Music: rooms sharing a track carry it on. A new track waits for the old one to f
 
 ## Voices
 Found by `who|text` in `public/assets/voice/manifest.json`. Changing a line's words drops its recording.
+`npm run voice -- script` exports every line (art/voice/script.{json,csv,md}) for any TTS; `import-dir`
+brings recordings back by line id (pnc-voice skill).
 
 ## Options
 Volumes, text size, game speed (a slider: 50-200%) and language, kept apart from saves (`save.ts`). Game

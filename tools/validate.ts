@@ -4,7 +4,7 @@
 // Exit code 1 if there are errors. Output is one line per problem.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Cond, Step } from '../src/engine/types';
+import type { Choice, Cond, Step } from '../src/engine/types';
 import { pointInPolygon } from '../src/engine/nav';
 import { ROOT } from './lib/config';
 import { allSteps, game } from './lib/gamedata';
@@ -37,6 +37,8 @@ const spotIn = (room: string, spot: unknown, where: string) => {
 // ---- game-wide sounds
 for (const [k, f] of Object.entries(game.sounds ?? {})) if (f) assets.set(`sfx/${f}`, `sounds.${k}`);
 
+const fallbacks: string[] = []; // look/use responses nobody wrote (pnc-dialogue: every one deserves a line)
+
 // ---- rooms
 for (const [id, { room, geo }] of Object.entries(game.rooms)) {
   const w = `room ${id}`;
@@ -50,11 +52,15 @@ for (const [id, { room, geo }] of Object.entries(game.rooms)) {
   const walkable = (x: number, y: number) => geo.walk.some((p) => pointInPolygon(x, y, p)) && !(geo.blocks ?? []).some((p) => pointInPolygon(x, y, p));
   for (const [name, s] of Object.entries(geo.spots ?? {})) if (!walkable(s.x, s.y)) warn(`${w}: spot "${name}" is off the walk area`);
   const hotspotIds = new Set<string>();
+  for (const c of room.characters ?? []) if (!c.look) fallbacks.push(`${w} / ${c.id}: look`);
   for (const h of room.hotspots ?? []) {
     const hw = `${w} / ${h.id}`;
     if (hotspotIds.has(h.id)) err(`${hw}: duplicate hotspot id`);
     hotspotIds.add(h.id);
     if (!geo.hotspots[h.id]) err(`${hw}: no shape in ${id}.geo.json`);
+    // Lines left to the game's random fallbacks (exits and pickups need no use line).
+    if (!h.look) fallbacks.push(`${hw}: look`);
+    if (!h.use && !h.pickup && !h.exit) fallbacks.push(`${hw}: use`);
     cond(hw, h);
     if (h.pickup) { if (!game.items[h.pickup]) err(`${hw}: pickup of unknown item "${h.pickup}"`); itemsGiven.add(h.pickup); }
     if (h.exit) { if (!game.rooms[h.exit.to]) err(`${hw}: exit to unknown room "${h.exit.to}"`); spotIn(h.exit.to, h.exit.at ?? 'start', hw); }
@@ -103,14 +109,30 @@ for (const { where, step } of allSteps()) {
 game.combinations.forEach((c) => c.items.forEach((i) => { if (!game.items[i]) err(`combination ${c.items.join('+')}: unknown item "${i}"`); else itemsNeeded.set(i, `combination ${c.items.join('+')}`); }));
 
 // ---- dialogue
+/** The most choices that can show at once: every combination of the flags and items they depend on is tried,
+ *  so choices on `if: X` and `unless: X` never count together. (Acts and rooms are assumed to match.) */
+function mostVisible(choices: Choice[]): number {
+  const list = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+  const vars = [...new Set(choices.flatMap((c) => [...list(c.if), ...list(c.unless)].map((f) => `f:${f}`).concat([...list(c.has), ...list(c.lacks)].map((i) => `i:${i}`))))];
+  if (vars.length > 14) return choices.filter((c) => !c.if && !c.unless && !c.has && !c.lacks).length; // too many to try: the sure ones
+  let most = 0;
+  for (let m = 0; m < 1 << vars.length; m++) {
+    const on = (v: string) => Boolean(m & (1 << vars.indexOf(v)));
+    const shown = choices.filter((c) => list(c.if).every((f) => on(`f:${f}`)) && list(c.unless).every((f) => !on(`f:${f}`))
+      && list(c.has).every((i) => on(`i:${i}`)) && list(c.lacks).every((i) => !on(`i:${i}`))).length;
+    most = Math.max(most, shown);
+  }
+  return most;
+}
+
 for (const d of Object.values(game.dialogue)) {
   if (!game.characters[d.with]) err(`dialogue ${d.id}: unknown character "${d.with}"`);
   if (!d.nodes[d.start]) err(`dialogue ${d.id}: no start node "${d.start}"`);
   for (const [nid, n] of Object.entries(d.nodes)) {
     const w = `dialogue ${d.id} / ${nid}`;
     for (const next of [n.next, ...(n.choices ?? []).map((c) => c.next)]) if (next && next !== 'end' && !d.nodes[next]) err(`${w}: next "${next}" doesn't exist`);
-    const always = (n.choices ?? []).filter((c) => !c.if && !c.unless && !c.has && !c.lacks && !c.act && !c.fromAct && !c.inRoom).length;
-    if ((n.choices ?? []).length > 4) (always > 4 ? err : warn)(`${w}: ${n.choices!.length} choices (${always} always shown): never more than four at once; group extras under a silent "Ask about..."`);
+    const most = mostVisible(n.choices ?? []);
+    if (most > 4) err(`${w}: up to ${most} choices at once: never more than four; group extras under a silent "Ask about..." (or make them exclusive: if/unless the same flag)`);
     (n.choices ?? []).forEach((c) => cond(w, c));
   }
 }
@@ -137,6 +159,7 @@ if (!game.rooms[game.startRoom]) err(`startRoom "${game.startRoom}" isn't a room
 const missingAssets = [...assets].filter(([f]) => !fs.existsSync(path.join(ROOT, 'public/assets', f)));
 for (const e of errors) console.log(`ERROR ${e}`);
 for (const w of warnings) console.log(`warn  ${w}`);
+if (process.argv.includes('--lines')) for (const f of fallbacks) console.log(`line  ${f}  (falls back to a random default)`);
 if (process.argv.includes('--art')) for (const [f, where] of missingAssets) console.log(`todo  ${f}  (${where})`);
-console.log(`${errors.length} errors, ${warnings.length} warnings, ${missingAssets.length} assets still placeholder${process.argv.includes('--art') ? '' : ' (--art to list)'}. ${Object.keys(game.rooms).length} rooms, ${Object.keys(game.items).length} items, ${Object.keys(game.dialogue).length} dialogues.`);
+console.log(`${errors.length} errors, ${warnings.length} warnings, ${missingAssets.length} assets still placeholder${process.argv.includes('--art') ? '' : ' (--art to list)'}. ${Object.keys(game.rooms).length} rooms, ${Object.keys(game.items).length} items, ${Object.keys(game.dialogue).length} dialogues. ${fallbacks.length} hotspot lines left to the fallbacks${process.argv.includes('--lines') ? '' : ' (--lines to list)'}.`);
 process.exit(errors.length ? 1 : 0);

@@ -21,7 +21,7 @@ export const combinations: Combination[] = [
       { removeItem: 'rake' },
       { removeItem: 'broom-handle' },
       { giveItem: 'long-rake' },
-      { say: 'A bit of twine and... a long rake!' },
+      { say: 'Jam it on tight... a long rake!' },
     ],
   },
 ];

@@ -8,6 +8,14 @@ description: Choose character voices and record spoken lines in chunks (with del
 A recording is found by who says it and its exact words. Changing a line's text drops its recording
 (it shows up in the next `chunks` run). Read the character's `design/characters/<id>.md` first.
 
+## The script (any TTS, a voice actor, or later)
+`npm run voice -- script` writes every spoken line to `art/voice/script.{json,csv,md}`: id, who, voice,
+text, where it's used, whether it's recorded, and `file` (where its recording goes). The `.md` is grouped
+by character for reading aloud or pasting into a TTS tool. Recordings made anywhere: name each file by its
+line id (`pip-1a2b3c4d.wav`; any audio format) and `npm run voice -- import-dir <folder>`: trimmed,
+levelled and added to the manifest. A reworded line gets a new id (re-run `script`). No voices yet for
+the sample game (2026-12-12: too costly for now); the script keeps the lines ready.
+
 ## Choosing a voice
 - `npm run gen -- voices` lists the account's voices. Pick one matching the character file's Voice notes,
   or design one (ElevenLabs MCP `creative_design_voice` + `creative_save_designed_voice`).

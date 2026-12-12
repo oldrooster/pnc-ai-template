@@ -7,11 +7,11 @@ export const shed: Room = {
   background: 'backgrounds/shed.jpg',
   music: 'shed.mp3', // its own track (2026-12-11); the garden's fades over when Pip goes in
   hotspots: [
-    { id: 'door', name: 'door', exit: { to: 'garden', at: 'by-shed-door', face: 'down' } },
-    { id: 'cobweb', name: 'cobweb', look: 'Something lives there. Something with opinions.' },
-    { id: 'window', name: 'window', look: 'The garden, through about a year of dust.' },
-    { id: 'tools', name: 'tools', look: 'Shears, a fork, a trowel... Grandad hangs everything up. Except himself, after lunch.' },
-    { id: 'wheelbarrow', name: 'wheelbarrow', walkTo: 'none', look: "A wheelbarrow with a flat tyre. It's been retired." },
+    { id: 'door', name: 'door', look: 'Back out to the garden. The gnome will be guarding it.', exit: { to: 'garden', at: 'by-shed-door', face: 'down' } },
+    { id: 'cobweb', name: 'cobweb', look: 'Something lives there. Something with opinions.', use: "I'm not touching that. It's occupied." },
+    { id: 'window', name: 'window', look: 'The garden, through about a year of dust.', use: "I could write my name in the dust. I won't. Probably." },
+    { id: 'tools', name: 'tools', look: 'Shears, a fork, a trowel... Grandad hangs everything up. Except himself, after lunch.', use: 'Grandad would know if I moved one. He always knows.' },
+    { id: 'wheelbarrow', name: 'wheelbarrow', walkTo: 'none', look: "A wheelbarrow with a flat tyre. It's been retired.", use: 'Flat tyre. It is going nowhere.' },
     {
       id: 'lantern',
       name: 'lantern',
